@@ -1,0 +1,22 @@
+{
+  "data": {
+    "$objectType": "networking.v4.config.Subnet",
+    "extId": "00000000-0000-4000-8000-000000000f07",
+    "name": "vlan-202-backup-b",
+    "subnetType": "VLAN",
+    "networkId": 202,
+    "clusterReference": "00000000-0000-4000-8000-00000000010b",
+    "clusterReferenceList": [
+      "00000000-0000-4000-8000-00000000010b"
+    ],
+    "virtualSwitchReference": "00000000-0000-4000-8000-000000000c02",
+    "isExternal": false,
+    "isAdvancedNetworking": false,
+    "hypervisorType": "acropolis",
+    "ipUsage": {
+      "numMacs": 8,
+      "numAssignedIPs": 0,
+      "numFreeIPs": 0
+    }
+  }
+}

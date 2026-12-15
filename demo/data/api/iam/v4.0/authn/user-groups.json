@@ -1,0 +1,57 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authn.UserGroup",
+      "extId": "00000000-0000-4000-8000-000000000211",
+      "groupType": "LDAP",
+      "idpId": "00000000-0000-4000-8000-000000000201",
+      "name": "platform-admins",
+      "distinguishedName": "cn=platform-admins,ou=groups,dc=example,dc=com",
+      "createdTime": "2025-03-05T10:00:00Z",
+      "lastUpdatedTime": "2025-03-05T10:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authn.UserGroup",
+      "extId": "00000000-0000-4000-8000-000000000212",
+      "groupType": "LDAP",
+      "idpId": "00000000-0000-4000-8000-000000000201",
+      "name": "virtualization-operators",
+      "distinguishedName": "cn=virtualization-operators,ou=groups,dc=example,dc=com",
+      "createdTime": "2025-03-06T10:00:00Z",
+      "lastUpdatedTime": "2025-03-06T10:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authn.UserGroup",
+      "extId": "00000000-0000-4000-8000-000000000213",
+      "groupType": "LDAP",
+      "idpId": "00000000-0000-4000-8000-000000000201",
+      "name": "backup-operators",
+      "distinguishedName": "cn=backup-operators,ou=groups,dc=example,dc=com",
+      "createdTime": "2025-03-07T10:00:00Z",
+      "lastUpdatedTime": "2025-03-07T10:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authn.UserGroup",
+      "extId": "00000000-0000-4000-8000-000000000214",
+      "groupType": "LDAP",
+      "idpId": "00000000-0000-4000-8000-000000000201",
+      "name": "network-operators",
+      "distinguishedName": "cn=network-operators,ou=groups,dc=example,dc=com",
+      "createdTime": "2025-03-08T10:00:00Z",
+      "lastUpdatedTime": "2025-03-08T10:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authn.UserGroup",
+      "extId": "00000000-0000-4000-8000-000000000215",
+      "groupType": "LDAP",
+      "idpId": "00000000-0000-4000-8000-000000000201",
+      "name": "auditors",
+      "distinguishedName": "cn=auditors,ou=groups,dc=example,dc=com",
+      "createdTime": "2025-03-09T10:00:00Z",
+      "lastUpdatedTime": "2025-03-09T10:00:00Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

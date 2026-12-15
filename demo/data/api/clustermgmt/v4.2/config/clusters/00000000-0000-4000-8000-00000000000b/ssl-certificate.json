@@ -1,0 +1,7 @@
+{
+  "data": {
+    "$objectType": "clustermgmt.v4.config.SSLCertificate",
+    "publicCertificate": "-----BEGIN CERTIFICATE-----\nMIIBHjCBxaADAgECAgEBMAoGCCqGSM49BAMCMBkxFzAVBgNVBAMMDnBjLmV4YW1w\nbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoXDTI4MTIzMTAwMDAwMFowGTEXMBUGA1UE\nAwwOcGMuZXhhbXBsZS5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAR1z5nl\nF9APBMsgV9YJvlKAWQ6jTlr+eY/IUGTg0KF2D83lrYh28xzw2Ov7mKxffvRG2DCw\nK4l1FzjQZucXZZJpMAoGCCqGSM49BAMCA0gAMEUCIQD8sCmoFNqT7cBuUXaLW7rP\nvilEKqGEeUx1BbhOYqjqJgIgaoYstJKIBlDvR/tIop6SG8UWDt78IdsDcNpJLr6m\n25E=\n-----END CERTIFICATE-----\n",
+    "privateKeyAlgorithm": "ECDSA_256"
+  }
+}

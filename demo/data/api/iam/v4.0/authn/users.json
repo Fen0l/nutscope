@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authn.User",
+      "extId": "00000000-0000-4000-8000-0000000000e1",
+      "username": "admin",
+      "userType": "LOCAL",
+      "status": "ACTIVE",
+      "lastLoginTime": "2026-01-30T17:42:11Z"
+    },
+    {
+      "$objectType": "iam.v4.authn.User",
+      "extId": "00000000-0000-4000-8000-0000000000e2",
+      "username": "svc-reporting",
+      "userType": "SERVICE_ACCOUNT",
+      "status": "ACTIVE",
+      "lastLoginTime": "2026-01-30T23:59:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authn.User",
+      "extId": "00000000-0000-4000-8000-0000000000e3",
+      "username": "someone@example.com",
+      "userType": "LDAP",
+      "status": "ACTIVE",
+      "lastLoginTime": "2026-01-29T09:28:40Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a01",
+      "name": "db-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000102"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000010b"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a02",
+      "name": "cache-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000103"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-00000000010e"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000010b"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a03",
+      "name": "web-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-00000000010b"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000116"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000010b"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a04",
+      "name": "app-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000101"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a05",
+      "name": "mon-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000110"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000010c"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a06",
+      "name": "db-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000118"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000010c"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-000000000a07",
+      "name": "queue-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000115"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-000000000120"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000010b"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 7
+  }
+}

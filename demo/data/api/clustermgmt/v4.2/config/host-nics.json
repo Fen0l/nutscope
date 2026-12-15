@@ -1,0 +1,847 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000000f1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c1",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:01",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.241",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000000f2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c1",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:02",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.242",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000312",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c1",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:03",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.241",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000313",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c1",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:04",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.242",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000000f3",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c2",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:05",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.241",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000321",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c2",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:06",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.242",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000322",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c2",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:07",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.241",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000323",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c2",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:08",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.242",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000330",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c3",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:09",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.241",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000331",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c3",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:0a",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.242",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000332",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c3",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:0b",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.241",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000333",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c3",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:0c",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-a-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.242",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000340",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c4",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:0d",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000341",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c4",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:0e",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000342",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c4",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:0f",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000343",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c4",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:10",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000350",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c5",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:11",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000351",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c5",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:12",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000352",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c5",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:13",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000353",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c5",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:14",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000360",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c6",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:15",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000361",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c6",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:16",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000362",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c6",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:17",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000363",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c6",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:18",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000370",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c7",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:19",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000371",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c7",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:1a",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000372",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c7",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:1b",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.243",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000373",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c7",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:1c",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-b-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.244",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000380",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c8",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:1d",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.245",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000381",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c8",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:1e",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.246",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000382",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c8",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:1f",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.245",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000383",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c8",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:20",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.246",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000390",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c9",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:21",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.245",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000391",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c9",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:22",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.246",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000392",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c9",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:23",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.245",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-000000000393",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c9",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:24",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.246",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000003a0",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000ca",
+      "name": "eth0",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:25",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.245",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000003a1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000ca",
+      "name": "eth1",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:26",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 1500,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.246",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000003a2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000ca",
+      "name": "eth2",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:27",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.245",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000003a3",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000ca",
+      "name": "eth3",
+      "hostDescription": "Example 25-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:28",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 25000000,
+      "linkCapacityInMbps": 25000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "tor-c-2",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.246",
+          "prefixLength": 32
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 40
+  }
+}

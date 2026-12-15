@@ -1,0 +1,22 @@
+{
+  "data": {
+    "$objectType": "networking.v4.config.Subnet",
+    "extId": "00000000-0000-4000-8000-0000000000f3",
+    "name": "vlan-103-dmz-a",
+    "subnetType": "VLAN",
+    "networkId": 103,
+    "clusterReference": "00000000-0000-4000-8000-00000000000a",
+    "clusterReferenceList": [
+      "00000000-0000-4000-8000-00000000000a"
+    ],
+    "virtualSwitchReference": "00000000-0000-4000-8000-0000000000e1",
+    "isExternal": false,
+    "isAdvancedNetworking": false,
+    "hypervisorType": "acropolis",
+    "ipUsage": {
+      "numMacs": 5,
+      "numAssignedIPs": 0,
+      "numFreeIPs": 0
+    }
+  }
+}

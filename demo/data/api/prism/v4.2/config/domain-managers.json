@@ -1,0 +1,69 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.config.DomainManager",
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "isRegisteredWithHostingCluster": true,
+      "nodeExtIds": [
+        "00000000-0000-4000-8000-0000000000b1",
+        "00000000-0000-4000-8000-0000000000b2",
+        "00000000-0000-4000-8000-0000000000b3"
+      ],
+      "createdTime": "2024-03-18T08:30:00Z",
+      "config": {
+        "$objectType": "prism.v4.config.DomainManagerClusterConfig",
+        "buildInfo": {
+          "$objectType": "clustermgmt.v4.config.BuildInfo",
+          "version": "pc.7.5.1"
+        },
+        "name": "prism-central",
+        "size": "SMALL",
+        "resourceConfig": {
+          "$objectType": "prism.v4.config.DomainManagerResourceConfig",
+          "numVcpus": 18,
+          "memorySizeBytes": 103079215104,
+          "dataDiskSizeBytes": 1610612736000,
+          "containerExtIds": [
+            "00000000-0000-4000-8000-0000000000d1"
+          ]
+        }
+      },
+      "network": {
+        "$objectType": "prism.v4.config.DomainManagerNetwork",
+        "nameServers": [
+          {
+            "ipv4": {
+              "value": "192.0.2.53",
+              "prefixLength": 32
+            }
+          }
+        ],
+        "ntpServers": [
+          {
+            "fqdn": {
+              "value": "ntp.example.com"
+            }
+          }
+        ],
+        "externalNetworks": [
+          {
+            "ipAddresses": [
+              {
+                "ipv4": {
+                  "value": "192.0.2.10",
+                  "prefixLength": 32
+                }
+              }
+            ],
+            "networkExtId": "00000000-0000-4000-8000-0000000000f4"
+          }
+        ]
+      },
+      "hostingClusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "shouldEnableHighAvailability": true
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

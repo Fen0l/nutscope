@@ -1,0 +1,417 @@
+{
+  "data": [
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Cluster efficiency summary",
+      "extId": "00000000-0000-4000-8000-000000000801",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Cluster efficiency summary",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "CLUSTER",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Environment summary",
+      "extId": "00000000-0000-4000-8000-000000000802",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Environment summary",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "CLUSTER",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Capacity runway",
+      "extId": "00000000-0000-4000-8000-000000000803",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Capacity runway",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "CLUSTER",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition VM inventory",
+      "extId": "00000000-0000-4000-8000-000000000804",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "VM inventory",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "VM",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Inactive VMs",
+      "extId": "00000000-0000-4000-8000-000000000805",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Inactive VMs",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "VM",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Host inventory",
+      "extId": "00000000-0000-4000-8000-000000000806",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Host inventory",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "HOST",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Storage container usage",
+      "extId": "00000000-0000-4000-8000-000000000807",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Storage container usage",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "CONTAINER",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Disk inventory",
+      "extId": "00000000-0000-4000-8000-000000000808",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Disk inventory",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "DISK",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Monthly capacity review",
+      "extId": "00000000-0000-4000-8000-000000000809",
+      "isSystemDefined": false,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Monthly capacity review",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "CLUSTER",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition Weekly VM changes",
+      "extId": "00000000-0000-4000-8000-00000000080a",
+      "isSystemDefined": false,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "Weekly VM changes",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "VM",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 10
+  }
+}

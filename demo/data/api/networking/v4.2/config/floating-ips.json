@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000901",
+      "name": "fip-1",
+      "associationStatus": "ASSOCIATED_TO_VNIC",
+      "externalSubnetReference": "00000000-0000-4000-8000-0000000008a0"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000902",
+      "name": "fip-2",
+      "associationStatus": "ASSOCIATED_TO_VNIC",
+      "externalSubnetReference": "00000000-0000-4000-8000-0000000008a0"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000903",
+      "name": "fip-3",
+      "associationStatus": "ASSOCIATED_TO_VNIC",
+      "externalSubnetReference": "00000000-0000-4000-8000-0000000008a0"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000904",
+      "name": "fip-4",
+      "associationStatus": "NOT_ASSOCIATED",
+      "externalSubnetReference": "00000000-0000-4000-8000-0000000008a0"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000905",
+      "name": "fip-5",
+      "associationStatus": "NOT_ASSOCIATED",
+      "externalSubnetReference": "00000000-0000-4000-8000-0000000008a0"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

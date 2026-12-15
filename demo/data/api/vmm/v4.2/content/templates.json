@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.content.Template",
+      "extId": "00000000-0000-4000-8000-0000000000e7",
+      "templateName": "tpl-linux-server-9"
+    },
+    {
+      "$objectType": "vmm.v4.content.Template",
+      "extId": "00000000-0000-4000-8000-0000000000e8",
+      "templateName": "tpl-linux-desktop-4"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

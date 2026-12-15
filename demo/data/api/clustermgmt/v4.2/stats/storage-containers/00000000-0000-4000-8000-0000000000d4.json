@@ -1,0 +1,76 @@
+{
+  "data": {
+    "$objectType": "clustermgmt.v4.stats.StorageContainerStats",
+    "containerExtId": "00000000-0000-4000-8000-0000000000d4",
+    "controllerNumIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 2127
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 2042
+      }
+    ],
+    "controllerIoBandwidthkBps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 51040
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 48998
+      }
+    ],
+    "controllerAvgIoLatencyuSecs": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 1022
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 1053
+      }
+    ],
+    "storageActualPhysicalUsageBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 7576800000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 7575284640000
+      }
+    ],
+    "storageFreeBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 24211600000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 24216442320000
+      }
+    ],
+    "storageCapacityBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 28000000000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 28000000000000
+      }
+    ],
+    "storageUsageBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 3788400000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 3787642320000
+      }
+    ]
+  }
+}

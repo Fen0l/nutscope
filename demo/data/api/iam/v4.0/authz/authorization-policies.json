@@ -1,0 +1,406 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000241",
+      "displayName": "Super Admin",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_UPDATE_IDENTITY_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000221",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-0000000000e1"
+                ]
+              },
+              "group": {
+                "anyof": [
+                  "00000000-0000-4000-8000-000000000211"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z",
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 1
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000242",
+      "displayName": "Prism Admin",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_UPDATE_IDENTITY_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000222",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-0000000000e3"
+                ]
+              },
+              "group": {
+                "anyof": []
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z",
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 0
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000243",
+      "displayName": "Prism Viewer",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_UPDATE_IDENTITY_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000223",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-0000000000e2"
+                ]
+              },
+              "group": {
+                "anyof": [
+                  "00000000-0000-4000-8000-000000000215"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z",
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 1
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000244",
+      "displayName": "Cluster Admin",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_UPDATE_IDENTITY_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000224",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": []
+              },
+              "group": {
+                "anyof": [
+                  "00000000-0000-4000-8000-000000000211",
+                  "00000000-0000-4000-8000-000000000212"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z",
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 2
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000245",
+      "displayName": "Network Infra Admin",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_UPDATE_IDENTITY_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-00000000022c",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": []
+              },
+              "group": {
+                "anyof": [
+                  "00000000-0000-4000-8000-000000000214"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z",
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 1
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000246",
+      "displayName": "Self-Service Admin",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_READ_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000226",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": []
+              },
+              "group": {
+                "anyof": []
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z",
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000247",
+      "displayName": "virtual-machines-all-clusters",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "USER_DEFINED",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": false,
+      "role": "00000000-0000-4000-8000-000000000230",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-0000000000e3"
+                ]
+              },
+              "group": {
+                "anyof": [
+                  "00000000-0000-4000-8000-000000000211",
+                  "00000000-0000-4000-8000-000000000212",
+                  "00000000-0000-4000-8000-000000000213"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-06-16T09:00:00Z",
+      "lastUpdatedTime": "2025-10-06T15:20:00Z",
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 3
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000248",
+      "displayName": "backup-operators-cluster-b",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "USER_DEFINED",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": false,
+      "role": "00000000-0000-4000-8000-000000000235",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-0000000000e2",
+                  "00000000-0000-4000-8000-0000000000e3"
+                ]
+              },
+              "group": {
+                "anyof": [
+                  "00000000-0000-4000-8000-000000000213"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-07-17T09:00:00Z",
+      "lastUpdatedTime": "2025-11-07T15:20:00Z",
+      "assignedUsersCount": 2,
+      "assignedUserGroupsCount": 1
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000249",
+      "displayName": "monitoring-read-only",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "USER_DEFINED",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": false,
+      "role": "00000000-0000-4000-8000-000000000236",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-0000000000e1",
+                  "00000000-0000-4000-8000-0000000000e2",
+                  "00000000-0000-4000-8000-0000000000e3"
+                ]
+              },
+              "group": {
+                "anyof": []
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2025-08-18T09:00:00Z",
+      "lastUpdatedTime": "2025-12-08T15:20:00Z",
+      "assignedUsersCount": 3,
+      "assignedUserGroupsCount": 0
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 9
+  }
+}

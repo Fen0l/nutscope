@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000e01",
+      "name": "baseline",
+      "clusterCount": 2,
+      "driftedClusterCount": 1,
+      "clusters": [
+        {
+          "extId": "00000000-0000-4000-8000-00000000000a",
+          "isCompliant": false,
+          "lastSyncedTime": "2026-12-10T06:00:00Z",
+          "configDrifts": [
+            "NTP_SERVER_CONFIG",
+            "SNMP_SERVER_CONFIG"
+          ]
+        },
+        {
+          "extId": "00000000-0000-4000-8000-00000000010b",
+          "isCompliant": true,
+          "lastSyncedTime": "2026-12-10T06:00:00Z",
+          "configDrifts": []
+        }
+      ],
+      "snmpConfig": {
+        "isEnabled": false
+      },
+      "pulseStatus": {
+        "isEnabled": true
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

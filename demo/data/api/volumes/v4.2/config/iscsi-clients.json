@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000201",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:backup-proxy-1",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "attachedTargets": [
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:vg-backup-staging-1-target"
+        },
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:vg-backup-staging-2-target"
+        }
+      ]
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000202",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:backup-proxy-2",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "attachedTargets": [
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:vg-backup-staging-1-target"
+        },
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:vg-backup-staging-2-target"
+        }
+      ]
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000203",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:build-agent-1",
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "attachedTargets": []
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000204",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:build-agent-2",
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "attachedTargets": []
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000205",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:archive-server-1",
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "attachedTargets": [
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:vg-archive-target"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

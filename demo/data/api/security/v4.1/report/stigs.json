@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "$objectType": "security.v4.report.Stig",
+      "extId": "00000000-0000-4000-8000-0000000000c1",
+      "ruleId": "SV-000001r000001_rule",
+      "title": "The password of a system account must be changed at least every 60 days.",
+      "severity": "HIGH",
+      "status": "APPLICABLE",
+      "affectedClusters": [
+        "00000000-0000-4000-8000-00000000000a",
+        "00000000-0000-4000-8000-00000000010b",
+        "00000000-0000-4000-8000-00000000010c"
+      ],
+      "benchmarkId": "EXAMPLE_STIG",
+      "fixText": "Set the maximum age of the password of the account to 60 days."
+    },
+    {
+      "$objectType": "security.v4.report.Stig",
+      "extId": "00000000-0000-4000-8000-0000000000c2",
+      "ruleId": "SV-000002r000002_rule",
+      "title": "The login banner must be shown before access is granted.",
+      "severity": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "affectedClusters": [
+        "00000000-0000-4000-8000-00000000010c"
+      ],
+      "benchmarkId": "EXAMPLE_STIG",
+      "fixText": "Enable the banner and review its text."
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "data": {
+    "$objectType": "clustermgmt.v4.stats.HostStats",
+    "extId": "00000000-0000-4000-8000-0000000000c2",
+    "hypervisorCpuUsagePpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 20000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 19400
+      }
+    ],
+    "aggregateHypervisorMemoryUsagePpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 187500
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 187125
+      }
+    ],
+    "controllerNumIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 0
+      }
+    ],
+    "controllerAvgIoLatencyUsecs": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 0
+      }
+    ]
+  }
+}

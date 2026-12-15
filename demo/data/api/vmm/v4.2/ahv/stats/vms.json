@@ -1,0 +1,967 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 81688,
+          "memoryUsagePpm": 373157,
+          "controllerNumIops": 38,
+          "controllerAvgIoLatencyMicros": 648,
+          "controllerIoBandwidthKbps": 922
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 87645,
+          "memoryUsagePpm": 373157,
+          "controllerNumIops": 41,
+          "controllerAvgIoLatencyMicros": 604,
+          "controllerIoBandwidthKbps": 989
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 85092,
+          "memoryUsagePpm": 373157,
+          "controllerNumIops": 40,
+          "controllerAvgIoLatencyMicros": 622,
+          "controllerIoBandwidthKbps": 960
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 84321,
+          "memoryUsagePpm": 394362,
+          "controllerNumIops": 38,
+          "controllerAvgIoLatencyMicros": 685,
+          "controllerIoBandwidthKbps": 922
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 90469,
+          "memoryUsagePpm": 394362,
+          "controllerNumIops": 41,
+          "controllerAvgIoLatencyMicros": 639,
+          "controllerIoBandwidthKbps": 989
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 87834,
+          "memoryUsagePpm": 394362,
+          "controllerNumIops": 40,
+          "controllerAvgIoLatencyMicros": 658,
+          "controllerIoBandwidthKbps": 960
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000100",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 221396,
+          "memoryUsagePpm": 625990,
+          "controllerNumIops": 74,
+          "controllerAvgIoLatencyMicros": 1065,
+          "controllerIoBandwidthKbps": 1774
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 237539,
+          "memoryUsagePpm": 625990,
+          "controllerNumIops": 79,
+          "controllerAvgIoLatencyMicros": 992,
+          "controllerIoBandwidthKbps": 1903
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 230621,
+          "memoryUsagePpm": 625990,
+          "controllerNumIops": 77,
+          "controllerAvgIoLatencyMicros": 1022,
+          "controllerIoBandwidthKbps": 1848
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000101",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 247657,
+          "memoryUsagePpm": 362685,
+          "controllerNumIops": 110,
+          "controllerAvgIoLatencyMicros": 634,
+          "controllerIoBandwidthKbps": 2650
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 265715,
+          "memoryUsagePpm": 362685,
+          "controllerNumIops": 118,
+          "controllerAvgIoLatencyMicros": 591,
+          "controllerIoBandwidthKbps": 2843
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 257976,
+          "memoryUsagePpm": 362685,
+          "controllerNumIops": 115,
+          "controllerAvgIoLatencyMicros": 609,
+          "controllerIoBandwidthKbps": 2760
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000102",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 322007,
+          "memoryUsagePpm": 391674,
+          "controllerNumIops": 1113,
+          "controllerAvgIoLatencyMicros": 680,
+          "controllerIoBandwidthKbps": 26703
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 345487,
+          "memoryUsagePpm": 391674,
+          "controllerNumIops": 1194,
+          "controllerAvgIoLatencyMicros": 634,
+          "controllerIoBandwidthKbps": 28650
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 335424,
+          "memoryUsagePpm": 391674,
+          "controllerNumIops": 1159,
+          "controllerAvgIoLatencyMicros": 653,
+          "controllerIoBandwidthKbps": 27816
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000103",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 176125,
+          "memoryUsagePpm": 603269,
+          "controllerNumIops": 185,
+          "controllerAvgIoLatencyMicros": 1029,
+          "controllerIoBandwidthKbps": 4447
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 188968,
+          "memoryUsagePpm": 603269,
+          "controllerNumIops": 199,
+          "controllerAvgIoLatencyMicros": 959,
+          "controllerIoBandwidthKbps": 4771
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 183464,
+          "memoryUsagePpm": 603269,
+          "controllerNumIops": 193,
+          "controllerAvgIoLatencyMicros": 988,
+          "controllerIoBandwidthKbps": 4632
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000104",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 436863,
+          "memoryUsagePpm": 449614,
+          "controllerNumIops": 497,
+          "controllerAvgIoLatencyMicros": 769,
+          "controllerIoBandwidthKbps": 11935
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 468718,
+          "memoryUsagePpm": 449614,
+          "controllerNumIops": 534,
+          "controllerAvgIoLatencyMicros": 717,
+          "controllerIoBandwidthKbps": 12805
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 455066,
+          "memoryUsagePpm": 449614,
+          "controllerNumIops": 518,
+          "controllerAvgIoLatencyMicros": 738,
+          "controllerIoBandwidthKbps": 12432
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000105",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 255462,
+          "memoryUsagePpm": 561699,
+          "controllerNumIops": 437,
+          "controllerAvgIoLatencyMicros": 955,
+          "controllerIoBandwidthKbps": 10483
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 274090,
+          "memoryUsagePpm": 561699,
+          "controllerNumIops": 469,
+          "controllerAvgIoLatencyMicros": 890,
+          "controllerIoBandwidthKbps": 11248
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 266106,
+          "memoryUsagePpm": 561699,
+          "controllerNumIops": 455,
+          "controllerAvgIoLatencyMicros": 917,
+          "controllerIoBandwidthKbps": 10920
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000106",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 209867,
+          "memoryUsagePpm": 584042,
+          "controllerNumIops": 249,
+          "controllerAvgIoLatencyMicros": 989,
+          "controllerIoBandwidthKbps": 5967
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 225169,
+          "memoryUsagePpm": 584042,
+          "controllerNumIops": 267,
+          "controllerAvgIoLatencyMicros": 921,
+          "controllerIoBandwidthKbps": 6402
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 218611,
+          "memoryUsagePpm": 584042,
+          "controllerNumIops": 259,
+          "controllerAvgIoLatencyMicros": 949,
+          "controllerIoBandwidthKbps": 6216
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000107",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 115919,
+          "memoryUsagePpm": 421027,
+          "controllerNumIops": 619,
+          "controllerAvgIoLatencyMicros": 724,
+          "controllerIoBandwidthKbps": 14861
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 124372,
+          "memoryUsagePpm": 421027,
+          "controllerNumIops": 664,
+          "controllerAvgIoLatencyMicros": 675,
+          "controllerIoBandwidthKbps": 15944
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 120749,
+          "memoryUsagePpm": 421027,
+          "controllerNumIops": 645,
+          "controllerAvgIoLatencyMicros": 695,
+          "controllerIoBandwidthKbps": 15480
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000109",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 665934,
+          "memoryUsagePpm": 671353,
+          "controllerNumIops": 552,
+          "controllerAvgIoLatencyMicros": 1133,
+          "controllerIoBandwidthKbps": 13248
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 714492,
+          "memoryUsagePpm": 671353,
+          "controllerNumIops": 592,
+          "controllerAvgIoLatencyMicros": 1056,
+          "controllerIoBandwidthKbps": 14214
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 693681,
+          "memoryUsagePpm": 671353,
+          "controllerNumIops": 575,
+          "controllerAvgIoLatencyMicros": 1088,
+          "controllerIoBandwidthKbps": 13800
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000010a",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 314718,
+          "memoryUsagePpm": 654805,
+          "controllerNumIops": 180,
+          "controllerAvgIoLatencyMicros": 1108,
+          "controllerIoBandwidthKbps": 4332
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 337666,
+          "memoryUsagePpm": 654805,
+          "controllerNumIops": 194,
+          "controllerAvgIoLatencyMicros": 1033,
+          "controllerIoBandwidthKbps": 4647
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 327831,
+          "memoryUsagePpm": 654805,
+          "controllerNumIops": 188,
+          "controllerAvgIoLatencyMicros": 1064,
+          "controllerIoBandwidthKbps": 4512
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000010b",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 253401,
+          "memoryUsagePpm": 677581,
+          "controllerNumIops": 60,
+          "controllerAvgIoLatencyMicros": 1144,
+          "controllerIoBandwidthKbps": 1452
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 271878,
+          "memoryUsagePpm": 677581,
+          "controllerNumIops": 65,
+          "controllerAvgIoLatencyMicros": 1066,
+          "controllerIoBandwidthKbps": 1557
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 263959,
+          "memoryUsagePpm": 677581,
+          "controllerNumIops": 63,
+          "controllerAvgIoLatencyMicros": 1098,
+          "controllerIoBandwidthKbps": 1512
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000010c",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 262515,
+          "memoryUsagePpm": 514224,
+          "controllerNumIops": 91,
+          "controllerAvgIoLatencyMicros": 878,
+          "controllerIoBandwidthKbps": 2189
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 281657,
+          "memoryUsagePpm": 514224,
+          "controllerNumIops": 98,
+          "controllerAvgIoLatencyMicros": 818,
+          "controllerIoBandwidthKbps": 2348
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 273453,
+          "memoryUsagePpm": 514224,
+          "controllerNumIops": 95,
+          "controllerAvgIoLatencyMicros": 843,
+          "controllerIoBandwidthKbps": 2280
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000010d",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 416409,
+          "memoryUsagePpm": 732506,
+          "controllerNumIops": 902,
+          "controllerAvgIoLatencyMicros": 1238,
+          "controllerIoBandwidthKbps": 21658
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 446772,
+          "memoryUsagePpm": 732506,
+          "controllerNumIops": 968,
+          "controllerAvgIoLatencyMicros": 1153,
+          "controllerIoBandwidthKbps": 23237
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 433760,
+          "memoryUsagePpm": 732506,
+          "controllerNumIops": 940,
+          "controllerAvgIoLatencyMicros": 1188,
+          "controllerIoBandwidthKbps": 22560
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000010e",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 164758,
+          "memoryUsagePpm": 469445,
+          "controllerNumIops": 151,
+          "controllerAvgIoLatencyMicros": 808,
+          "controllerIoBandwidthKbps": 3617
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 176771,
+          "memoryUsagePpm": 469445,
+          "controllerNumIops": 162,
+          "controllerAvgIoLatencyMicros": 753,
+          "controllerIoBandwidthKbps": 3881
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 171622,
+          "memoryUsagePpm": 469445,
+          "controllerNumIops": 157,
+          "controllerAvgIoLatencyMicros": 776,
+          "controllerIoBandwidthKbps": 3768
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000010f",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 515223,
+          "memoryUsagePpm": 498074,
+          "controllerNumIops": 399,
+          "controllerAvgIoLatencyMicros": 853,
+          "controllerIoBandwidthKbps": 9585
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 552791,
+          "memoryUsagePpm": 498074,
+          "controllerNumIops": 428,
+          "controllerAvgIoLatencyMicros": 795,
+          "controllerIoBandwidthKbps": 10284
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 536690,
+          "memoryUsagePpm": 498074,
+          "controllerNumIops": 416,
+          "controllerAvgIoLatencyMicros": 819,
+          "controllerIoBandwidthKbps": 9984
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000110",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 253320,
+          "memoryUsagePpm": 571497,
+          "controllerNumIops": 287,
+          "controllerAvgIoLatencyMicros": 969,
+          "controllerIoBandwidthKbps": 6889
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 271792,
+          "memoryUsagePpm": 571497,
+          "controllerNumIops": 308,
+          "controllerAvgIoLatencyMicros": 903,
+          "controllerIoBandwidthKbps": 7391
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 263875,
+          "memoryUsagePpm": 571497,
+          "controllerNumIops": 299,
+          "controllerAvgIoLatencyMicros": 930,
+          "controllerIoBandwidthKbps": 7176
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000112",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 117349,
+          "memoryUsagePpm": 412181,
+          "controllerNumIops": 411,
+          "controllerAvgIoLatencyMicros": 707,
+          "controllerIoBandwidthKbps": 9861
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 125905,
+          "memoryUsagePpm": 412181,
+          "controllerNumIops": 441,
+          "controllerAvgIoLatencyMicros": 659,
+          "controllerIoBandwidthKbps": 10580
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 122238,
+          "memoryUsagePpm": 412181,
+          "controllerNumIops": 428,
+          "controllerAvgIoLatencyMicros": 679,
+          "controllerIoBandwidthKbps": 10272
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000113",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 51689,
+          "memoryUsagePpm": 599168,
+          "controllerNumIops": 12,
+          "controllerAvgIoLatencyMicros": 1017,
+          "controllerIoBandwidthKbps": 300
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 55458,
+          "memoryUsagePpm": 599168,
+          "controllerNumIops": 13,
+          "controllerAvgIoLatencyMicros": 948,
+          "controllerIoBandwidthKbps": 321
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 53843,
+          "memoryUsagePpm": 599168,
+          "controllerNumIops": 13,
+          "controllerAvgIoLatencyMicros": 976,
+          "controllerIoBandwidthKbps": 312
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000114",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 501215,
+          "memoryUsagePpm": 354105,
+          "controllerNumIops": 374,
+          "controllerAvgIoLatencyMicros": 618,
+          "controllerIoBandwidthKbps": 8986
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 537762,
+          "memoryUsagePpm": 354105,
+          "controllerNumIops": 402,
+          "controllerAvgIoLatencyMicros": 576,
+          "controllerIoBandwidthKbps": 9641
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 522099,
+          "memoryUsagePpm": 354105,
+          "controllerNumIops": 390,
+          "controllerAvgIoLatencyMicros": 593,
+          "controllerIoBandwidthKbps": 9360
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000115",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 277350,
+          "memoryUsagePpm": 640802,
+          "controllerNumIops": 150,
+          "controllerAvgIoLatencyMicros": 1091,
+          "controllerIoBandwidthKbps": 3594
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 297574,
+          "memoryUsagePpm": 640802,
+          "controllerNumIops": 161,
+          "controllerAvgIoLatencyMicros": 1017,
+          "controllerIoBandwidthKbps": 3856
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 288907,
+          "memoryUsagePpm": 640802,
+          "controllerNumIops": 156,
+          "controllerAvgIoLatencyMicros": 1047,
+          "controllerIoBandwidthKbps": 3744
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000116",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 213487,
+          "memoryUsagePpm": 613534,
+          "controllerNumIops": 50,
+          "controllerAvgIoLatencyMicros": 1044,
+          "controllerIoBandwidthKbps": 1198
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 229054,
+          "memoryUsagePpm": 613534,
+          "controllerNumIops": 54,
+          "controllerAvgIoLatencyMicros": 973,
+          "controllerIoBandwidthKbps": 1285
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 222382,
+          "memoryUsagePpm": 613534,
+          "controllerNumIops": 52,
+          "controllerAvgIoLatencyMicros": 1002,
+          "controllerIoBandwidthKbps": 1248
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000117",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 258445,
+          "memoryUsagePpm": 375129,
+          "controllerNumIops": 74,
+          "controllerAvgIoLatencyMicros": 655,
+          "controllerIoBandwidthKbps": 1774
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 277290,
+          "memoryUsagePpm": 375129,
+          "controllerNumIops": 79,
+          "controllerAvgIoLatencyMicros": 611,
+          "controllerIoBandwidthKbps": 1903
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 269213,
+          "memoryUsagePpm": 375129,
+          "controllerNumIops": 77,
+          "controllerAvgIoLatencyMicros": 629,
+          "controllerIoBandwidthKbps": 1848
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000118",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 350090,
+          "memoryUsagePpm": 463221,
+          "controllerNumIops": 766,
+          "controllerAvgIoLatencyMicros": 798,
+          "controllerIoBandwidthKbps": 18386
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 375618,
+          "memoryUsagePpm": 463221,
+          "controllerNumIops": 822,
+          "controllerAvgIoLatencyMicros": 744,
+          "controllerIoBandwidthKbps": 19727
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 364677,
+          "memoryUsagePpm": 463221,
+          "controllerNumIops": 798,
+          "controllerAvgIoLatencyMicros": 766,
+          "controllerIoBandwidthKbps": 19152
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000119",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 198329,
+          "memoryUsagePpm": 726235,
+          "controllerNumIops": 127,
+          "controllerAvgIoLatencyMicros": 1227,
+          "controllerIoBandwidthKbps": 3041
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 212790,
+          "memoryUsagePpm": 726235,
+          "controllerNumIops": 136,
+          "controllerAvgIoLatencyMicros": 1144,
+          "controllerIoBandwidthKbps": 3263
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 206592,
+          "memoryUsagePpm": 726235,
+          "controllerNumIops": 132,
+          "controllerAvgIoLatencyMicros": 1178,
+          "controllerIoBandwidthKbps": 3168
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000011b",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 264940,
+          "memoryUsagePpm": 719963,
+          "controllerNumIops": 273,
+          "controllerAvgIoLatencyMicros": 1217,
+          "controllerIoBandwidthKbps": 6543
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 284258,
+          "memoryUsagePpm": 719963,
+          "controllerNumIops": 293,
+          "controllerAvgIoLatencyMicros": 1134,
+          "controllerIoBandwidthKbps": 7020
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 275979,
+          "memoryUsagePpm": 719963,
+          "controllerNumIops": 284,
+          "controllerAvgIoLatencyMicros": 1168,
+          "controllerIoBandwidthKbps": 6816
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000011c",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 190273,
+          "memoryUsagePpm": 481999,
+          "controllerNumIops": 156,
+          "controllerAvgIoLatencyMicros": 829,
+          "controllerIoBandwidthKbps": 3732
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 204147,
+          "memoryUsagePpm": 481999,
+          "controllerNumIops": 167,
+          "controllerAvgIoLatencyMicros": 773,
+          "controllerIoBandwidthKbps": 4005
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 198201,
+          "memoryUsagePpm": 481999,
+          "controllerNumIops": 162,
+          "controllerAvgIoLatencyMicros": 796,
+          "controllerIoBandwidthKbps": 3888
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000011d",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 167381,
+          "memoryUsagePpm": 665122,
+          "controllerNumIops": 384,
+          "controllerAvgIoLatencyMicros": 1123,
+          "controllerIoBandwidthKbps": 9216
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 179586,
+          "memoryUsagePpm": 665122,
+          "controllerNumIops": 412,
+          "controllerAvgIoLatencyMicros": 1047,
+          "controllerIoBandwidthKbps": 9888
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 174356,
+          "memoryUsagePpm": 665122,
+          "controllerNumIops": 400,
+          "controllerAvgIoLatencyMicros": 1078,
+          "controllerIoBandwidthKbps": 9600
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000011e",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 45550,
+          "memoryUsagePpm": 526672,
+          "controllerNumIops": 12,
+          "controllerAvgIoLatencyMicros": 899,
+          "controllerIoBandwidthKbps": 276
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 48872,
+          "memoryUsagePpm": 526672,
+          "controllerNumIops": 12,
+          "controllerAvgIoLatencyMicros": 838,
+          "controllerIoBandwidthKbps": 297
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 47448,
+          "memoryUsagePpm": 526672,
+          "controllerNumIops": 12,
+          "controllerAvgIoLatencyMicros": 863,
+          "controllerIoBandwidthKbps": 288
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-00000000011f",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 530898,
+          "memoryUsagePpm": 505691,
+          "controllerNumIops": 345,
+          "controllerAvgIoLatencyMicros": 861,
+          "controllerIoBandwidthKbps": 8271
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 569610,
+          "memoryUsagePpm": 505691,
+          "controllerNumIops": 370,
+          "controllerAvgIoLatencyMicros": 803,
+          "controllerIoBandwidthKbps": 8874
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 553019,
+          "memoryUsagePpm": 505691,
+          "controllerNumIops": 359,
+          "controllerAvgIoLatencyMicros": 827,
+          "controllerIoBandwidthKbps": 8616
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-000000000120",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 310861,
+          "memoryUsagePpm": 666226,
+          "controllerNumIops": 155,
+          "controllerAvgIoLatencyMicros": 1131,
+          "controllerIoBandwidthKbps": 3709
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 333528,
+          "memoryUsagePpm": 666226,
+          "controllerNumIops": 166,
+          "controllerAvgIoLatencyMicros": 1054,
+          "controllerIoBandwidthKbps": 3980
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 323813,
+          "memoryUsagePpm": 666226,
+          "controllerNumIops": 161,
+          "controllerAvgIoLatencyMicros": 1086,
+          "controllerIoBandwidthKbps": 3864
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 32
+  }
+}

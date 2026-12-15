@@ -1,0 +1,235 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000701",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleTier",
+      "value": "Default",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleTier:Default"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000702",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleTier",
+      "value": "Gold",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleTier:Gold"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000703",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleTier",
+      "value": "Silver",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleTier:Silver"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000704",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleOs",
+      "value": "Linux",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleOs:Linux"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000705",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleOs",
+      "value": "Windows",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleOs:Windows"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000706",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleBackup",
+      "value": "Daily",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleBackup:Daily"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000707",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleBackup",
+      "value": "Weekly",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleBackup:Weekly"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000708",
+      "isSharedWithAllProjects": true,
+      "key": "SystemExampleBackup",
+      "value": "None",
+      "type": "SYSTEM",
+      "description": "Example category SystemExampleBackup:None"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000709",
+      "isSharedWithAllProjects": true,
+      "key": "InternalExampleService",
+      "value": "One",
+      "type": "INTERNAL",
+      "description": "Example category InternalExampleService:One"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-00000000070a",
+      "isSharedWithAllProjects": true,
+      "key": "InternalExampleService",
+      "value": "Two",
+      "type": "INTERNAL",
+      "description": "Example category InternalExampleService:Two"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-00000000070b",
+      "isSharedWithAllProjects": true,
+      "key": "InternalExampleService",
+      "value": "Three",
+      "type": "INTERNAL",
+      "description": "Example category InternalExampleService:Three"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-00000000070c",
+      "isSharedWithAllProjects": true,
+      "key": "InternalExampleService",
+      "value": "Four",
+      "type": "INTERNAL",
+      "description": "Example category InternalExampleService:Four"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-00000000070d",
+      "isSharedWithAllProjects": true,
+      "key": "Environment",
+      "value": "Production",
+      "type": "USER",
+      "description": "Example category Environment:Production",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-00000000070e",
+      "isSharedWithAllProjects": true,
+      "key": "Environment",
+      "value": "Test",
+      "type": "USER",
+      "description": "Example category Environment:Test",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-00000000070f",
+      "isSharedWithAllProjects": true,
+      "key": "Environment",
+      "value": "Development",
+      "type": "USER",
+      "description": "Example category Environment:Development",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000710",
+      "isSharedWithAllProjects": true,
+      "key": "Team",
+      "value": "Web",
+      "type": "USER",
+      "description": "Example category Team:Web",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000711",
+      "isSharedWithAllProjects": true,
+      "key": "Team",
+      "value": "Data",
+      "type": "USER",
+      "description": "Example category Team:Data",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000712",
+      "isSharedWithAllProjects": true,
+      "key": "Team",
+      "value": "Platform",
+      "type": "USER",
+      "description": "Example category Team:Platform",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000713",
+      "isSharedWithAllProjects": true,
+      "key": "Team",
+      "value": "Mail",
+      "type": "USER",
+      "description": "Example category Team:Mail",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000714",
+      "isSharedWithAllProjects": true,
+      "key": "Site",
+      "value": "A",
+      "type": "USER",
+      "description": "Example category Site:A",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000715",
+      "isSharedWithAllProjects": true,
+      "key": "Site",
+      "value": "B",
+      "type": "USER",
+      "description": "Example category Site:B",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000716",
+      "isSharedWithAllProjects": true,
+      "key": "Site",
+      "value": "C",
+      "type": "USER",
+      "description": "Example category Site:C",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000717",
+      "isSharedWithAllProjects": true,
+      "key": "BackupTier",
+      "value": "Gold",
+      "type": "USER",
+      "description": "Example category BackupTier:Gold",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000718",
+      "isSharedWithAllProjects": true,
+      "key": "BackupTier",
+      "value": "Silver",
+      "type": "USER",
+      "description": "Example category BackupTier:Silver",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 24
+  }
+}

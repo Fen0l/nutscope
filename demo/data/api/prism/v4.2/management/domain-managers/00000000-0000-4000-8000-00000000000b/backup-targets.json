@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.management.BackupTarget",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "location": {
+        "$objectType": "prism.v4.management.ClusterLocation",
+        "config": {
+          "$objectType": "prism.v4.management.ClusterReference",
+          "extId": "00000000-0000-4000-8000-00000000010b",
+          "name": "cluster-b"
+        }
+      },
+      "lastSyncTime": "2026-01-30T23:30:00Z",
+      "isBackupPaused": false
+    },
+    {
+      "$objectType": "prism.v4.management.BackupTarget",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "location": {
+        "$objectType": "prism.v4.management.ObjectStoreLocation",
+        "providerConfig": {
+          "$objectType": "prism.v4.management.AWSS3Config",
+          "bucketName": "pc-backup",
+          "region": "us-east-1"
+        },
+        "backupPolicy": {
+          "rpoInMinutes": 60
+        }
+      },
+      "lastSyncTime": "2026-01-30T23:00:00Z",
+      "isBackupPaused": false
+    },
+    {
+      "$objectType": "prism.v4.management.BackupTarget",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "location": {
+        "$objectType": "prism.v4.management.ClusterLocation",
+        "config": {
+          "$objectType": "prism.v4.management.ClusterReference",
+          "extId": "00000000-0000-4000-8000-00000000010c",
+          "name": "cluster-c"
+        }
+      },
+      "lastSyncTime": "2026-01-30T23:30:00Z",
+      "isBackupPaused": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "data": [
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000081",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000000f1",
+        "00000000-0000-4000-8000-0000000000f2"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c1",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e1",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000082",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000000f3",
+        "00000000-0000-4000-8000-000000000321"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c2",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e1",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000083",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000312",
+        "00000000-0000-4000-8000-000000000313"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c1",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e2",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000084",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000330",
+        "00000000-0000-4000-8000-000000000331"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c3",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e1",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000085",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000340",
+        "00000000-0000-4000-8000-000000000341"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c4",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c01",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000086",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000350",
+        "00000000-0000-4000-8000-000000000351"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c5",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c01",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000087",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000360",
+        "00000000-0000-4000-8000-000000000361"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c6",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c01",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000088",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000370",
+        "00000000-0000-4000-8000-000000000371"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c7",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c01",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000089",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000380",
+        "00000000-0000-4000-8000-000000000381"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "hostReference": "00000000-0000-4000-8000-0000000000c8",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c03",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-00000000008a",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000390",
+        "00000000-0000-4000-8000-000000000391"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "hostReference": "00000000-0000-4000-8000-0000000000c9",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c03",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-00000000008b",
+      "name": "br0-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000003a0",
+        "00000000-0000-4000-8000-0000000003a1"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "hostReference": "00000000-0000-4000-8000-0000000000ca",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c03",
+        "name": "vs0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d02",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000322",
+        "00000000-0000-4000-8000-000000000323"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c2",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e2",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d03",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000332",
+        "00000000-0000-4000-8000-000000000333"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c3",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e2",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d04",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000342",
+        "00000000-0000-4000-8000-000000000343"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c4",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c02",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d05",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000352",
+        "00000000-0000-4000-8000-000000000353"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c5",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c02",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d06",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000362",
+        "00000000-0000-4000-8000-000000000363"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c6",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c02",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d07",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000372",
+        "00000000-0000-4000-8000-000000000373"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "hostReference": "00000000-0000-4000-8000-0000000000c7",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c02",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d08",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000382",
+        "00000000-0000-4000-8000-000000000383"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "hostReference": "00000000-0000-4000-8000-0000000000c8",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c04",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d09",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-000000000392",
+        "00000000-0000-4000-8000-000000000393"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "hostReference": "00000000-0000-4000-8000-0000000000c9",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c04",
+        "name": "vs1"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000d0a",
+      "name": "br1-up",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000003a2",
+        "00000000-0000-4000-8000-0000000003a3"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "hostReference": "00000000-0000-4000-8000-0000000000ca",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-000000000c04",
+        "name": "vs1"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 20
+  }
+}

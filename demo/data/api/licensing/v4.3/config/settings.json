@@ -1,0 +1,87 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "isMulticluster": false,
+      "isStandby": false,
+      "hasUltimateTrialEnded": false,
+      "logicalVersion": {
+        "clusterVersion": 1,
+        "licenseVersion": 2
+      },
+      "hasNonCompliantFeatures": false,
+      "isLicenseCheckDisabled": false,
+      "licenseClass": "APPLIANCE",
+      "enforcementPolicy": "ALL",
+      "postPaidConfig": {
+        "category": "$UNKNOWN",
+        "isPulseRequired": false,
+        "billingPlan": "$UNKNOWN",
+        "consumptionType": "$UNKNOWN"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000010b",
+      "isMulticluster": false,
+      "isStandby": false,
+      "hasUltimateTrialEnded": false,
+      "logicalVersion": {
+        "clusterVersion": 1,
+        "licenseVersion": 2
+      },
+      "hasNonCompliantFeatures": false,
+      "isLicenseCheckDisabled": false,
+      "licenseClass": "APPLIANCE",
+      "enforcementPolicy": "ALL",
+      "postPaidConfig": {
+        "category": "$UNKNOWN",
+        "isPulseRequired": false,
+        "billingPlan": "$UNKNOWN",
+        "consumptionType": "$UNKNOWN"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000010c",
+      "isMulticluster": false,
+      "isStandby": false,
+      "hasUltimateTrialEnded": false,
+      "logicalVersion": {
+        "clusterVersion": 1,
+        "licenseVersion": 2
+      },
+      "hasNonCompliantFeatures": false,
+      "isLicenseCheckDisabled": false,
+      "licenseClass": "APPLIANCE",
+      "enforcementPolicy": "ALL",
+      "postPaidConfig": {
+        "category": "$UNKNOWN",
+        "isPulseRequired": false,
+        "billingPlan": "$UNKNOWN",
+        "consumptionType": "$UNKNOWN"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "isMulticluster": true,
+      "isStandby": false,
+      "hasUltimateTrialEnded": true,
+      "logicalVersion": {
+        "clusterVersion": 1,
+        "licenseVersion": 2
+      },
+      "hasNonCompliantFeatures": false,
+      "isLicenseCheckDisabled": false,
+      "licenseClass": "PRISM_CENTRAL",
+      "enforcementPolicy": "ALL",
+      "postPaidConfig": {
+        "category": "$UNKNOWN",
+        "isPulseRequired": false,
+        "billingPlan": "$UNKNOWN",
+        "consumptionType": "$UNKNOWN"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

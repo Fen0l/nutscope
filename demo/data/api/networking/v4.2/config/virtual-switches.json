@@ -1,0 +1,347 @@
+{
+  "data": [
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-0000000000e1",
+      "name": "vs0",
+      "description": "Management and virtual machines",
+      "isDefault": true,
+      "mtu": 1500,
+      "bondMode": "BALANCE_TCP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000000a",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c1",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000000f1",
+                "00000000-0000-4000-8000-0000000000f2"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c2",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000000f3",
+                "00000000-0000-4000-8000-000000000321"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c3",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000330",
+                "00000000-0000-4000-8000-000000000331"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    },
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-0000000000e2",
+      "name": "vs1",
+      "description": "Backup",
+      "isDefault": false,
+      "mtu": 9000,
+      "bondMode": "ACTIVE_BACKUP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000000a",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c1",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000312",
+                "00000000-0000-4000-8000-000000000313"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c2",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000322",
+                "00000000-0000-4000-8000-000000000323"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c3",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000332",
+                "00000000-0000-4000-8000-000000000333"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    },
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-000000000c01",
+      "name": "vs0",
+      "description": "Management and virtual machines",
+      "isDefault": true,
+      "mtu": 1500,
+      "bondMode": "BALANCE_TCP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000010b",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c4",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000340",
+                "00000000-0000-4000-8000-000000000341"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c5",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000350",
+                "00000000-0000-4000-8000-000000000351"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c6",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000360",
+                "00000000-0000-4000-8000-000000000361"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c7",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000370",
+                "00000000-0000-4000-8000-000000000371"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    },
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-000000000c02",
+      "name": "vs1",
+      "description": "Backup",
+      "isDefault": false,
+      "mtu": 9000,
+      "bondMode": "ACTIVE_BACKUP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000010b",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c4",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000342",
+                "00000000-0000-4000-8000-000000000343"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c5",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000352",
+                "00000000-0000-4000-8000-000000000353"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c6",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000362",
+                "00000000-0000-4000-8000-000000000363"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c7",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000372",
+                "00000000-0000-4000-8000-000000000373"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    },
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-000000000c03",
+      "name": "vs0",
+      "description": "Management and virtual machines",
+      "isDefault": true,
+      "mtu": 1500,
+      "bondMode": "BALANCE_TCP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000010c",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c8",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000380",
+                "00000000-0000-4000-8000-000000000381"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c9",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000390",
+                "00000000-0000-4000-8000-000000000391"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000ca",
+              "internalBridgeName": "br0",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000003a0",
+                "00000000-0000-4000-8000-0000000003a1"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    },
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-000000000c04",
+      "name": "vs1",
+      "description": "Backup",
+      "isDefault": false,
+      "mtu": 9000,
+      "bondMode": "ACTIVE_BACKUP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000010c",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c8",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000382",
+                "00000000-0000-4000-8000-000000000383"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c9",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-000000000392",
+                "00000000-0000-4000-8000-000000000393"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000ca",
+              "internalBridgeName": "br1",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000003a2",
+                "00000000-0000-4000-8000-0000000003a3"
+              ],
+              "activeUplink": "eth2",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 6
+  }
+}

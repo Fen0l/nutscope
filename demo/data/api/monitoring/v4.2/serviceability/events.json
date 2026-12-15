@@ -1,0 +1,1869 @@
+{
+  "data": [
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000401",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "cluster",
+        "name": "prism-central",
+        "extId": "00000000-0000-4000-8000-00000000000b"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "prism-central"
+        }
+      ],
+      "eventType": "LicenseAudit",
+      "classifications": [
+        "UserAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "creationTime": "2026-01-30T02:40:00Z",
+      "message": "The licence summary of prism-central was updated.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "clusterName": "prism-central",
+      "title": "Licence summary updated",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000402",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "cluster",
+        "name": "prism-central",
+        "extId": "00000000-0000-4000-8000-00000000000b"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "prism-central"
+        }
+      ],
+      "eventType": "LicenseAudit",
+      "classifications": [
+        "UserAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "creationTime": "2026-01-30T02:42:00Z",
+      "message": "The licence summary of prism-central was updated.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "clusterName": "prism-central",
+      "title": "Licence summary updated",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000040a",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "ci-01",
+        "extId": "00000000-0000-4000-8000-000000000104"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "ci-01"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T04:35:00Z",
+      "message": "CPU usage of ci-01 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000040b",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "node",
+        "name": "host-3",
+        "extId": "00000000-0000-4000-8000-0000000000c3"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "host-3"
+        }
+      ],
+      "eventType": "NodeAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T05:00:00Z",
+      "message": "The control plane agent of the network controller stopped answering on host-3.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000403",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-01",
+        "extId": "00000000-0000-4000-8000-000000000102"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T05:30:00Z",
+      "message": "A recovery point of the virtual machine db-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000404",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-02",
+        "extId": "00000000-0000-4000-8000-00000000010d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T05:32:00Z",
+      "message": "A recovery point of the virtual machine db-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000405",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-03",
+        "extId": "00000000-0000-4000-8000-00000000011d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T05:34:00Z",
+      "message": "A recovery point of the virtual machine file-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000406",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-03",
+        "extId": "00000000-0000-4000-8000-000000000118"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T05:36:00Z",
+      "message": "A recovery point of the virtual machine db-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000407",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mail-01",
+        "extId": "00000000-0000-4000-8000-000000000106"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mail-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T05:38:00Z",
+      "message": "A recovery point of the virtual machine mail-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000408",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-02",
+        "extId": "00000000-0000-4000-8000-000000000112"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T05:40:00Z",
+      "message": "A recovery point of the virtual machine file-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000409",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "volume_group",
+        "name": "vg-backup-staging-1",
+        "extId": "00000000-0000-4000-8000-000000000101"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vg-backup-staging-1"
+        }
+      ],
+      "eventType": "VolumeGroupRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T05:50:00Z",
+      "message": "A recovery point of the volume group vg-backup-staging-1 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Volume group recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000040c",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "build-01",
+        "extId": "00000000-0000-4000-8000-000000000109"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "build-01"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T06:10:00Z",
+      "message": "CPU usage of build-01 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000040d",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "cluster",
+        "name": "cluster-b",
+        "extId": "00000000-0000-4000-8000-00000000010b"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "cluster-b"
+        }
+      ],
+      "eventType": "ClusterAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T08:00:00Z",
+      "message": "Disk latency of cluster-b is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000040e",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-01",
+        "extId": "00000000-0000-4000-8000-000000000102"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T11:30:00Z",
+      "message": "A recovery point of the virtual machine db-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000040f",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-02",
+        "extId": "00000000-0000-4000-8000-00000000010d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T11:32:00Z",
+      "message": "A recovery point of the virtual machine db-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000410",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-03",
+        "extId": "00000000-0000-4000-8000-00000000011d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T11:34:00Z",
+      "message": "A recovery point of the virtual machine file-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000411",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-03",
+        "extId": "00000000-0000-4000-8000-000000000118"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T11:36:00Z",
+      "message": "A recovery point of the virtual machine db-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000412",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mail-01",
+        "extId": "00000000-0000-4000-8000-000000000106"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mail-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T11:38:00Z",
+      "message": "A recovery point of the virtual machine mail-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000413",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-02",
+        "extId": "00000000-0000-4000-8000-000000000112"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T11:40:00Z",
+      "message": "A recovery point of the virtual machine file-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000415",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "cache-02",
+        "extId": "00000000-0000-4000-8000-00000000010e"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "cache-02"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T11:45:00Z",
+      "message": "Memory usage of cache-02 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000414",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "volume_group",
+        "name": "vg-backup-staging-2",
+        "extId": "00000000-0000-4000-8000-000000000102"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vg-backup-staging-2"
+        }
+      ],
+      "eventType": "VolumeGroupRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T11:50:00Z",
+      "message": "A recovery point of the volume group vg-backup-staging-2 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Volume group recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000416",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "node",
+        "name": "host-6",
+        "extId": "00000000-0000-4000-8000-0000000000c6"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "host-6"
+        }
+      ],
+      "eventType": "NodeAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T12:30:00Z",
+      "message": "Memory usage of host-6 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000417",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "ci-03",
+        "extId": "00000000-0000-4000-8000-00000000011a"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "ci-03"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T13:05:00Z",
+      "message": "ci-03 was powered off for longer than usual.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000418",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-01",
+        "extId": "00000000-0000-4000-8000-000000000102"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T17:30:00Z",
+      "message": "A recovery point of the virtual machine db-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000041f",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-02",
+        "extId": "00000000-0000-4000-8000-00000000010d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-02"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T17:30:00Z",
+      "message": "Disk latency of db-02 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000419",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-02",
+        "extId": "00000000-0000-4000-8000-00000000010d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T17:32:00Z",
+      "message": "A recovery point of the virtual machine db-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000041a",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-03",
+        "extId": "00000000-0000-4000-8000-00000000011d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T17:34:00Z",
+      "message": "A recovery point of the virtual machine file-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000041b",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-03",
+        "extId": "00000000-0000-4000-8000-000000000118"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T17:36:00Z",
+      "message": "A recovery point of the virtual machine db-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000041c",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mail-01",
+        "extId": "00000000-0000-4000-8000-000000000106"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mail-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T17:38:00Z",
+      "message": "A recovery point of the virtual machine mail-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000041d",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-02",
+        "extId": "00000000-0000-4000-8000-000000000112"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T17:40:00Z",
+      "message": "A recovery point of the virtual machine file-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000041e",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "volume_group",
+        "name": "vg-backup-staging-1",
+        "extId": "00000000-0000-4000-8000-000000000101"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vg-backup-staging-1"
+        }
+      ],
+      "eventType": "VolumeGroupRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T17:50:00Z",
+      "message": "A recovery point of the volume group vg-backup-staging-1 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Volume group recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000420",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "node",
+        "name": "host-6",
+        "extId": "00000000-0000-4000-8000-0000000000c6"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "host-6"
+        }
+      ],
+      "eventType": "NodeAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T18:10:00Z",
+      "message": "Memory usage of host-6 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000421",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "cluster",
+        "name": "cluster-c",
+        "extId": "00000000-0000-4000-8000-00000000010c"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "cluster-c"
+        }
+      ],
+      "eventType": "ClusterAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T20:00:00Z",
+      "message": "Storage usage of cluster-c grows faster than usual.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005701",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "dc-01",
+        "extId": "00000000-0000-4000-8000-0000000000d1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "dc-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:00:00Z",
+      "message": "A recovery point of the virtual machine dc-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005702",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "dc-02",
+        "extId": "00000000-0000-4000-8000-0000000000d2"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "dc-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:01:00Z",
+      "message": "A recovery point of the virtual machine dc-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005703",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "web-01",
+        "extId": "00000000-0000-4000-8000-000000000100"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "web-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:02:00Z",
+      "message": "A recovery point of the virtual machine web-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005704",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "app-01",
+        "extId": "00000000-0000-4000-8000-000000000101"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "app-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:03:00Z",
+      "message": "A recovery point of the virtual machine app-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005705",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "cache-01",
+        "extId": "00000000-0000-4000-8000-000000000103"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "cache-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:04:00Z",
+      "message": "A recovery point of the virtual machine cache-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005706",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mon-01",
+        "extId": "00000000-0000-4000-8000-000000000105"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mon-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:05:00Z",
+      "message": "A recovery point of the virtual machine mon-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005707",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-01",
+        "extId": "00000000-0000-4000-8000-000000000107"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T22:06:00Z",
+      "message": "A recovery point of the virtual machine file-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005708",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "jump-01",
+        "extId": "00000000-0000-4000-8000-000000000108"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "jump-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T22:07:00Z",
+      "message": "A recovery point of the virtual machine jump-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005709",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "build-01",
+        "extId": "00000000-0000-4000-8000-000000000109"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "build-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:08:00Z",
+      "message": "A recovery point of the virtual machine build-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000570a",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "queue-01",
+        "extId": "00000000-0000-4000-8000-00000000010a"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "queue-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:09:00Z",
+      "message": "A recovery point of the virtual machine queue-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000570b",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "web-02",
+        "extId": "00000000-0000-4000-8000-00000000010b"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "web-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:10:00Z",
+      "message": "A recovery point of the virtual machine web-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000570c",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "app-02",
+        "extId": "00000000-0000-4000-8000-00000000010c"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "app-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:11:00Z",
+      "message": "A recovery point of the virtual machine app-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000570d",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "cache-02",
+        "extId": "00000000-0000-4000-8000-00000000010e"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "cache-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:12:00Z",
+      "message": "A recovery point of the virtual machine cache-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000570e",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "ci-02",
+        "extId": "00000000-0000-4000-8000-00000000010f"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "ci-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T22:13:00Z",
+      "message": "A recovery point of the virtual machine ci-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000570f",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mon-02",
+        "extId": "00000000-0000-4000-8000-000000000110"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mon-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T22:14:00Z",
+      "message": "A recovery point of the virtual machine mon-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000429",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "web-03",
+        "extId": "00000000-0000-4000-8000-000000000116"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "web-03"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:15:00Z",
+      "message": "Network traffic of web-03 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005710",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mail-02",
+        "extId": "00000000-0000-4000-8000-000000000111"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mail-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T22:15:00Z",
+      "message": "A recovery point of the virtual machine mail-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005711",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "build-02",
+        "extId": "00000000-0000-4000-8000-000000000114"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "build-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:16:00Z",
+      "message": "A recovery point of the virtual machine build-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005712",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "queue-02",
+        "extId": "00000000-0000-4000-8000-000000000115"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "queue-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:17:00Z",
+      "message": "A recovery point of the virtual machine queue-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005713",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "web-03",
+        "extId": "00000000-0000-4000-8000-000000000116"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "web-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:18:00Z",
+      "message": "A recovery point of the virtual machine web-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005714",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "app-03",
+        "extId": "00000000-0000-4000-8000-000000000117"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "app-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:19:00Z",
+      "message": "A recovery point of the virtual machine app-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005715",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "ci-03",
+        "extId": "00000000-0000-4000-8000-00000000011a"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "ci-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T22:20:00Z",
+      "message": "A recovery point of the virtual machine ci-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005716",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mon-03",
+        "extId": "00000000-0000-4000-8000-00000000011b"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mon-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:21:00Z",
+      "message": "A recovery point of the virtual machine mon-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005717",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mail-03",
+        "extId": "00000000-0000-4000-8000-00000000011c"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mail-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T22:22:00Z",
+      "message": "A recovery point of the virtual machine mail-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005718",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "jump-03",
+        "extId": "00000000-0000-4000-8000-00000000011e"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "jump-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:23:00Z",
+      "message": "A recovery point of the virtual machine jump-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000005719",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "queue-03",
+        "extId": "00000000-0000-4000-8000-000000000120"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "queue-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T22:24:00Z",
+      "message": "A recovery point of the virtual machine queue-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000422",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-01",
+        "extId": "00000000-0000-4000-8000-000000000102"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T23:30:00Z",
+      "message": "A recovery point of the virtual machine db-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000423",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-02",
+        "extId": "00000000-0000-4000-8000-00000000010d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T23:32:00Z",
+      "message": "A recovery point of the virtual machine db-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000424",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-03",
+        "extId": "00000000-0000-4000-8000-00000000011d"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-30T23:34:00Z",
+      "message": "A recovery point of the virtual machine file-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000425",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "db-03",
+        "extId": "00000000-0000-4000-8000-000000000118"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "db-03"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T23:36:00Z",
+      "message": "A recovery point of the virtual machine db-03 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000426",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "mail-01",
+        "extId": "00000000-0000-4000-8000-000000000106"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "mail-01"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T23:38:00Z",
+      "message": "A recovery point of the virtual machine mail-01 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000427",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "file-02",
+        "extId": "00000000-0000-4000-8000-000000000112"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "file-02"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T23:40:00Z",
+      "message": "A recovery point of the virtual machine file-02 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000428",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "volume_group",
+        "name": "vg-backup-staging-2",
+        "extId": "00000000-0000-4000-8000-000000000102"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vg-backup-staging-2"
+        }
+      ],
+      "eventType": "VolumeGroupRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T23:50:00Z",
+      "message": "A recovery point of the volume group vg-backup-staging-2 was created.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Volume group recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-00000000042a",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "queue-01",
+        "extId": "00000000-0000-4000-8000-00000000010a"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "queue-01"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T23:50:00Z",
+      "message": "CPU usage of queue-01 is above its usual range.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Anomaly detected",
+      "operationType": "UPDATE"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 67
+  }
+}

@@ -1,0 +1,1407 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.21",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.11",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD01142112",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.21",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.11",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD01261082",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000213",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.21",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.11",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD01335532",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000214",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.21",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.11",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD01407279",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.22",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.12",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD02193369",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d4",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.22",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.12",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD02204099",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000223",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.22",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.12",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD02341397",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000224",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.22",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.12",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD02419702",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000231",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c3",
+      "hostName": "host-3",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.23",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.13",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD03189070",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000232",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c3",
+      "hostName": "host-3",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.23",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.13",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD03221556",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000233",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c3",
+      "hostName": "host-3",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.23",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.13",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD03382914",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000234",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c3",
+      "hostName": "host-3",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.23",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.13",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD03449761",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000241",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c4",
+      "hostName": "host-4",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.24",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.14",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD04101483",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000242",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c4",
+      "hostName": "host-4",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.24",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.14",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD04204977",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000243",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c4",
+      "hostName": "host-4",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.24",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.14",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD04339751",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000244",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c4",
+      "hostName": "host-4",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.24",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.14",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD04465892",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000251",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c5",
+      "hostName": "host-5",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.25",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.15",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD05199580",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000252",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c5",
+      "hostName": "host-5",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.25",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.15",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD05290182",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000253",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c5",
+      "hostName": "host-5",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.25",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.15",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD05316304",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000254",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c5",
+      "hostName": "host-5",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.25",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.15",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD05431123",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000261",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c6",
+      "hostName": "host-6",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.26",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.16",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD06181957",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000262",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c6",
+      "hostName": "host-6",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.26",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.16",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD06264415",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000263",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c6",
+      "hostName": "host-6",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.26",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.16",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD06368361",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000264",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c6",
+      "hostName": "host-6",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.26",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.16",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD06438538",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000271",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c7",
+      "hostName": "host-7",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.27",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.17",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD07144402",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000272",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c7",
+      "hostName": "host-7",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.27",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.17",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD07239688",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000273",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c7",
+      "hostName": "host-7",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.27",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.17",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD07343870",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000274",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterName": "cluster-b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c7",
+      "hostName": "host-7",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.27",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.17",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD07402589",
+      "model": "EXAMPLE NVME 4T",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000,
+      "physicalCapacityBytes": 3840000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000281",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c8",
+      "hostName": "host-8",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.28",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.18",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD08112623",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000282",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c8",
+      "hostName": "host-8",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.28",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.18",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD08281429",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000283",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c8",
+      "hostName": "host-8",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.28",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.18",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD08315715",
+      "model": "EXAMPLE HDD 8T",
+      "status": "NORMAL",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000284",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c8",
+      "hostName": "host-8",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.28",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.18",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD08464320",
+      "model": "EXAMPLE HDD 8T",
+      "status": "NORMAL",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000291",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c9",
+      "hostName": "host-9",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.29",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.19",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD09147704",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000292",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c9",
+      "hostName": "host-9",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.29",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.19",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD09229346",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000293",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c9",
+      "hostName": "host-9",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.29",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.19",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD09372340",
+      "model": "EXAMPLE HDD 8T",
+      "status": "NORMAL",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-000000000294",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c9",
+      "hostName": "host-9",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.29",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.19",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD09409495",
+      "model": "EXAMPLE HDD 8T",
+      "status": "NORMAL",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000002a1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000ca",
+      "hostName": "host-10",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.30",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.20",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXD10179133",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000002a2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000ca",
+      "hostName": "host-10",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.30",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.20",
+          "prefixLength": 32
+        }
+      },
+      "location": 2,
+      "serialNumber": "EXD10207207",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000002a3",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000ca",
+      "hostName": "host-10",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.30",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.20",
+          "prefixLength": 32
+        }
+      },
+      "location": 3,
+      "serialNumber": "EXD10381361",
+      "model": "EXAMPLE HDD 8T",
+      "status": "NORMAL",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000002a4",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterName": "cluster-c",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000ca",
+      "hostName": "host-10",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.30",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.20",
+          "prefixLength": 32
+        }
+      },
+      "location": 4,
+      "serialNumber": "EXD10461618",
+      "model": "EXAMPLE HDD 8T",
+      "status": "NORMAL",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 40
+  }
+}

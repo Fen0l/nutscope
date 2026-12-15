@@ -1,0 +1,207 @@
+{
+  "data": [
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "isAcknowledged": true,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "node",
+        "name": "host-3",
+        "extId": "00000000-0000-4000-8000-0000000000c3"
+      },
+      "title": "Network controller agent is down",
+      "alertType": "A1128",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-30T05:00:00Z",
+      "impactTypes": [
+        "AVAILABILITY"
+      ],
+      "message": "The control plane agent of the network controller does not answer on host-3. The network controller is degraded.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "CRITICAL",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-30T05:00:00Z",
+      "primaryImpactType": "AVAILABILITY"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-c",
+        "extId": "00000000-0000-4000-8000-00000000010c"
+      },
+      "title": "LCM upgrade failed",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-30T20:42:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "The upgrade of AOS from 7.5 to 7.5.1 failed on cluster-c during the checks before the upgrade.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "severity": "WARNING",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-30T20:42:00Z",
+      "primaryImpactType": "CONFIGURATION"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-a",
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "title": "SSL certificate expires soon",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-24T06:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "The SSL certificate of cluster-a is close to its end date.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "WARNING",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-24T06:00:00Z",
+      "primaryImpactType": "CONFIGURATION"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d4",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "vm",
+        "name": "ci-01",
+        "extId": "00000000-0000-4000-8000-000000000104"
+      },
+      "title": "Virtual machine is not protected",
+      "alertType": "A1128",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "creationTime": "2026-01-20T12:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "The virtual machine ci-01 is in no protection policy.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "severity": "WARNING",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-20T12:00:00Z",
+      "primaryImpactType": "CONFIGURATION"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d5",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "node",
+        "name": "host-2",
+        "extId": "00000000-0000-4000-8000-0000000000c2"
+      },
+      "title": "Host entered maintenance mode",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "impactTypes": [
+        "AVAILABILITY"
+      ],
+      "message": "host-2 is in maintenance mode. Its virtual machines were moved to other hosts.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "INFO",
+      "isUserDefined": false,
+      "creationTime": "2026-01-30T08:00:00Z",
+      "lastOccurredTime": "2026-01-30T08:00:00Z",
+      "primaryImpactType": "AVAILABILITY"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d6",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "prism-central",
+        "extId": "00000000-0000-4000-8000-00000000000b"
+      },
+      "title": "Licence is close to its limit",
+      "alertType": "A1128",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "creationTime": "2026-01-15T00:00:00Z",
+      "impactTypes": [
+        "CAPACITY"
+      ],
+      "message": "272 of the 288 cores of the licence NCI Pro are in use.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "severity": "WARNING",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-15T00:00:00Z",
+      "primaryImpactType": "CAPACITY"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d7",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-c",
+        "extId": "00000000-0000-4000-8000-00000000010c"
+      },
+      "title": "Security updates are available",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "creationTime": "2026-01-18T00:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "AOS 7.5 on cluster-c has known vulnerabilities that AOS 7.5.1 fixes.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000010c",
+      "severity": "WARNING",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-18T00:00:00Z",
+      "primaryImpactType": "CONFIGURATION"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d8",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "vm",
+        "name": "file-03",
+        "extId": "00000000-0000-4000-8000-00000000011d"
+      },
+      "title": "Replication took longer than usual",
+      "alertType": "A1128",
+      "creationTime": "2026-01-30T15:40:00Z",
+      "impactTypes": [
+        "PERFORMANCE"
+      ],
+      "message": "The last recovery point of file-03 reached cluster-c later than usual.",
+      "severity": "INFO",
+      "isUserDefined": false,
+      "clusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "lastOccurredTime": "2026-01-30T15:40:00Z",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000010b",
+      "primaryImpactType": "PERFORMANCE"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

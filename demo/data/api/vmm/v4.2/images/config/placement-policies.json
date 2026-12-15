@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.images.config.PlacementPolicy",
+      "extId": "00000000-0000-4000-8000-000000000b01",
+      "createTime": "2026-01-05T09:00:00Z",
+      "lastUpdateTime": "2026-01-06T09:00:00Z",
+      "ownerExtId": "00000000-0000-4000-8000-0000000000e1",
+      "ownerName": "admin",
+      "name": "images-on-every-cluster",
+      "placementType": "SOFT",
+      "enforcementState": "ACTIVE"
+    },
+    {
+      "$objectType": "vmm.v4.images.config.PlacementPolicy",
+      "extId": "00000000-0000-4000-8000-000000000b02",
+      "createTime": "2026-01-05T09:00:00Z",
+      "lastUpdateTime": "2026-01-06T09:00:00Z",
+      "ownerExtId": "00000000-0000-4000-8000-0000000000e1",
+      "ownerName": "admin",
+      "name": "golden-images-on-cluster-b",
+      "placementType": "HARD",
+      "enforcementState": "SUSPENDED"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

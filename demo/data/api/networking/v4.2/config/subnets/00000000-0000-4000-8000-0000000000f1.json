@@ -1,0 +1,82 @@
+{
+  "data": {
+    "$objectType": "networking.v4.config.Subnet",
+    "extId": "00000000-0000-4000-8000-0000000000f1",
+    "name": "vlan-101-servers-a",
+    "subnetType": "VLAN",
+    "networkId": 101,
+    "clusterReference": "00000000-0000-4000-8000-00000000000a",
+    "clusterReferenceList": [
+      "00000000-0000-4000-8000-00000000000a"
+    ],
+    "virtualSwitchReference": "00000000-0000-4000-8000-0000000000e1",
+    "isExternal": false,
+    "isAdvancedNetworking": false,
+    "hypervisorType": "acropolis",
+    "ipConfig": [
+      {
+        "$objectType": "networking.v4.config.IPConfig",
+        "ipv4": {
+          "$objectType": "networking.v4.config.IPv4Config",
+          "ipSubnet": {
+            "$objectType": "networking.v4.config.IPv4Subnet",
+            "ip": {
+              "$objectType": "common.v1.config.IPv4Address",
+              "value": "198.51.100.0",
+              "prefixLength": 32
+            },
+            "prefixLength": 26
+          },
+          "defaultGatewayIp": {
+            "$objectType": "common.v1.config.IPv4Address",
+            "value": "198.51.100.1",
+            "prefixLength": 32
+          },
+          "poolList": [
+            {
+              "$objectType": "networking.v4.config.IPv4Pool",
+              "startIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "198.51.100.10",
+                "prefixLength": 32
+              },
+              "endIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "198.51.100.29",
+                "prefixLength": 32
+              }
+            },
+            {
+              "$objectType": "networking.v4.config.IPv4Pool",
+              "startIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "198.51.100.40",
+                "prefixLength": 32
+              },
+              "endIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "198.51.100.59",
+                "prefixLength": 32
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "ipUsage": {
+      "numMacs": 11,
+      "numAssignedIPs": 11,
+      "numFreeIPs": 50,
+      "ipPoolUsages": [
+        {
+          "numFreeIPs": 9,
+          "numTotalIPs": 20
+        },
+        {
+          "numFreeIPs": 20,
+          "numTotalIPs": 20
+        }
+      ]
+    }
+  }
+}

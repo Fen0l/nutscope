@@ -1,0 +1,14 @@
+{
+  "data": {
+    "$objectType": "lifecycle.v4.resources.StatusInfo",
+    "frameworkVersion": {
+      "$objectType": "lifecycle.v4.resources.FrameworkVersionInfo",
+      "currentVersion": "3.4",
+      "availableVersion": "3.4",
+      "isUpdateNeeded": false
+    },
+    "isCancelIntentSet": false,
+    "isUrlAccessible": true,
+    "isRestrictedMode": false
+  }
+}

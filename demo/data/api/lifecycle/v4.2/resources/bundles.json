@@ -1,0 +1,131 @@
+{
+  "data": [
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000801",
+      "name": "example-pc-7.5.1.tar.gz",
+      "sizeBytes": 9200000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000811",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000821",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-pc-7.5.1.tar.gz",
+              "sizeBytes": 9200000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000801"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+          "isStub": false,
+          "entityClass": "PC Core Cluster",
+          "entityModel": "PC",
+          "entityVersion": "7.5.1",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "createdTime": "2026-01-26T13:21:00Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000802",
+      "name": "example-aos-7.5.1.tar.gz",
+      "sizeBytes": 6100000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000812",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000822",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-aos-7.5.1.tar.gz",
+              "sizeBytes": 6100000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000802"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+          "isStub": false,
+          "entityClass": "Core Cluster",
+          "entityModel": "AOS",
+          "entityVersion": "7.5.1",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "createdTime": "2026-01-12T10:00:00Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000803",
+      "name": "example-ahv-11.0.tar.gz",
+      "sizeBytes": 2900000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000813",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000823",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-ahv-11.0.tar.gz",
+              "sizeBytes": 2900000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000803"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+          "isStub": false,
+          "entityClass": "Hypervisor",
+          "entityModel": "AHV",
+          "entityVersion": "11.0",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "createdTime": "2025-10-06T09:40:00Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000804",
+      "name": "example-nic-firmware-1.1.tar.gz",
+      "sizeBytes": 85000000,
+      "type": "FIRMWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000814",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000824",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-nic-firmware-1.1.tar.gz",
+              "sizeBytes": 85000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000804"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+          "isStub": false,
+          "entityClass": "NICs",
+          "entityModel": "Example NIC 25G",
+          "entityVersion": "1.1",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "createdTime": "2025-10-06T09:55:00Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

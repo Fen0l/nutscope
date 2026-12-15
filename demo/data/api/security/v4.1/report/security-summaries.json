@@ -1,0 +1,199 @@
+{
+  "data": [
+    {
+      "$objectType": "security.v4.report.SecuritySummary",
+      "extId": "00000000-0000-4000-8000-0000000000a1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "securityConfigSummary": {
+        "isSecureBootEnabled": false,
+        "isClusterLockdownEnabled": false,
+        "isLogForwardingEnabled": true,
+        "isConsentBannerEnabled": true,
+        "currentIssueCount": 2
+      },
+      "stigSummary": {
+        "passedCount": 38,
+        "failedCount": 4,
+        "notApplicableCount": 5,
+        "currentIssueCount": 4,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 4,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "vulnerabilitiesSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ],
+        "vulnerabilityDetails": [
+          {
+            "installedVersion": "7.5.1",
+            "softwareType": "AOS"
+          }
+        ]
+      },
+      "passwordSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "trendType": "DAY",
+      "lastRefreshTime": "2026-01-30T22:29:39.600445157Z"
+    },
+    {
+      "$objectType": "security.v4.report.SecuritySummary",
+      "extId": "00000000-0000-4000-8000-0000000000b1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "vulnerabilitiesSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ],
+        "vulnerabilityDetails": [
+          {
+            "installedVersion": "pc.7.5.1",
+            "softwareType": "PC"
+          }
+        ]
+      },
+      "passwordSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "trendType": "DAY",
+      "lastRefreshTime": "2026-01-30T22:29:39.600445157Z"
+    },
+    {
+      "$objectType": "security.v4.report.SecuritySummary",
+      "extId": "00000000-0000-4000-8000-000000004001",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "securityConfigSummary": {
+        "isSecureBootEnabled": true,
+        "isClusterLockdownEnabled": false,
+        "isLogForwardingEnabled": true,
+        "isConsentBannerEnabled": true,
+        "currentIssueCount": 1
+      },
+      "stigSummary": {
+        "passedCount": 39,
+        "failedCount": 3,
+        "notApplicableCount": 5,
+        "currentIssueCount": 3,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 3,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "vulnerabilitiesSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ],
+        "vulnerabilityDetails": [
+          {
+            "installedVersion": "7.5.1",
+            "softwareType": "AOS"
+          }
+        ]
+      },
+      "passwordSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "trendType": "DAY",
+      "lastRefreshTime": "2026-01-30T22:29:39.600445157Z"
+    },
+    {
+      "$objectType": "security.v4.report.SecuritySummary",
+      "extId": "00000000-0000-4000-8000-000000004002",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "securityConfigSummary": {
+        "isSecureBootEnabled": false,
+        "isClusterLockdownEnabled": false,
+        "isLogForwardingEnabled": true,
+        "isConsentBannerEnabled": true,
+        "currentIssueCount": 2
+      },
+      "stigSummary": {
+        "passedCount": 35,
+        "failedCount": 7,
+        "notApplicableCount": 5,
+        "currentIssueCount": 7,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 7,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "vulnerabilitiesSummary": {
+        "currentIssueCount": 3,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 3,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ],
+        "vulnerabilityDetails": [
+          {
+            "installedVersion": "7.5",
+            "softwareType": "AOS"
+          }
+        ]
+      },
+      "passwordSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "trendType": "DAY",
+      "lastRefreshTime": "2026-01-30T22:29:39.600445157Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

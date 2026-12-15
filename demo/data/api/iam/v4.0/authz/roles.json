@@ -1,0 +1,582 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000221",
+      "displayName": "Super Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 1,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000222",
+      "displayName": "Prism Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000223",
+      "displayName": "Prism Viewer",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 1,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000224",
+      "displayName": "Cluster Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 2,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000225",
+      "displayName": "Cluster Viewer",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000226",
+      "displayName": "Self-Service Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000227",
+      "displayName": "Project Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000228",
+      "displayName": "Project Manager",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000229",
+      "displayName": "Developer",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-00000000022a",
+      "displayName": "Consumer",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-00000000022b",
+      "displayName": "Operator",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-00000000022c",
+      "displayName": "Network Infra Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 1,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-00000000022d",
+      "displayName": "VPC Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-00000000022e",
+      "displayName": "Storage Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-00000000022f",
+      "displayName": "Storage Viewer",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000230",
+      "displayName": "Virtual Machine Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 3,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000231",
+      "displayName": "Virtual Machine Operator",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000232",
+      "displayName": "Backup Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000233",
+      "displayName": "Disaster Recovery Admin",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000234",
+      "displayName": "Security Auditor",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-03-01T00:00:00Z",
+      "lastUpdatedTime": "2025-03-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000235",
+      "displayName": "Backup Operator Example",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 2,
+      "assignedUserGroupsCount": 1,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-06-12T08:30:00Z",
+      "lastUpdatedTime": "2025-09-02T13:05:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000236",
+      "displayName": "Monitoring Read Only Example",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 3,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-06-12T08:30:00Z",
+      "lastUpdatedTime": "2025-09-02T13:05:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000237",
+      "displayName": "Template Publisher Example",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-0000000002ff"
+      ],
+      "createdTime": "2025-06-12T08:30:00Z",
+      "lastUpdatedTime": "2025-09-02T13:05:00Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 23
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "data": {
+    "$objectType": "networking.v4.config.Subnet",
+    "extId": "00000000-0000-4000-8000-0000000000f5",
+    "name": "overlay-tenant-1",
+    "subnetType": "OVERLAY",
+    "networkId": 5001,
+    "isExternal": false,
+    "isAdvancedNetworking": false,
+    "hypervisorType": "acropolis",
+    "vpcReference": "00000000-0000-4000-8000-0000000000d9",
+    "ipConfig": [
+      {
+        "$objectType": "networking.v4.config.IPConfig",
+        "ipv4": {
+          "$objectType": "networking.v4.config.IPv4Config",
+          "ipSubnet": {
+            "$objectType": "networking.v4.config.IPv4Subnet",
+            "ip": {
+              "$objectType": "common.v1.config.IPv4Address",
+              "value": "203.0.113.0",
+              "prefixLength": 32
+            },
+            "prefixLength": 25
+          },
+          "defaultGatewayIp": {
+            "$objectType": "common.v1.config.IPv4Address",
+            "value": "203.0.113.1",
+            "prefixLength": 32
+          },
+          "poolList": [
+            {
+              "$objectType": "networking.v4.config.IPv4Pool",
+              "startIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "203.0.113.10",
+                "prefixLength": 32
+              },
+              "endIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "203.0.113.49",
+                "prefixLength": 32
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "ipUsage": {
+      "numMacs": 6,
+      "numAssignedIPs": 6,
+      "numFreeIPs": 119,
+      "ipPoolUsages": [
+        {
+          "numFreeIPs": 34,
+          "numTotalIPs": 40
+        }
+      ]
+    }
+  }
+}

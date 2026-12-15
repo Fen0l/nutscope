@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.content.Image",
+      "extId": "00000000-0000-4000-8000-0000000000f1",
+      "name": "linux-server-9",
+      "type": "DISK_IMAGE",
+      "sizeBytes": 10000000000,
+      "clusterLocationExtIds": [
+        "00000000-0000-4000-8000-00000000000a",
+        "00000000-0000-4000-8000-00000000010b"
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.content.Image",
+      "extId": "00000000-0000-4000-8000-0000000000f2",
+      "name": "linux-desktop-4",
+      "type": "DISK_IMAGE",
+      "sizeBytes": 20000000000,
+      "clusterLocationExtIds": [
+        "00000000-0000-4000-8000-00000000000a",
+        "00000000-0000-4000-8000-00000000010b",
+        "00000000-0000-4000-8000-00000000010c"
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.content.Image",
+      "extId": "00000000-0000-4000-8000-0000000000f3",
+      "name": "linux-server-9-installer",
+      "type": "ISO_IMAGE",
+      "sizeBytes": 1000000000,
+      "clusterLocationExtIds": [
+        "00000000-0000-4000-8000-00000000000a"
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

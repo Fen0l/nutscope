@@ -1,0 +1,65 @@
+{
+  "data": {
+    "$objectType": "networking.v4.config.Subnet",
+    "extId": "00000000-0000-4000-8000-000000000f08",
+    "name": "vlan-301-servers-c",
+    "subnetType": "VLAN",
+    "networkId": 301,
+    "clusterReference": "00000000-0000-4000-8000-00000000010c",
+    "clusterReferenceList": [
+      "00000000-0000-4000-8000-00000000010c"
+    ],
+    "virtualSwitchReference": "00000000-0000-4000-8000-000000000c03",
+    "isExternal": false,
+    "isAdvancedNetworking": false,
+    "hypervisorType": "acropolis",
+    "ipConfig": [
+      {
+        "$objectType": "networking.v4.config.IPConfig",
+        "ipv4": {
+          "$objectType": "networking.v4.config.IPv4Config",
+          "ipSubnet": {
+            "$objectType": "networking.v4.config.IPv4Subnet",
+            "ip": {
+              "$objectType": "common.v1.config.IPv4Address",
+              "value": "198.51.100.128",
+              "prefixLength": 32
+            },
+            "prefixLength": 26
+          },
+          "defaultGatewayIp": {
+            "$objectType": "common.v1.config.IPv4Address",
+            "value": "198.51.100.129",
+            "prefixLength": 32
+          },
+          "poolList": [
+            {
+              "$objectType": "networking.v4.config.IPv4Pool",
+              "startIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "198.51.100.138",
+                "prefixLength": 32
+              },
+              "endIp": {
+                "$objectType": "common.v1.config.IPv4Address",
+                "value": "198.51.100.187",
+                "prefixLength": 32
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "ipUsage": {
+      "numMacs": 9,
+      "numAssignedIPs": 9,
+      "numFreeIPs": 52,
+      "ipPoolUsages": [
+        {
+          "numFreeIPs": 41,
+          "numTotalIPs": 50
+        }
+      ]
+    }
+  }
+}

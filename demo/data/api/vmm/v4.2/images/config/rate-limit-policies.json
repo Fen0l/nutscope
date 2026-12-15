@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000e11",
+      "name": "slow-site",
+      "rateLimitKbps": 60000
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

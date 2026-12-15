@@ -1,0 +1,44 @@
+{
+  "data": {
+    "$objectType": "networking.v4.config.Subnet",
+    "extId": "00000000-0000-4000-8000-0000000000f4",
+    "name": "vlan-104-management-a",
+    "subnetType": "VLAN",
+    "networkId": 104,
+    "clusterReference": "00000000-0000-4000-8000-00000000000a",
+    "clusterReferenceList": [
+      "00000000-0000-4000-8000-00000000000a"
+    ],
+    "virtualSwitchReference": "00000000-0000-4000-8000-0000000000e1",
+    "isExternal": false,
+    "isAdvancedNetworking": false,
+    "hypervisorType": "acropolis",
+    "ipConfig": [
+      {
+        "$objectType": "networking.v4.config.IPConfig",
+        "ipv4": {
+          "$objectType": "networking.v4.config.IPv4Config",
+          "ipSubnet": {
+            "$objectType": "networking.v4.config.IPv4Subnet",
+            "ip": {
+              "$objectType": "common.v1.config.IPv4Address",
+              "value": "192.0.2.0",
+              "prefixLength": 32
+            },
+            "prefixLength": 24
+          },
+          "defaultGatewayIp": {
+            "$objectType": "common.v1.config.IPv4Address",
+            "value": "192.0.2.1",
+            "prefixLength": 32
+          }
+        }
+      }
+    ],
+    "ipUsage": {
+      "numMacs": 3,
+      "numAssignedIPs": 4,
+      "numFreeIPs": 249
+    }
+  }
+}

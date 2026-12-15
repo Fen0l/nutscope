@@ -1,0 +1,111 @@
+{
+  "data": [
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000101",
+      "name": "vg-backup-staging-1",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "EXTERNAL",
+      "protocol": "ISCSI",
+      "description": "Attached to an external iSCSI client",
+      "targetName": "vg-backup-staging-1-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000102",
+      "name": "vg-backup-staging-2",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "EXTERNAL",
+      "protocol": "ISCSI",
+      "description": "Attached to an external iSCSI client",
+      "targetName": "vg-backup-staging-2-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000103",
+      "name": "vg-file-02-data",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "DIRECT",
+      "protocol": "ISCSI",
+      "description": "Attached to a virtual machine",
+      "targetName": "vg-file-02-data-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000104",
+      "name": "vg-db-01-data",
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "DIRECT",
+      "protocol": "ISCSI",
+      "description": "Attached to a virtual machine",
+      "targetName": "vg-db-01-data-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000105",
+      "name": "vg-db-02-data",
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "DIRECT",
+      "protocol": "ISCSI",
+      "description": "Attached to a virtual machine",
+      "targetName": "vg-db-02-data-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000106",
+      "name": "vg-ci-cache",
+      "clusterReference": "00000000-0000-4000-8000-00000000010b",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "NONE",
+      "protocol": "NOT_ASSIGNED",
+      "description": "Not attached",
+      "targetName": "vg-ci-cache-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000107",
+      "name": "vg-db-03-data",
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "DIRECT",
+      "protocol": "ISCSI",
+      "description": "Attached to a virtual machine",
+      "targetName": "vg-db-03-data-target",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000108",
+      "name": "vg-archive",
+      "clusterReference": "00000000-0000-4000-8000-00000000010c",
+      "usageType": "USER",
+      "sharingStatus": "SHARED",
+      "attachmentType": "EXTERNAL",
+      "protocol": "ISCSI",
+      "description": "Attached to an external iSCSI client",
+      "targetName": "vg-archive-target",
+      "isHidden": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

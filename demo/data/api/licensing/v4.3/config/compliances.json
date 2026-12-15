@@ -1,0 +1,81 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "isMulticluster": false,
+      "type": "NUTANIX",
+      "isDeleted": false,
+      "services": [
+        {
+          "name": "AOS",
+          "licenseType": "NCI",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        },
+        {
+          "name": "FILE",
+          "licenseType": "NUS",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000010b",
+      "isMulticluster": false,
+      "type": "NUTANIX",
+      "isDeleted": false,
+      "services": [
+        {
+          "name": "AOS",
+          "licenseType": "NCI",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        },
+        {
+          "name": "FILE",
+          "licenseType": "NUS",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000010c",
+      "isMulticluster": false,
+      "type": "NUTANIX",
+      "isDeleted": false,
+      "services": [
+        {
+          "name": "AOS",
+          "licenseType": "NCI",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        },
+        {
+          "name": "FILE",
+          "licenseType": "NUS",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "isMulticluster": true,
+      "type": "NUTANIX",
+      "isDeleted": false,
+      "services": [
+        {
+          "name": "OBJECT",
+          "licenseType": "NUS",
+          "isCompliant": true,
+          "enforcementLevel": "$UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

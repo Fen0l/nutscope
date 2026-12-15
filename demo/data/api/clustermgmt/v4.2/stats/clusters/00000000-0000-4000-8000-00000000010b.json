@@ -1,0 +1,158 @@
+{
+  "data": {
+    "$objectType": "clustermgmt.v4.stats.ClusterStats",
+    "extId": "00000000-0000-4000-8000-00000000010b",
+    "storageCapacityBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 56000000000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 56000000000000
+      }
+    ],
+    "storageUsageBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 18480000000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 18476304000000
+      }
+    ],
+    "freePhysicalStorageBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 37520000000000
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 37527504000000
+      }
+    ],
+    "hypervisorCpuUsagePpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 273018
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 264827
+      }
+    ],
+    "aggregateHypervisorMemoryUsagePpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 283854
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 283286
+      }
+    ],
+    "memoryCapacityBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 1649267441664
+      }
+    ],
+    "overallMemoryUsageBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 468151435264
+      }
+    ],
+    "controllerNumIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 5187
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 4980
+      }
+    ],
+    "controllerNumReadIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 1971
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 1892
+      }
+    ],
+    "controllerNumWriteIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 3216
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 3087
+      }
+    ],
+    "controllerAvgIoLatencyUsecs": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 1258
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 1296
+      }
+    ],
+    "controllerAvgReadIoLatencyUsecs": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 881
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 907
+      }
+    ],
+    "controllerAvgWriteIoLatencyUsecs": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 1485
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 1529
+      }
+    ],
+    "ioBandwidthKbps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 124488
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 119508
+      }
+    ],
+    "controllerReadIoBandwidthKbps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 59130
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 56765
+      }
+    ],
+    "controllerWriteIoBandwidthKbps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 65358
+      },
+      {
+        "timestamp": "2026-01-30T23:58:00Z",
+        "value": 62744
+      }
+    ]
+  }
+}

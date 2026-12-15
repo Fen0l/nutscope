@@ -1,0 +1,145 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a1",
+      "operation": "kVmCreate",
+      "operationDescription": "Create VM",
+      "createdTime": "2026-01-29T09:30:05Z",
+      "startedTime": "2026-01-29T09:30:05Z",
+      "progressPercentage": 100,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-000000005801",
+          "rel": "vmm:ahv:config:vm",
+          "name": "sandbox-02"
+        }
+      ],
+      "isCancelable": false,
+      "status": "FAILED",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e3",
+        "name": "someone@example.com"
+      },
+      "completedTime": "2026-01-29T09:30:50Z",
+      "errorMessages": [
+        {
+          "message": "The virtual machine sandbox-02 could not be created: the image linux-server-9 is not on cluster-c.",
+          "severity": "ERROR",
+          "code": "EXA-10001",
+          "locale": "en_US"
+        }
+      ]
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a2",
+      "operation": "kVmCreate",
+      "operationDescription": "Create VM",
+      "createdTime": "2026-01-28T14:12:00Z",
+      "startedTime": "2026-01-28T14:12:00Z",
+      "progressPercentage": 100,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-000000005801",
+          "rel": "vmm:ahv:config:vm",
+          "name": "sandbox-02"
+        }
+      ],
+      "isCancelable": false,
+      "status": "FAILED",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e3",
+        "name": "someone@example.com"
+      },
+      "completedTime": "2026-01-28T14:12:40Z",
+      "errorMessages": [
+        {
+          "message": "The virtual machine sandbox-02 could not be created: the image linux-server-9 is not on cluster-c.",
+          "severity": "ERROR",
+          "code": "EXA-10001",
+          "locale": "en_US"
+        }
+      ]
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a3",
+      "operation": "kExampleParent",
+      "operationDescription": "Create VM from template",
+      "createdTime": "2026-01-29T09:30:00Z",
+      "startedTime": "2026-01-29T09:30:00Z",
+      "progressPercentage": 100,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-000000005801",
+          "rel": "vmm:ahv:config:vm",
+          "name": "sandbox-02"
+        }
+      ],
+      "isCancelable": false,
+      "status": "FAILED",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e3",
+        "name": "someone@example.com"
+      },
+      "completedTime": "2026-01-29T09:30:50Z",
+      "errorMessages": [
+        {
+          "message": "The virtual machine sandbox-02 could not be created: the image linux-server-9 is not on cluster-c.",
+          "severity": "ERROR",
+          "code": "EXA-10001",
+          "locale": "en_US"
+        }
+      ],
+      "numberOfSubtasks": 1
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a4",
+      "operation": "kVmCreate",
+      "operationDescription": "Create VM",
+      "createdTime": "2026-01-30T23:55:00Z",
+      "startedTime": "2026-01-30T23:55:00Z",
+      "progressPercentage": 60,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-000000005802",
+          "rel": "vmm:ahv:config:vm",
+          "name": "sandbox-02"
+        }
+      ],
+      "isCancelable": false,
+      "status": "RUNNING",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e3",
+        "name": "someone@example.com"
+      }
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a5",
+      "operation": "kExampleParent",
+      "operationDescription": "Create recovery point",
+      "createdTime": "2026-01-30T23:52:00Z",
+      "startedTime": "2026-01-30T23:52:00Z",
+      "progressPercentage": 40,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-00000000010b",
+          "rel": "vmm:ahv:config:vm",
+          "name": "web-02"
+        }
+      ],
+      "isCancelable": false,
+      "status": "RUNNING",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e2",
+        "name": "svc-reporting"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

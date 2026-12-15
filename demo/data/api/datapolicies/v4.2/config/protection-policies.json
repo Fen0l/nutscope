@@ -1,0 +1,106 @@
+{
+  "data": [
+    {
+      "$objectType": "datapolicies.v4.config.ProtectionPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000f1",
+      "name": "silver-daily-local",
+      "isApprovalPolicyNeeded": false,
+      "replicationLocations": [
+        {
+          "replicationSubLocation": {
+            "$objectType": "datapolicies.v4.config.NutanixCluster",
+            "clusterExtIds": [
+              "00000000-0000-4000-8000-00000000000a",
+              "00000000-0000-4000-8000-00000000010b",
+              "00000000-0000-4000-8000-00000000010c"
+            ]
+          },
+          "label": "0",
+          "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+          "isPrimary": true
+        }
+      ],
+      "replicationConfigurations": [
+        {
+          "sourceLocationLabel": "0",
+          "schedule": {
+            "retention": {
+              "$objectType": "datapolicies.v4.config.LinearRetention",
+              "local": 3
+            },
+            "recoveryPointType": "CRASH_CONSISTENT",
+            "recoveryPointObjectiveTimeSeconds": 86400
+          }
+        }
+      ],
+      "categoryIds": [
+        "00000000-0000-4000-8000-000000000718"
+      ]
+    },
+    {
+      "$objectType": "datapolicies.v4.config.ProtectionPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000f2",
+      "name": "gold-6h-replicated",
+      "isApprovalPolicyNeeded": false,
+      "replicationLocations": [
+        {
+          "replicationSubLocation": {
+            "$objectType": "datapolicies.v4.config.NutanixCluster",
+            "clusterExtIds": [
+              "00000000-0000-4000-8000-00000000000a",
+              "00000000-0000-4000-8000-00000000010b"
+            ]
+          },
+          "label": "0",
+          "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+          "isPrimary": true
+        },
+        {
+          "replicationSubLocation": {
+            "$objectType": "datapolicies.v4.config.NutanixCluster",
+            "clusterExtIds": [
+              "00000000-0000-4000-8000-00000000010c"
+            ]
+          },
+          "label": "1",
+          "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+          "isPrimary": false
+        }
+      ],
+      "replicationConfigurations": [
+        {
+          "sourceLocationLabel": "0",
+          "remoteLocationLabel": "1",
+          "schedule": {
+            "retention": {
+              "$objectType": "datapolicies.v4.config.LinearRetention",
+              "local": 8,
+              "remote": 8
+            },
+            "recoveryPointType": "CRASH_CONSISTENT",
+            "recoveryPointObjectiveTimeSeconds": 21600
+          }
+        },
+        {
+          "sourceLocationLabel": "1",
+          "remoteLocationLabel": "0",
+          "schedule": {
+            "retention": {
+              "$objectType": "datapolicies.v4.config.LinearRetention",
+              "local": 8,
+              "remote": 8
+            },
+            "recoveryPointType": "CRASH_CONSISTENT",
+            "recoveryPointObjectiveTimeSeconds": 21600
+          }
+        }
+      ],
+      "categoryIds": [
+        "00000000-0000-4000-8000-000000000717"
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

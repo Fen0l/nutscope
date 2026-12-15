@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000801",
+      "name": "vpc-prod",
+      "vpcType": "REGULAR",
+      "scope": "VMS",
+      "externalSubnets": [
+        {
+          "subnetReference": "00000000-0000-4000-8000-0000000008a0",
+          "activeGatewayCount": 2
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000802",
+      "name": "vpc-test",
+      "vpcType": "REGULAR",
+      "scope": "VMS",
+      "externalSubnets": [
+        {
+          "subnetReference": "00000000-0000-4000-8000-0000000008a0",
+          "activeGatewayCount": 1
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000803",
+      "name": "vpc-lab",
+      "vpcType": "REGULAR",
+      "scope": "VMS",
+      "externalSubnets": []
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000804",
+      "name": "transit",
+      "vpcType": "TRANSIT",
+      "scope": "VMS",
+      "externalSubnets": [
+        {
+          "subnetReference": "00000000-0000-4000-8000-0000000008a0",
+          "activeGatewayCount": 2
+        },
+        {
+          "subnetReference": "00000000-0000-4000-8000-0000000008a1",
+          "activeGatewayCount": 1
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

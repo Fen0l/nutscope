@@ -1,0 +1,32 @@
+{
+  "data": {
+    "$objectType": "monitoring.v4.serviceability.AlertEmailConfiguration",
+    "defaultNutanixEmail": "nobody@example.com",
+    "isEnabled": true,
+    "hasDefaultNutanixEmail": false,
+    "isEmailDigestEnabled": true,
+    "isEmptyAlertEmailDigestSkipped": true,
+    "emailTemplate": {
+      "$objectType": "monitoring.v4.serviceability.EmailTemplate"
+    },
+    "tunnelDetails": {
+      "$objectType": "monitoring.v4.serviceability.RemoteTunnelDetails",
+      "connectionStatus": {
+        "$objectType": "monitoring.v4.serviceability.CommunicationStatus",
+        "lastCheckedTime": "2026-01-30T23:30:00Z",
+        "status": "DISABLED",
+        "message": {
+          "$objectType": "monitoring.v4.serviceability.ParameterizedMessage"
+        }
+      },
+      "transportStatus": {
+        "$objectType": "monitoring.v4.serviceability.CommunicationStatus",
+        "lastCheckedTime": "2026-01-30T23:30:00Z",
+        "lastSuccessfulTransmissionTime": "2026-01-30T22:00:00Z",
+        "status": "SUCCESS"
+      }
+    },
+    "alertEmailDigestSendTime": "10:00"
+  },
+  "metadata": {}
+}

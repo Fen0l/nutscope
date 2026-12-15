@@ -1,0 +1,67 @@
+{
+  "data": [
+    {
+      "$objectType": "lifecycle.v4.resources.LcmSummary",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterType": "AOS",
+      "currentVersion": "3.4",
+      "availableVersion": "3.4",
+      "isUrlAccessible": true,
+      "hasAvailableUpgrades": false,
+      "isLastInventorySuccessful": true,
+      "isLastUpgradeSuccessful": true,
+      "isInventoryIncomplete": false,
+      "lastInventoryTime": "2026-01-30T02:13:20Z",
+      "lastUpgradeTime": "2026-01-28T22:35:00Z",
+      "connectivityType": "DARKSITE_WEB_SERVER"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmSummary",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "clusterType": "PRISM_CENTRAL",
+      "currentVersion": "3.4",
+      "availableVersion": "3.4",
+      "isUrlAccessible": true,
+      "hasAvailableUpgrades": false,
+      "isLastInventorySuccessful": true,
+      "isInventoryIncomplete": false,
+      "connectivityType": "DARKSITE_WEB_SERVER",
+      "isLastUpgradeSuccessful": true,
+      "lastInventoryTime": "2026-01-30T09:02:45Z",
+      "lastUpgradeTime": "2026-01-27T21:05:00Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmSummary",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "clusterType": "AOS",
+      "currentVersion": "3.4",
+      "availableVersion": "3.4",
+      "isUrlAccessible": true,
+      "hasAvailableUpgrades": false,
+      "isLastInventorySuccessful": true,
+      "isLastUpgradeSuccessful": true,
+      "isInventoryIncomplete": false,
+      "lastInventoryTime": "2026-01-30T03:13:20Z",
+      "lastUpgradeTime": "2026-01-29T22:50:00Z",
+      "connectivityType": "DARKSITE_WEB_SERVER"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmSummary",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010c",
+      "clusterType": "AOS",
+      "currentVersion": "3.4",
+      "availableVersion": "3.4",
+      "isUrlAccessible": true,
+      "hasAvailableUpgrades": true,
+      "isLastInventorySuccessful": true,
+      "isLastUpgradeSuccessful": false,
+      "isInventoryIncomplete": false,
+      "lastInventoryTime": "2026-01-30T04:13:20Z",
+      "lastUpgradeTime": "2026-01-30T20:42:00Z",
+      "connectivityType": "DARKSITE_WEB_SERVER"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

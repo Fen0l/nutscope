@@ -1,0 +1,77 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000a01",
+      "name": "rule-1",
+      "priority": 101,
+      "vpcExtId": "00000000-0000-4000-8000-000000000801",
+      "policies": [
+        {
+          "policyAction": {
+            "actionType": "PERMIT"
+          },
+          "isBidirectional": false
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000a02",
+      "name": "rule-2",
+      "priority": 102,
+      "vpcExtId": "00000000-0000-4000-8000-000000000801",
+      "policies": [
+        {
+          "policyAction": {
+            "actionType": "PERMIT"
+          },
+          "isBidirectional": false
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000a03",
+      "name": "rule-3",
+      "priority": 103,
+      "vpcExtId": "00000000-0000-4000-8000-000000000801",
+      "policies": [
+        {
+          "policyAction": {
+            "actionType": "PERMIT"
+          },
+          "isBidirectional": false
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000a04",
+      "name": "rule-4",
+      "priority": 104,
+      "vpcExtId": "00000000-0000-4000-8000-000000000802",
+      "policies": [
+        {
+          "policyAction": {
+            "actionType": "PERMIT"
+          },
+          "isBidirectional": false
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000a05",
+      "name": "rule-5",
+      "priority": 105,
+      "vpcExtId": "00000000-0000-4000-8000-0000000008ff",
+      "policies": [
+        {
+          "policyAction": {
+            "actionType": "PERMIT"
+          },
+          "isBidirectional": false
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

@@ -1,0 +1,2497 @@
+{
+  "data": [
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000562b",
+      "creationTime": "2026-01-29T22:00:00Z",
+      "totalExclusiveUsageBytes": 4926606528,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-dc-01",
+      "expirationTime": "2026-02-01T22:00:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d1"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000562d",
+      "creationTime": "2026-01-29T22:01:00Z",
+      "totalExclusiveUsageBytes": 8521916173,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-dc-02",
+      "expirationTime": "2026-02-01T22:01:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d2"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000562f",
+      "creationTime": "2026-01-29T22:02:00Z",
+      "totalExclusiveUsageBytes": 1511812004,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-web-01",
+      "expirationTime": "2026-02-01T22:02:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000100"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005631",
+      "creationTime": "2026-01-29T22:03:00Z",
+      "totalExclusiveUsageBytes": 1803210706,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-app-01",
+      "expirationTime": "2026-02-01T22:03:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000101"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005633",
+      "creationTime": "2026-01-29T22:04:00Z",
+      "totalExclusiveUsageBytes": 2007615851,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-cache-01",
+      "expirationTime": "2026-02-01T22:04:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000103"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005635",
+      "creationTime": "2026-01-29T22:05:00Z",
+      "totalExclusiveUsageBytes": 8372284820,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mon-01",
+      "expirationTime": "2026-02-01T22:05:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000105"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005637",
+      "creationTime": "2026-01-29T22:06:00Z",
+      "totalExclusiveUsageBytes": 4151961703,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-file-01",
+      "expirationTime": "2026-02-01T22:06:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000107"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005639",
+      "creationTime": "2026-01-29T22:07:00Z",
+      "totalExclusiveUsageBytes": 3529984219,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-jump-01",
+      "expirationTime": "2026-02-01T22:07:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000108"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000563b",
+      "creationTime": "2026-01-29T22:08:00Z",
+      "totalExclusiveUsageBytes": 5564537327,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-build-01",
+      "expirationTime": "2026-02-01T22:08:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000109"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000563d",
+      "creationTime": "2026-01-29T22:09:00Z",
+      "totalExclusiveUsageBytes": 2765929366,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-queue-01",
+      "expirationTime": "2026-02-01T22:09:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010a"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000563f",
+      "creationTime": "2026-01-29T22:10:00Z",
+      "totalExclusiveUsageBytes": 1120481730,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-web-02",
+      "expirationTime": "2026-02-01T22:10:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005641",
+      "creationTime": "2026-01-29T22:11:00Z",
+      "totalExclusiveUsageBytes": 1767872964,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-app-02",
+      "expirationTime": "2026-02-01T22:11:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005643",
+      "creationTime": "2026-01-29T22:12:00Z",
+      "totalExclusiveUsageBytes": 6129052060,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-cache-02",
+      "expirationTime": "2026-02-01T22:12:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010e"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005645",
+      "creationTime": "2026-01-29T22:13:00Z",
+      "totalExclusiveUsageBytes": 5909531921,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-ci-02",
+      "expirationTime": "2026-02-01T22:13:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010f"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005647",
+      "creationTime": "2026-01-29T22:14:00Z",
+      "totalExclusiveUsageBytes": 5550785106,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mon-02",
+      "expirationTime": "2026-02-01T22:14:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000110"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005649",
+      "creationTime": "2026-01-29T22:15:00Z",
+      "totalExclusiveUsageBytes": 7897325817,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mail-02",
+      "expirationTime": "2026-02-01T22:15:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000111"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000564b",
+      "creationTime": "2026-01-29T22:16:00Z",
+      "totalExclusiveUsageBytes": 8456118817,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-build-02",
+      "expirationTime": "2026-02-01T22:16:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000114"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000564d",
+      "creationTime": "2026-01-29T22:17:00Z",
+      "totalExclusiveUsageBytes": 3720646500,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-queue-02",
+      "expirationTime": "2026-02-01T22:17:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000115"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000564f",
+      "creationTime": "2026-01-29T22:18:00Z",
+      "totalExclusiveUsageBytes": 8564557317,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-web-03",
+      "expirationTime": "2026-02-01T22:18:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000116"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005651",
+      "creationTime": "2026-01-29T22:19:00Z",
+      "totalExclusiveUsageBytes": 7916647803,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-app-03",
+      "expirationTime": "2026-02-01T22:19:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000117"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005653",
+      "creationTime": "2026-01-29T22:20:00Z",
+      "totalExclusiveUsageBytes": 2292064932,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-ci-03",
+      "expirationTime": "2026-02-01T22:20:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011a"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005655",
+      "creationTime": "2026-01-29T22:21:00Z",
+      "totalExclusiveUsageBytes": 2064501645,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mon-03",
+      "expirationTime": "2026-02-01T22:21:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011b"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005657",
+      "creationTime": "2026-01-29T22:22:00Z",
+      "totalExclusiveUsageBytes": 6189039972,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mail-03",
+      "expirationTime": "2026-02-01T22:22:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011c"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005659",
+      "creationTime": "2026-01-29T22:23:00Z",
+      "totalExclusiveUsageBytes": 4047853935,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-jump-03",
+      "expirationTime": "2026-02-01T22:23:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011e"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000565b",
+      "creationTime": "2026-01-29T22:24:00Z",
+      "totalExclusiveUsageBytes": 7413406043,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-queue-03",
+      "expirationTime": "2026-02-01T22:24:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000120"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005601",
+      "creationTime": "2026-01-30T05:30:00Z",
+      "totalExclusiveUsageBytes": 1585607888,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-01",
+      "expirationTime": "2026-02-01T05:30:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005607",
+      "creationTime": "2026-01-30T05:32:00Z",
+      "totalExclusiveUsageBytes": 8109284284,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-02",
+      "expirationTime": "2026-02-01T05:32:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000560d",
+      "creationTime": "2026-01-30T05:34:00Z",
+      "totalExclusiveUsageBytes": 6409565604,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-03",
+      "expirationTime": "2026-02-01T05:34:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005613",
+      "creationTime": "2026-01-30T05:36:00Z",
+      "totalExclusiveUsageBytes": 1394262168,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-03",
+      "expirationTime": "2026-02-01T05:36:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000118"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005619",
+      "creationTime": "2026-01-30T05:38:00Z",
+      "totalExclusiveUsageBytes": 4414074204,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-mail-01",
+      "expirationTime": "2026-02-01T05:38:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000106"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000561f",
+      "creationTime": "2026-01-30T05:40:00Z",
+      "totalExclusiveUsageBytes": 4659944854,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-02",
+      "expirationTime": "2026-02-01T05:40:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000112"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005625",
+      "creationTime": "2026-01-30T05:50:00Z",
+      "totalExclusiveUsageBytes": 8421209290,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-vg-backup-staging-1",
+      "expirationTime": "2026-02-01T05:50:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-000000000101"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005602",
+      "creationTime": "2026-01-30T11:30:00Z",
+      "totalExclusiveUsageBytes": 6877607500,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-01",
+      "expirationTime": "2026-02-01T11:30:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005608",
+      "creationTime": "2026-01-30T11:32:00Z",
+      "totalExclusiveUsageBytes": 2817415460,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-02",
+      "expirationTime": "2026-02-01T11:32:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000560e",
+      "creationTime": "2026-01-30T11:34:00Z",
+      "totalExclusiveUsageBytes": 3936139064,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-03",
+      "expirationTime": "2026-02-01T11:34:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005614",
+      "creationTime": "2026-01-30T11:36:00Z",
+      "totalExclusiveUsageBytes": 7596288645,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-03",
+      "expirationTime": "2026-02-01T11:36:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000118"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000561a",
+      "creationTime": "2026-01-30T11:38:00Z",
+      "totalExclusiveUsageBytes": 5919057344,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-mail-01",
+      "expirationTime": "2026-02-01T11:38:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000106"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005620",
+      "creationTime": "2026-01-30T11:40:00Z",
+      "totalExclusiveUsageBytes": 6208966023,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-02",
+      "expirationTime": "2026-02-01T11:40:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000112"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005628",
+      "creationTime": "2026-01-30T11:50:00Z",
+      "totalExclusiveUsageBytes": 2479284776,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-vg-backup-staging-2",
+      "expirationTime": "2026-02-01T11:50:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005603",
+      "creationTime": "2026-01-30T17:30:00Z",
+      "totalExclusiveUsageBytes": 3440830338,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-01",
+      "expirationTime": "2026-02-01T17:30:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005604",
+      "creationTime": "2026-01-30T17:30:00Z",
+      "totalExclusiveUsageBytes": 2236269200,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-01",
+      "expirationTime": "2026-02-01T17:30:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005609",
+      "creationTime": "2026-01-30T17:32:00Z",
+      "totalExclusiveUsageBytes": 6191728906,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-02",
+      "expirationTime": "2026-02-01T17:32:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000560a",
+      "creationTime": "2026-01-30T17:32:00Z",
+      "totalExclusiveUsageBytes": 7454809596,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-02",
+      "expirationTime": "2026-02-01T17:32:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000560f",
+      "creationTime": "2026-01-30T17:34:00Z",
+      "totalExclusiveUsageBytes": 8246437490,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-03",
+      "expirationTime": "2026-02-01T17:34:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005610",
+      "creationTime": "2026-01-30T17:34:00Z",
+      "totalExclusiveUsageBytes": 4928607076,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-03",
+      "expirationTime": "2026-02-01T17:34:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005615",
+      "creationTime": "2026-01-30T17:36:00Z",
+      "totalExclusiveUsageBytes": 3278843807,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-03",
+      "expirationTime": "2026-02-01T17:36:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000118"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005616",
+      "creationTime": "2026-01-30T17:36:00Z",
+      "totalExclusiveUsageBytes": 2838764248,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-03",
+      "expirationTime": "2026-02-01T17:36:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000118"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000561b",
+      "creationTime": "2026-01-30T17:38:00Z",
+      "totalExclusiveUsageBytes": 2489121898,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-mail-01",
+      "expirationTime": "2026-02-01T17:38:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000106"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000561c",
+      "creationTime": "2026-01-30T17:38:00Z",
+      "totalExclusiveUsageBytes": 3164053404,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-mail-01",
+      "expirationTime": "2026-02-01T17:38:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000106"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005621",
+      "creationTime": "2026-01-30T17:40:00Z",
+      "totalExclusiveUsageBytes": 2830470301,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-02",
+      "expirationTime": "2026-02-01T17:40:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000112"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005622",
+      "creationTime": "2026-01-30T17:40:00Z",
+      "totalExclusiveUsageBytes": 7301013488,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-02",
+      "expirationTime": "2026-02-01T17:40:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000112"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005626",
+      "creationTime": "2026-01-30T17:50:00Z",
+      "totalExclusiveUsageBytes": 6584337404,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-vg-backup-staging-1",
+      "expirationTime": "2026-02-01T17:50:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-000000000101"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005627",
+      "creationTime": "2026-01-30T17:50:00Z",
+      "totalExclusiveUsageBytes": 3554285363,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-vg-backup-staging-1",
+      "expirationTime": "2026-02-01T17:50:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-000000000101"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000562c",
+      "creationTime": "2026-01-30T22:00:00Z",
+      "totalExclusiveUsageBytes": 4264355166,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-dc-01",
+      "expirationTime": "2026-02-02T22:00:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d1"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000562e",
+      "creationTime": "2026-01-30T22:01:00Z",
+      "totalExclusiveUsageBytes": 1609484210,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-dc-02",
+      "expirationTime": "2026-02-02T22:01:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d2"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005630",
+      "creationTime": "2026-01-30T22:02:00Z",
+      "totalExclusiveUsageBytes": 7693767766,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-web-01",
+      "expirationTime": "2026-02-02T22:02:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000100"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005632",
+      "creationTime": "2026-01-30T22:03:00Z",
+      "totalExclusiveUsageBytes": 8334161716,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-app-01",
+      "expirationTime": "2026-02-02T22:03:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000101"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005634",
+      "creationTime": "2026-01-30T22:04:00Z",
+      "totalExclusiveUsageBytes": 8131080719,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-cache-01",
+      "expirationTime": "2026-02-02T22:04:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000103"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005636",
+      "creationTime": "2026-01-30T22:05:00Z",
+      "totalExclusiveUsageBytes": 1749898466,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mon-01",
+      "expirationTime": "2026-02-02T22:05:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000105"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005638",
+      "creationTime": "2026-01-30T22:06:00Z",
+      "totalExclusiveUsageBytes": 5045424060,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-file-01",
+      "expirationTime": "2026-02-02T22:06:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000107"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000563a",
+      "creationTime": "2026-01-30T22:07:00Z",
+      "totalExclusiveUsageBytes": 6599995335,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-jump-01",
+      "expirationTime": "2026-02-02T22:07:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000108"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000563c",
+      "creationTime": "2026-01-30T22:08:00Z",
+      "totalExclusiveUsageBytes": 4579181323,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-build-01",
+      "expirationTime": "2026-02-02T22:08:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000109"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000563e",
+      "creationTime": "2026-01-30T22:09:00Z",
+      "totalExclusiveUsageBytes": 7362667684,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-queue-01",
+      "expirationTime": "2026-02-02T22:09:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010a"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005640",
+      "creationTime": "2026-01-30T22:10:00Z",
+      "totalExclusiveUsageBytes": 8062159456,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-web-02",
+      "expirationTime": "2026-02-02T22:10:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005642",
+      "creationTime": "2026-01-30T22:11:00Z",
+      "totalExclusiveUsageBytes": 8361242898,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-app-02",
+      "expirationTime": "2026-02-02T22:11:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005644",
+      "creationTime": "2026-01-30T22:12:00Z",
+      "totalExclusiveUsageBytes": 3062825095,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-cache-02",
+      "expirationTime": "2026-02-02T22:12:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010e"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005646",
+      "creationTime": "2026-01-30T22:13:00Z",
+      "totalExclusiveUsageBytes": 3280008749,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-ci-02",
+      "expirationTime": "2026-02-02T22:13:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010f"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005648",
+      "creationTime": "2026-01-30T22:14:00Z",
+      "totalExclusiveUsageBytes": 4594789104,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mon-02",
+      "expirationTime": "2026-02-02T22:14:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000110"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000564a",
+      "creationTime": "2026-01-30T22:15:00Z",
+      "totalExclusiveUsageBytes": 1307855373,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mail-02",
+      "expirationTime": "2026-02-02T22:15:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000111"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000564c",
+      "creationTime": "2026-01-30T22:16:00Z",
+      "totalExclusiveUsageBytes": 1686702909,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-build-02",
+      "expirationTime": "2026-02-02T22:16:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000114"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000564e",
+      "creationTime": "2026-01-30T22:17:00Z",
+      "totalExclusiveUsageBytes": 6408861810,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-queue-02",
+      "expirationTime": "2026-02-02T22:17:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000115"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005650",
+      "creationTime": "2026-01-30T22:18:00Z",
+      "totalExclusiveUsageBytes": 1564045082,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-web-03",
+      "expirationTime": "2026-02-02T22:18:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000116"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005652",
+      "creationTime": "2026-01-30T22:19:00Z",
+      "totalExclusiveUsageBytes": 1264671840,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-app-03",
+      "expirationTime": "2026-02-02T22:19:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000117"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005654",
+      "creationTime": "2026-01-30T22:20:00Z",
+      "totalExclusiveUsageBytes": 6914493270,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-ci-03",
+      "expirationTime": "2026-02-02T22:20:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011a"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005656",
+      "creationTime": "2026-01-30T22:21:00Z",
+      "totalExclusiveUsageBytes": 7127331889,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mon-03",
+      "expirationTime": "2026-02-02T22:21:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011b"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005658",
+      "creationTime": "2026-01-30T22:22:00Z",
+      "totalExclusiveUsageBytes": 3001473558,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-mail-03",
+      "expirationTime": "2026-02-02T22:22:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011c"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000565a",
+      "creationTime": "2026-01-30T22:23:00Z",
+      "totalExclusiveUsageBytes": 5150851723,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-jump-03",
+      "expirationTime": "2026-02-02T22:23:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011e"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000565c",
+      "creationTime": "2026-01-30T22:24:00Z",
+      "totalExclusiveUsageBytes": 2732229120,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "silver-daily-local-queue-03",
+      "expirationTime": "2026-02-02T22:24:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000120"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005605",
+      "creationTime": "2026-01-30T23:30:00Z",
+      "totalExclusiveUsageBytes": 3637107057,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-01",
+      "expirationTime": "2026-02-01T23:30:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005606",
+      "creationTime": "2026-01-30T23:30:00Z",
+      "totalExclusiveUsageBytes": 2021748329,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-01",
+      "expirationTime": "2026-02-01T23:30:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000560b",
+      "creationTime": "2026-01-30T23:32:00Z",
+      "totalExclusiveUsageBytes": 6050378752,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-02",
+      "expirationTime": "2026-02-01T23:32:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000560c",
+      "creationTime": "2026-01-30T23:32:00Z",
+      "totalExclusiveUsageBytes": 7607275271,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-02",
+      "expirationTime": "2026-02-01T23:32:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000010d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005611",
+      "creationTime": "2026-01-30T23:34:00Z",
+      "totalExclusiveUsageBytes": 8226307207,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-03",
+      "expirationTime": "2026-02-01T23:34:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005612",
+      "creationTime": "2026-01-30T23:34:00Z",
+      "totalExclusiveUsageBytes": 4966981519,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-03",
+      "expirationTime": "2026-02-01T23:34:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010b"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-00000000011d"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005617",
+      "creationTime": "2026-01-30T23:36:00Z",
+      "totalExclusiveUsageBytes": 3328441812,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-03",
+      "expirationTime": "2026-02-01T23:36:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000118"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005618",
+      "creationTime": "2026-01-30T23:36:00Z",
+      "totalExclusiveUsageBytes": 2829427362,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-db-03",
+      "expirationTime": "2026-02-01T23:36:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000118"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000561d",
+      "creationTime": "2026-01-30T23:38:00Z",
+      "totalExclusiveUsageBytes": 2714780319,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-mail-01",
+      "expirationTime": "2026-02-01T23:38:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000106"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000561e",
+      "creationTime": "2026-01-30T23:38:00Z",
+      "totalExclusiveUsageBytes": 2978885479,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010b"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-mail-01",
+      "expirationTime": "2026-02-01T23:38:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000010c"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000106"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005623",
+      "creationTime": "2026-01-30T23:40:00Z",
+      "totalExclusiveUsageBytes": 2835914966,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-02",
+      "expirationTime": "2026-02-01T23:40:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000112"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005624",
+      "creationTime": "2026-01-30T23:40:00Z",
+      "totalExclusiveUsageBytes": 7291769098,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-file-02",
+      "expirationTime": "2026-02-01T23:40:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-000000000112"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-000000005629",
+      "creationTime": "2026-01-30T23:50:00Z",
+      "totalExclusiveUsageBytes": 6629705489,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-vg-backup-staging-2",
+      "expirationTime": "2026-02-01T23:50:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-00000000562a",
+      "creationTime": "2026-01-30T23:50:00Z",
+      "totalExclusiveUsageBytes": 3508813356,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000010c"
+        }
+      ],
+      "isSecure": false,
+      "name": "gold-6h-replicated-vg-backup-staging-2",
+      "expirationTime": "2026-02-01T23:50:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-000000000102"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 92
+  }
+}

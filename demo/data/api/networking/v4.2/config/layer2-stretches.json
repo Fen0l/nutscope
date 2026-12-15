@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000b01",
+      "name": "stretch-prod",
+      "connectionType": "VXLAN",
+      "mtu": 1392,
+      "vni": 10001,
+      "remoteStretchStatus": [
+        {
+          "status": {
+            "interfaceState": "UP",
+            "detail": ""
+          }
+        },
+        {
+          "status": {
+            "interfaceState": "UP",
+            "detail": ""
+          }
+        },
+        {
+          "status": {
+            "interfaceState": "DOWN",
+            "detail": ""
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

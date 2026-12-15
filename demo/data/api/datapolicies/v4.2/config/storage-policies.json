@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "$objectType": "datapolicies.v4.config.StoragePolicy",
+      "extId": "00000000-0000-4000-8000-0000000000f3",
+      "name": "production-compressed",
+      "categoryExtIds": [
+        "00000000-0000-4000-8000-00000000070d"
+      ],
+      "compressionSpec": {
+        "compressionState": "INLINE"
+      },
+      "encryptionSpec": {
+        "encryptionState": "SYSTEM_DERIVED"
+      },
+      "faultToleranceSpec": {
+        "replicationFactor": "TWO"
+      },
+      "policyType": "SYSTEM"
+    },
+    {
+      "$objectType": "datapolicies.v4.config.StoragePolicy",
+      "extId": "00000000-0000-4000-8000-0000000000f4",
+      "name": "test-default",
+      "policyType": "USER",
+      "categoryExtIds": [
+        "00000000-0000-4000-8000-00000000070e"
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}
