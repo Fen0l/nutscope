@@ -1,0 +1,98 @@
+{
+  "data": [
+    {
+      "$objectType": "networking.v4.config.NetworkController",
+      "extId": "00000000-0000-4000-8000-000000000070",
+      "controllerVersion": "1.0.0",
+      "minimumAHVVersion": "1.0",
+      "minimumNOSVersion": "1.0",
+      "controllerStatus": "DEGRADED",
+      "defaultVlanStack": "LEGACY",
+      "controllerHealth": {
+        "$objectType": "networking.v4.config.ControllerHealth",
+        "sharedServices": [
+          {
+            "$objectType": "networking.v4.config.SharedServiceHealth",
+            "service": "CONFIGURATION_DATABASE",
+            "state": "UP"
+          },
+          {
+            "$objectType": "networking.v4.config.SharedServiceHealth",
+            "service": "CORE_SERVICE",
+            "state": "DEGRADED"
+          }
+        ],
+        "clusters": [
+          {
+            "$objectType": "networking.v4.config.ClusterHealth",
+            "clusterName": "cluster-a",
+            "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+            "connectionStatus": "UP",
+            "nodes": [
+              {
+                "$objectType": "networking.v4.config.NodeHealth",
+                "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+                "nodeIp": {
+                  "$objectType": "common.v1.config.IPAddress",
+                  "ipv4": {
+                    "$objectType": "common.v1.config.IPv4Address",
+                    "value": "192.0.2.11",
+                    "prefixLength": 32
+                  }
+                },
+                "nodeServices": [
+                  {
+                    "$objectType": "networking.v4.config.NodeServiceHealth",
+                    "service": "CONTROL_PLANE_AGENT",
+                    "state": "UP"
+                  }
+                ]
+              },
+              {
+                "$objectType": "networking.v4.config.NodeHealth",
+                "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+                "nodeIp": {
+                  "$objectType": "common.v1.config.IPAddress",
+                  "ipv4": {
+                    "$objectType": "common.v1.config.IPv4Address",
+                    "value": "192.0.2.12",
+                    "prefixLength": 32
+                  }
+                },
+                "nodeServices": [
+                  {
+                    "$objectType": "networking.v4.config.NodeServiceHealth",
+                    "service": "CONTROL_PLANE_AGENT",
+                    "state": "UP"
+                  }
+                ]
+              },
+              {
+                "$objectType": "networking.v4.config.NodeHealth",
+                "nodeExtId": "00000000-0000-4000-8000-0000000000c3",
+                "nodeIp": {
+                  "$objectType": "common.v1.config.IPAddress",
+                  "ipv4": {
+                    "$objectType": "common.v1.config.IPv4Address",
+                    "value": "192.0.2.13",
+                    "prefixLength": 32
+                  }
+                },
+                "nodeServices": [
+                  {
+                    "$objectType": "networking.v4.config.NodeServiceHealth",
+                    "service": "CONTROL_PLANE_AGENT",
+                    "state": "DOWN"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

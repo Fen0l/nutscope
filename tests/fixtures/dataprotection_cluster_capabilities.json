@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "$objectType": "dataprotection.v4.config.DataProtectionClusterCapability",
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "capabilities": [
+        {
+          "capabilityName": "SUPPORTS_NEAR_SYNC",
+          "isSupported": true
+        },
+        {
+          "capabilityName": "SUPPORTS_POLICY_BASED_RP_RETENTION",
+          "isSupported": false
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

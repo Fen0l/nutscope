@@ -1,0 +1,232 @@
+from collections import Counter
+
+from prometheus_client import Metric
+from prometheus_client.core import GaugeMetricFamily
+
+from nutscope.capacity import host_labels
+from nutscope.clusters import Names, cluster_labels
+from nutscope.prism import Client
+
+DISKS = "/api/clustermgmt/v4.2/config/disks"
+HOST_NICS = "/api/clustermgmt/v4.2/config/host-nics"
+HOSTS = "/api/clustermgmt/v4.2/config/hosts"
+
+LABELS = ["cluster", "cluster_ext_id"]
+DISK_LABELS = [*LABELS, "host", "disk", "serial_number"]
+NIC_LABELS = [*LABELS, "host", "nic"]
+HOST_LABELS = [*LABELS, "host"]
+
+LINK_UP = {"1": 1, "0": 0}
+
+
+def collect_disks(client: Client, names: Names) -> list[Metric]:
+    return disk_metrics(client.read_list(DISKS), names)
+
+
+def disk_metrics(disks: list[dict], names: Names) -> list[Metric]:
+    status = GaugeMetricFamily(
+        "nutscope_hardware_disk_status",
+        "Always 1. One series per disk. status is NORMAL for a disk in its normal state, "
+        "other values are MARKED_FOR_REMOVAL_BUT_NOT_DETACHABLE, DETACHABLE and "
+        "DATA_MIGRATION_INITIATED: they follow the removal of a disk, none of them says "
+        "that a disk failed. online is false for a disk that is offline. unhealthy is "
+        "true for a disk that is unhealthy. A label is empty when the answer lacks the "
+        "field. disk is the slot of the disk in its host, or its serial number when no "
+        "slot is given. Source: clustermgmt disks, status, storageTier, "
+        "diskAdvanceConfig.isOnline, diskAdvanceConfig.isUnhealthy, location and "
+        "serialNumber.",
+        labels=[*DISK_LABELS, "storage_tier", "status", "online", "unhealthy"],
+    )
+    size = GaugeMetricFamily(
+        "nutscope_hardware_disk_size_bytes",
+        "Size of the disk, in bytes. Source: clustermgmt disks, diskSizeBytes.",
+        labels=[*DISK_LABELS, "storage_tier"],
+    )
+    physical = GaugeMetricFamily(
+        "nutscope_hardware_disk_physical_capacity_bytes",
+        "Physical capacity of the disk, in bytes. Source: clustermgmt disks, "
+        "physicalCapacityBytes.",
+        labels=[*DISK_LABELS, "storage_tier"],
+    )
+    count = GaugeMetricFamily(
+        "nutscope_hardware_disks",
+        "Number of disks of the cluster with this storage tier and this status, counted "
+        "in the disks list. Source: clustermgmt disks, storageTier and status.",
+        labels=[*LABELS, "storage_tier", "status"],
+    )
+    counted: Counter[tuple[str, str, str]] = Counter()
+    for disk in disks:
+        cluster_ext_id = str(disk.get("clusterExtId", ""))
+        tier = str(disk.get("storageTier", ""))
+        state = str(disk.get("status", ""))
+        advanced = disk.get("diskAdvanceConfig") or {}
+        labels = disk_labels(disk, names)
+
+        flags = [yes_or_no(advanced.get("isOnline")), yes_or_no(advanced.get("isUnhealthy"))]
+        status.add_metric([*labels, tier, state, *flags], 1)
+        if disk.get("diskSizeBytes") is not None:
+            size.add_metric([*labels, tier], disk["diskSizeBytes"])
+        if disk.get("physicalCapacityBytes") is not None:
+            physical.add_metric([*labels, tier], disk["physicalCapacityBytes"])
+        counted[(cluster_ext_id, tier, state)] += 1
+
+    for (cluster_ext_id, tier, state), number in sorted(counted.items()):
+        count.add_metric([*cluster_labels(names, cluster_ext_id), tier, state], number)
+    return [status, size, physical, count]
+
+
+def disk_labels(disk: dict, names: Names) -> list[str]:
+    host = str(disk.get("hostName") or disk.get("nodeExtId", ""))
+    serial_number = str(disk.get("serialNumber", ""))
+    slot = disk.get("location")
+    name = serial_number if slot is None else str(slot)
+    cluster_ext_id = str(disk.get("clusterExtId", ""))
+    return [*cluster_labels(names, cluster_ext_id), host, name, serial_number]
+
+
+def yes_or_no(value: bool | None) -> str:
+    if value is None:
+        return ""
+    return "true" if value else "false"
+
+
+def collect_nics(client: Client, names: Names) -> list[Metric]:
+    nics = client.read_list(HOST_NICS)
+    host_names = {
+        host["extId"]: host["hostName"]
+        for host in client.read_list(HOSTS)
+        if "extId" in host and host.get("hostName")
+    }
+    return nic_metrics(nics, host_names, names)
+
+
+def nic_metrics(nics: list[dict], host_names: dict[str, str], names: Names) -> list[Metric]:
+    link_up = GaugeMetricFamily(
+        "nutscope_hardware_nic_link_up",
+        "1 when the link of the port is up, 0 when it is down. A port with nothing "
+        "plugged in is down too. Prism Central gives the text 1 or 0. The specification "
+        "does not list these values: 0 was seen on a port with a link speed of 0. Any "
+        "other text gives no series. Source: clustermgmt host-nics, interfaceStatus.",
+        labels=NIC_LABELS,
+    )
+    speed = GaugeMetricFamily(
+        "nutscope_hardware_nic_link_speed_bits_per_second",
+        "Current speed of the link, in bits per second. Source: clustermgmt host-nics, "
+        "linkSpeedInKbps, in kilobits per second, multiplied by 1000.",
+        labels=NIC_LABELS,
+    )
+    capacity = GaugeMetricFamily(
+        "nutscope_hardware_nic_link_capacity_bits_per_second",
+        "Highest speed the link can be set to, in bits per second. Source: clustermgmt "
+        "host-nics, linkCapacityInMbps, in megabits per second, multiplied by 1000000.",
+        labels=NIC_LABELS,
+    )
+    mtu = GaugeMetricFamily(
+        "nutscope_hardware_nic_mtu_bytes",
+        "Maximum transmission unit of the port, in bytes. Source: clustermgmt "
+        "host-nics, mtuInBytes.",
+        labels=NIC_LABELS,
+    )
+    for nic in nics:
+        host_ext_id = str(nic.get("nodeUuid", ""))
+        labels = [
+            *cluster_labels(names, str(nic.get("clusterExtId", ""))),
+            host_names.get(host_ext_id, host_ext_id),
+            str(nic.get("name", "")),
+        ]
+        if nic.get("interfaceStatus") in LINK_UP:
+            link_up.add_metric(labels, LINK_UP[nic["interfaceStatus"]])
+        if nic.get("linkSpeedInKbps") is not None:
+            speed.add_metric(labels, nic["linkSpeedInKbps"] * 1000)
+        if nic.get("linkCapacityInMbps") is not None:
+            capacity.add_metric(labels, nic["linkCapacityInMbps"] * 1000000)
+        if nic.get("mtuInBytes") is not None:
+            mtu.add_metric(labels, nic["mtuInBytes"])
+    return [link_up, speed, capacity, mtu]
+
+
+def collect_hosts(client: Client, names: Names) -> list[Metric]:
+    return host_metrics(client.read_list(HOSTS), names)
+
+
+def add_flag(metric: GaugeMetricFamily, labels: list[str], value: bool | None) -> None:
+    if value is not None:
+        metric.add_metric(labels, int(value))
+
+
+def host_metrics(hosts: list[dict], names: Names) -> list[Metric]:
+    info = GaugeMetricFamily(
+        "nutscope_hardware_host_info",
+        "Always 1. One series per host. hypervisor_type is the type of the hypervisor, "
+        "such as AHV. hypervisor_version is the full name of the hypervisor, which holds "
+        "its version. model is the model name of the rackable unit, serial_number the "
+        "serial number of the node and cpu_model the model name of the CPU. A label is "
+        "empty when the answer lacks the field. Source: clustermgmt hosts, "
+        "hypervisor.type, hypervisor.fullName, blockModel, nodeSerial and cpuModel.",
+        labels=[
+            *HOST_LABELS,
+            "hypervisor_type",
+            "hypervisor_version",
+            "model",
+            "serial_number",
+            "cpu_model",
+        ],
+    )
+    hypervisor_state = GaugeMetricFamily(
+        "nutscope_hardware_host_hypervisor_state",
+        "Always 1. state is ACROPOLIS_NORMAL for a hypervisor in its normal state. "
+        "Other values are ENTERING_MAINTENANCE_MODE, ENTERED_MAINTENANCE_MODE, "
+        "RESERVED_FOR_HA_FAILOVER, ENTERING_MAINTENANCE_MODE_FROM_HA_FAILOVER, "
+        "RESERVING_FOR_HA_FAILOVER, HA_FAILOVER_SOURCE, HA_FAILOVER_TARGET, "
+        "HA_HEALING_SOURCE and HA_HEALING_TARGET. Source: clustermgmt hosts, "
+        "hypervisor.state.",
+        labels=[*HOST_LABELS, "state"],
+    )
+    connected = GaugeMetricFamily(
+        "nutscope_hardware_host_hypervisor_connected",
+        "1 when Acropolis is connected to the hypervisor of the host, 0 for any other "
+        "value. The values are CONNECTED and DISCONNECTED. Source: clustermgmt hosts, "
+        "hypervisor.acropolisConnectionState.",
+        labels=HOST_LABELS,
+    )
+    maintenance = GaugeMetricFamily(
+        "nutscope_hardware_host_controller_vm_in_maintenance_mode",
+        "1 when the controller VM of the host is in maintenance mode, else 0. Source: "
+        "clustermgmt hosts, controllerVm.isInMaintenanceMode.",
+        labels=HOST_LABELS,
+    )
+    secure_boot = GaugeMetricFamily(
+        "nutscope_hardware_host_secure_boot_enabled",
+        "1 when the host was started with secure boot, else 0. Source: clustermgmt "
+        "hosts, isSecureBooted.",
+        labels=HOST_LABELS,
+    )
+    boot = GaugeMetricFamily(
+        "nutscope_hardware_host_boot_timestamp_seconds",
+        "When the host was started, in seconds since the epoch. The name of the field "
+        "says microseconds and the value is divided by 1000000. The specification "
+        "describes the field as a boot time in seconds. Source: clustermgmt hosts, "
+        "bootTimeUsecs.",
+        labels=HOST_LABELS,
+    )
+    for host in hosts:
+        labels = host_labels(host, names)
+        hypervisor = host.get("hypervisor") or {}
+        about = [
+            hypervisor.get("type"),
+            hypervisor.get("fullName"),
+            host.get("blockModel"),
+            host.get("nodeSerial"),
+            host.get("cpuModel"),
+        ]
+        if any(value is not None for value in about):
+            info.add_metric([*labels, *("" if value is None else str(value) for value in about)], 1)
+        if "state" in hypervisor:
+            hypervisor_state.add_metric([*labels, str(hypervisor["state"])], 1)
+        if "acropolisConnectionState" in hypervisor:
+            connected.add_metric(labels, int(hypervisor["acropolisConnectionState"] == "CONNECTED"))
+        add_flag(maintenance, labels, (host.get("controllerVm") or {}).get("isInMaintenanceMode"))
+        add_flag(secure_boot, labels, host.get("isSecureBooted"))
+        if host.get("bootTimeUsecs") is not None:
+            boot.add_metric(labels, host["bootTimeUsecs"] / 1000000)
+    return [info, hypervisor_state, connected, maintenance, secure_boot, boot]

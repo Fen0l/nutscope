@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.content.Template",
+      "extId": "00000000-0000-4000-8000-0000000000e7",
+      "templateName": "template-example-7"
+    },
+    {
+      "$objectType": "vmm.v4.content.Template",
+      "extId": "00000000-0000-4000-8000-0000000000e8",
+      "templateName": "template-example-8"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

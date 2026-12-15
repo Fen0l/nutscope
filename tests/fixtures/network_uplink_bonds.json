@@ -1,0 +1,61 @@
+{
+  "data": [
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000081",
+      "name": "bond-example-0",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000000a1",
+        "00000000-0000-4000-8000-0000000000b1"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c1",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e1",
+        "name": "vs-example-0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000082",
+      "name": "bond-example-0",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000000a2",
+        "00000000-0000-4000-8000-0000000000b2"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c2",
+      "type": "BALANCE_TCP",
+      "lacpStatus": "NEGOTIATED",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e1",
+        "name": "vs-example-0"
+      }
+    },
+    {
+      "$objectType": "networking.v4.config.UplinkBond",
+      "extId": "00000000-0000-4000-8000-000000000083",
+      "name": "bond-example-1",
+      "hostNicReferences": [
+        "00000000-0000-4000-8000-0000000000a1",
+        "00000000-0000-4000-8000-0000000000b1"
+      ],
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "hostReference": "00000000-0000-4000-8000-0000000000c1",
+      "type": "ACTIVE_BACKUP",
+      "lacpStatus": "NIL",
+      "virtualSwitchInfo": {
+        "$objectType": "networking.v4.config.UplinkBondVirtualSwitchInfo",
+        "reference": "00000000-0000-4000-8000-0000000000e2",
+        "name": "vs-example-1"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

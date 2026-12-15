@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.images.config.PlacementPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000b1",
+      "createTime": "2026-01-05T09:00:00Z",
+      "lastUpdateTime": "2026-01-06T09:00:00Z",
+      "ownerExtId": "00000000-0000-4000-8000-0000000000e1",
+      "ownerName": "owner-example",
+      "name": "images-everywhere",
+      "placementType": "SOFT",
+      "enforcementState": "ACTIVE"
+    },
+    {
+      "$objectType": "vmm.v4.images.config.PlacementPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000b2",
+      "createTime": "2026-01-05T09:00:00Z",
+      "lastUpdateTime": "2026-01-06T09:00:00Z",
+      "ownerExtId": "00000000-0000-4000-8000-0000000000e1",
+      "ownerName": "owner-example",
+      "name": "images-site-b-only",
+      "placementType": "HARD",
+      "enforcementState": "SUSPENDED"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

@@ -1,0 +1,61 @@
+image:
+  # filled by the release workflow
+  repository: ""
+  # defaults to the chart version
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+prismCentral:
+  host: ""
+  port: 9440
+  # existing Secret with api_key, or username and password
+  credentialSecret: ""
+  insecure: false
+
+# several Prism Centrals: existing Secret with the key nutscope.toml
+configSecret: ""
+
+# ConfigMap with the CA of Prism Central, mounted on /etc/nutscope/ca (key ca.crt)
+caConfigMap: ""
+
+# seconds between two readings
+interval: 300
+# collectors to leave out, e.g. capacity_host_stats
+skip: []
+port: 10065
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  runAsGroup: 65534
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+# needs the Prometheus Operator
+serviceMonitor:
+  enabled: false
+  labels: {}
+  interval: ""
+
+# needs the Prometheus Operator
+prometheusRule:
+  enabled: false
+  labels: {}
+
+# needs the dashboard sidecar of Grafana
+dashboards:
+  enabled: false
+  labels:
+    grafana_dashboard: "1"
+  annotations: {}

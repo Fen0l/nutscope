@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000071",
+      "isSharedWithAllProjects": true,
+      "key": "example-system-key",
+      "value": "one",
+      "type": "SYSTEM",
+      "description": "Example category example-system-key:one"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000072",
+      "isSharedWithAllProjects": true,
+      "key": "example-system-key",
+      "value": "two",
+      "type": "SYSTEM",
+      "description": "Example category example-system-key:two"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000073",
+      "isSharedWithAllProjects": true,
+      "key": "example-internal-key",
+      "value": "one",
+      "type": "INTERNAL",
+      "description": "Example category example-internal-key:one"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000074",
+      "isSharedWithAllProjects": true,
+      "key": "environment",
+      "value": "production",
+      "type": "USER",
+      "description": "Example category environment:production",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000075",
+      "isSharedWithAllProjects": true,
+      "key": "environment",
+      "value": "test",
+      "type": "USER",
+      "description": "Example category environment:test",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    },
+    {
+      "$objectType": "prism.v4.config.Category",
+      "extId": "00000000-0000-4000-8000-000000000076",
+      "isSharedWithAllProjects": false,
+      "key": "team",
+      "value": "example",
+      "type": "USER",
+      "description": "Example category team:example",
+      "projectExtId": "00000000-0000-4000-8000-0000000000e5",
+      "ownerUuid": "00000000-0000-4000-8000-0000000000e1"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 6
+  }
+}

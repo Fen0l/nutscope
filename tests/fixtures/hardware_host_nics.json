@@ -1,0 +1,51 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000000f1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c1",
+      "name": "eth0",
+      "hostDescription": "Example 10-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:01",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 10000000,
+      "linkCapacityInMbps": 10000,
+      "mtuInBytes": 9000,
+      "discoveryProtocol": "LLDP",
+      "switchDeviceId": "switch-1",
+      "switchManagementIp": {
+        "ipv4": {
+          "value": "192.0.2.31",
+          "prefixLength": 32
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000000f2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c1",
+      "name": "eth1",
+      "hostDescription": "Example 10-Gigabit network card",
+      "macAddress": "00:00:5e:00:53:02",
+      "interfaceStatus": "0",
+      "linkSpeedInKbps": 0,
+      "linkCapacityInMbps": 10000,
+      "mtuInBytes": 1500
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.HostNic",
+      "extId": "00000000-0000-4000-8000-0000000000f3",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "nodeUuid": "00000000-0000-4000-8000-0000000000c2",
+      "name": "eth0",
+      "macAddress": "00:00:5e:00:53:03",
+      "interfaceStatus": "1",
+      "linkSpeedInKbps": 1000000
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

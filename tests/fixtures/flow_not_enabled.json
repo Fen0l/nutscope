@@ -1,0 +1,12 @@
+{
+  "data": {
+    "error": [
+      {
+        "message": "Failed to perform list Network Security Policy because Flow Network Security is not enabled.",
+        "severity": "ERROR",
+        "code": "MIC-10014",
+        "locale": "en_US"
+      }
+    ]
+  }
+}

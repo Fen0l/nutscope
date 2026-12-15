@@ -1,0 +1,101 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a1",
+      "operation": "kVmCreate",
+      "operationDescription": "Create VM",
+      "createdTime": "2026-01-14T08:00:00Z",
+      "startedTime": "2026-01-14T08:00:00Z",
+      "progressPercentage": 100,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000e1",
+          "rel": "vmm:ahv:config:vm",
+          "name": "vm-example-1"
+        }
+      ],
+      "isCancelable": false,
+      "status": "FAILED",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e2",
+        "name": "someone@example.com"
+      },
+      "completedTime": "2026-01-14T08:01:00Z",
+      "errorMessages": [
+        {
+          "message": "The virtual machine vm-example-1 could not be created.",
+          "severity": "ERROR",
+          "code": "EXA-10001",
+          "locale": "en_US"
+        }
+      ]
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a2",
+      "operation": "kVmCreate",
+      "operationDescription": "Create VM",
+      "createdTime": "2026-01-14T09:00:00Z",
+      "startedTime": "2026-01-14T09:00:00Z",
+      "progressPercentage": 100,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000e1",
+          "rel": "vmm:ahv:config:vm",
+          "name": "vm-example-1"
+        }
+      ],
+      "isCancelable": false,
+      "status": "FAILED",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e2",
+        "name": "someone@example.com"
+      },
+      "completedTime": "2026-01-14T09:01:00Z",
+      "errorMessages": [
+        {
+          "message": "The virtual machine vm-example-1 could not be created.",
+          "severity": "ERROR",
+          "code": "EXA-10001",
+          "locale": "en_US"
+        }
+      ]
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a3",
+      "operation": "kExampleParent",
+      "operationDescription": "Example parent task",
+      "createdTime": "2026-01-14T07:59:00Z",
+      "startedTime": "2026-01-14T07:59:00Z",
+      "progressPercentage": 100,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000e1",
+          "rel": "vmm:ahv:config:vm",
+          "name": "vm-example-1"
+        }
+      ],
+      "isCancelable": false,
+      "status": "FAILED",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e2",
+        "name": "someone@example.com"
+      },
+      "completedTime": "2026-01-14T08:01:00Z",
+      "errorMessages": [
+        {
+          "message": "The virtual machine vm-example-1 could not be created.",
+          "severity": "ERROR",
+          "code": "EXA-10001",
+          "locale": "en_US"
+        }
+      ],
+      "numberOfSubtasks": 1
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

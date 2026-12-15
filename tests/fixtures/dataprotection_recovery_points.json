@@ -1,0 +1,151 @@
+{
+  "data": [
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-0000000000c1",
+      "creationTime": "2026-01-10T00:00:00Z",
+      "totalExclusiveUsageBytes": 1000,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "example-recovery-point-c1",
+      "expirationTime": "2026-02-01T00:00:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d1"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-0000000000c2",
+      "creationTime": "2026-01-31T02:29:39.3692Z",
+      "totalExclusiveUsageBytes": 500,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "example-recovery-point-c2",
+      "expirationTime": "2026-02-01T00:00:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d1"
+        },
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d2"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-0000000000c3",
+      "creationTime": "2026-01-20T12:00:00.547056Z",
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "example-recovery-point-c3",
+      "expirationTime": "2026-02-01T00:00:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "vmRecoveryPoints": [
+        {
+          "vmExtId": "00000000-0000-4000-8000-0000000000d2"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-0000000000c4",
+      "creationTime": "2026-01-15T00:00:00Z",
+      "totalExclusiveUsageBytes": 0,
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000a"
+        }
+      ],
+      "isSecure": false,
+      "name": "example-recovery-point-c4",
+      "expirationTime": "2094-12-28T19:21:10Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "APPLICATION_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000a"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-0000000000d3"
+        }
+      ],
+      "vmRecoveryPoints": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000e8",
+          "vmExtId": "00000000-0000-4000-8000-0000000000d8"
+        }
+      ]
+    },
+    {
+      "$objectType": "dataprotection.v4.config.RecoveryPoint",
+      "extId": "00000000-0000-4000-8000-0000000000c5",
+      "creationTime": "2026-01-05T00:00:00Z",
+      "locationReferences": [
+        {
+          "locationExtId": "00000000-0000-4000-8000-00000000000c"
+        }
+      ],
+      "isSecure": false,
+      "name": "example-recovery-point-c5",
+      "expirationTime": "2026-02-01T00:00:00Z",
+      "status": "COMPLETE",
+      "recoveryPointType": "CRASH_CONSISTENT",
+      "sourceLocation": {
+        "domainManagerExtId": "00000000-0000-4000-8000-00000000000b",
+        "clusterExtIds": [
+          "00000000-0000-4000-8000-00000000000c"
+        ]
+      },
+      "volumeGroupRecoveryPoints": [
+        {
+          "totalExclusiveUsageBytes": 0,
+          "volumeGroupExtId": "00000000-0000-4000-8000-0000000000d4"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

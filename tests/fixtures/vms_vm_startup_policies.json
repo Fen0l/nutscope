@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000e01",
+      "name": "app-after-db",
+      "numCompliantVms": 4,
+      "numNonCompliantVms": 0,
+      "numPendingVms": 1,
+      "numDependencyConflicts": 1,
+      "numStartConditionConflicts": 0,
+      "groups": [
+        {
+          "categories": [
+            {
+              "extId": "00000000-0000-4000-8000-000000000c11"
+            }
+          ]
+        },
+        {
+          "categories": [
+            {
+              "extId": "00000000-0000-4000-8000-000000000c12"
+            }
+          ]
+        }
+      ],
+      "startConditions": [
+        {
+          "powerStateCriteria": {},
+          "delayDurationSecs": 30
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

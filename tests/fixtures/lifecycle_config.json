@@ -1,0 +1,21 @@
+{
+  "data": {
+    "$objectType": "lifecycle.v4.resources.Config",
+    "extId": "00000000-0000-4000-8000-000000000090",
+    "version": "3.4.0.12345",
+    "displayVersion": "3.4",
+    "supportedSoftwareEntities": [
+      "Example Software"
+    ],
+    "deprecatedSoftwareEntities": [
+      "NCC"
+    ],
+    "isFrameworkBundleUploaded": false,
+    "url": "https://lcm.example.com/release",
+    "isAutoInventoryEnabled": false,
+    "connectivityType": "CONNECTED_SITE",
+    "isHttpsEnabled": true,
+    "hasModuleAutoUpgradeEnabled": false,
+    "isPcLcmMenuEnabled": false
+  }
+}

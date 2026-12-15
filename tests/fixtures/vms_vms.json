@@ -1,0 +1,133 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.ahv.config.Vm",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "name": "vm-example-1",
+      "cluster": {
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "powerState": "ON",
+      "numSockets": 2,
+      "numCoresPerSocket": 2,
+      "numThreadsPerCore": 1,
+      "memorySizeBytes": 8000000000,
+      "protectionType": "RULE_PROTECTED",
+      "host": {
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "disks": [
+        {
+          "backingInfo": {
+            "$objectType": "vmm.v4.ahv.config.VmDisk",
+            "diskSizeBytes": 50000000000
+          }
+        },
+        {
+          "backingInfo": {
+            "$objectType": "vmm.v4.ahv.config.VmDisk",
+            "diskSizeBytes": 100000000000
+          }
+        },
+        {
+          "backingInfo": {
+            "$objectType": "vmm.v4.ahv.config.ADSFVolumeGroupReference",
+            "volumeGroupExtId": "00000000-0000-4000-8000-0000000000e1"
+          }
+        }
+      ],
+      "nics": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000f1"
+        }
+      ],
+      "createTime": "2026-01-10T08:00:00.000000Z",
+      "guestTools": {
+        "version": "4.5",
+        "isInstalled": true,
+        "isIsoInserted": false,
+        "availableVersion": "4.6",
+        "isReachable": true,
+        "isCommunicationActiveOverSerialPort": false,
+        "isEnabled": true
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.config.Vm",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "name": "vm-example-2",
+      "cluster": {
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "powerState": "ON",
+      "numSockets": 4,
+      "numCoresPerSocket": 1,
+      "numThreadsPerCore": 1,
+      "memorySizeBytes": 16000000000,
+      "protectionType": "RULE_PROTECTED",
+      "host": {
+        "extId": "00000000-0000-4000-8000-0000000000c2"
+      },
+      "disks": [
+        {
+          "backingInfo": {
+            "$objectType": "vmm.v4.ahv.config.VmDisk",
+            "diskSizeBytes": 20000000000
+          }
+        }
+      ],
+      "nics": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000f2"
+        },
+        {
+          "extId": "00000000-0000-4000-8000-0000000000f3"
+        }
+      ],
+      "createTime": "2026-01-20T08:00:00.000000Z",
+      "guestTools": {
+        "version": "4.5",
+        "isInstalled": true,
+        "isIsoInserted": false,
+        "availableVersion": "4.6",
+        "isReachable": false,
+        "isCommunicationActiveOverSerialPort": false,
+        "isEnabled": true
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.config.Vm",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "name": "vm-example-3",
+      "cluster": {
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "powerState": "OFF",
+      "numSockets": 1,
+      "numCoresPerSocket": 1,
+      "numThreadsPerCore": 1,
+      "memorySizeBytes": 4000000000,
+      "protectionType": "UNPROTECTED",
+      "disks": [
+        {
+          "backingInfo": {
+            "$objectType": "vmm.v4.ahv.config.VmDisk",
+            "diskSizeBytes": 10000000000
+          }
+        }
+      ],
+      "createTime": "2026-01-25T08:00:00.000000Z",
+      "guestTools": {
+        "isInstalled": false,
+        "isIsoInserted": false,
+        "availableVersion": "4.6",
+        "isReachable": false,
+        "isCommunicationActiveOverSerialPort": false,
+        "isEnabled": true
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

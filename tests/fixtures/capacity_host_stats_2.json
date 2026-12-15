@@ -1,0 +1,26 @@
+{
+  "data": {
+    "$objectType": "clustermgmt.v4.stats.HostStats",
+    "extId": "00000000-0000-4000-8000-0000000000c2",
+    "hypervisorCpuUsagePpm": [
+      {
+        "timestamp": "2026-01-31T10:53:00Z",
+        "value": 50000
+      },
+      {
+        "timestamp": "2026-01-31T10:52:00Z",
+        "value": 800000
+      }
+    ],
+    "controllerNumIops": [
+      {
+        "timestamp": "2026-01-31T10:53:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-31T10:52:00Z",
+        "value": 300
+      }
+    ]
+  }
+}

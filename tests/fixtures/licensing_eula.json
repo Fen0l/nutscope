@@ -1,0 +1,21 @@
+{
+  "data": {
+    "$objectType": "licensing.v4.agreements.Eula",
+    "extId": "00000000-0000-4000-8000-000000000141",
+    "content": "Text of the agreement.",
+    "updatedTime": "2025-06-01T00:00:00Z",
+    "version": "1.0",
+    "acceptances": [
+      {
+        "$objectType": "licensing.v4.agreements.Acceptance",
+        "acceptanceTime": "2025-09-01T08:00:00Z"
+      },
+      {
+        "$objectType": "licensing.v4.agreements.Acceptance",
+        "acceptanceTime": "2026-01-10T08:00:00Z"
+      }
+    ],
+    "isEnabled": true
+  },
+  "metadata": {}
+}

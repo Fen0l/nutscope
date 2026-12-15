@@ -1,0 +1,137 @@
+{{- if and .Values.prismCentral.host .Values.configSecret }}
+{{- fail "set prismCentral.host for one Prism Central, or configSecret for several, not both" }}
+{{- end }}
+{{- if not (or .Values.prismCentral.host .Values.configSecret) }}
+{{- fail "set prismCentral.host for one Prism Central, or configSecret for several" }}
+{{- end }}
+{{- if and .Values.prismCentral.host (not .Values.prismCentral.credentialSecret) }}
+{{- fail "set prismCentral.credentialSecret: the name of a Secret with the key api_key, or username and password" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nutscope.fullname" . }}
+  labels:
+    {{- include "nutscope.labels" . | nindent 4 }}
+spec:
+  # one pod only, two would double the requests to Prism Central
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "nutscope.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "nutscope.labels" . | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      # a Service named nutscope would inject NUTSCOPE_PORT
+      enableServiceLinks: false
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: nutscope
+          image: {{ required "set image.repository: the address of the nutscope image" .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          args:
+            - --port={{ .Values.port }}
+            - --interval={{ .Values.interval }}
+            {{- range .Values.skip }}
+            - --skip={{ . }}
+            {{- end }}
+            {{- if .Values.configSecret }}
+            - --config=/etc/nutscope/config/nutscope.toml
+            {{- end }}
+          {{- if .Values.prismCentral.host }}
+          env:
+            - name: NUTSCOPE_HOST
+              value: {{ .Values.prismCentral.host | quote }}
+            - name: NUTSCOPE_PORT
+              value: {{ .Values.prismCentral.port | quote }}
+            {{- if .Values.prismCentral.insecure }}
+            - name: NUTSCOPE_INSECURE
+              value: "true"
+            {{- end }}
+            {{- if .Values.caConfigMap }}
+            - name: NUTSCOPE_CA_FILE
+              value: /etc/nutscope/ca/ca.crt
+            {{- end }}
+            - name: NUTSCOPE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.prismCentral.credentialSecret }}
+                  key: api_key
+                  optional: true
+            - name: NUTSCOPE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.prismCentral.credentialSecret }}
+                  key: username
+                  optional: true
+            - name: NUTSCOPE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.prismCentral.credentialSecret }}
+                  key: password
+                  optional: true
+          {{- end }}
+          ports:
+            - name: metrics
+              containerPort: {{ .Values.port }}
+          # tcp only: a restart would send a refused credential again
+          livenessProbe:
+            tcpSocket:
+              port: metrics
+          readinessProbe:
+            tcpSocket:
+              port: metrics
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or .Values.configSecret .Values.caConfigMap }}
+          volumeMounts:
+            {{- if .Values.configSecret }}
+            - name: config
+              mountPath: /etc/nutscope/config
+              readOnly: true
+            {{- end }}
+            {{- if .Values.caConfigMap }}
+            - name: ca
+              mountPath: /etc/nutscope/ca
+              readOnly: true
+            {{- end }}
+          {{- end }}
+      {{- if or .Values.configSecret .Values.caConfigMap }}
+      volumes:
+        {{- if .Values.configSecret }}
+        - name: config
+          secret:
+            secretName: {{ .Values.configSecret }}
+        {{- end }}
+        {{- if .Values.caConfigMap }}
+        - name: ca
+          configMap:
+            name: {{ .Values.caConfigMap }}
+        {{- end }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

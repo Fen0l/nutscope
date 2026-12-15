@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000c01",
+      "name": "db-nodes-apart",
+      "numCompliantVms": 3,
+      "numNonCompliantVms": 0,
+      "numPendingVms": 0,
+      "categories": [
+        {
+          "extId": "00000000-0000-4000-8000-000000000c11"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c02",
+      "name": "web-apart",
+      "numCompliantVms": 2,
+      "numNonCompliantVms": 1,
+      "numPendingVms": 1,
+      "categories": [
+        {
+          "extId": "00000000-0000-4000-8000-000000000c12"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

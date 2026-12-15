@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.StorageContainer",
+      "containerExtId": "00000000-0000-4000-8000-0000000000d1",
+      "ownerExtId": "00000000-0000-4000-8000-0000000000e1",
+      "name": "container-1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "storagePoolExtId": "00000000-0000-4000-8000-0000000000d0",
+      "isMarkedForRemoval": false,
+      "markedForRemoval": false,
+      "maxCapacityBytes": 10000000000000,
+      "logicalExplicitReservedCapacityBytes": 0,
+      "logicalImplicitReservedCapacityBytes": 0,
+      "isNfsWhitelistInherited": true,
+      "replicationFactor": 2,
+      "erasureCode": "OFF",
+      "isInlineEcEnabled": false,
+      "hasHigherEcFaultDomainPreference": false,
+      "cacheDeduplication": "OFF",
+      "onDiskDedup": "OFF",
+      "isCompressionEnabled": true,
+      "compressionDelaySecs": 0,
+      "isInternal": false,
+      "isSoftwareEncryptionEnabled": false,
+      "isShared": false
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.StorageContainer",
+      "containerExtId": "00000000-0000-4000-8000-0000000000d2",
+      "ownerExtId": "00000000-0000-4000-8000-0000000000e1",
+      "name": "container-2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "storagePoolExtId": "00000000-0000-4000-8000-0000000000d0",
+      "isMarkedForRemoval": false,
+      "markedForRemoval": false,
+      "maxCapacityBytes": 10000000000000,
+      "logicalExplicitReservedCapacityBytes": 2000000000000,
+      "logicalImplicitReservedCapacityBytes": 0,
+      "isNfsWhitelistInherited": true,
+      "replicationFactor": 3,
+      "erasureCode": "ON",
+      "isInlineEcEnabled": false,
+      "hasHigherEcFaultDomainPreference": false,
+      "cacheDeduplication": "OFF",
+      "onDiskDedup": "POST_PROCESS",
+      "isCompressionEnabled": false,
+      "compressionDelaySecs": 0,
+      "isInternal": false,
+      "isSoftwareEncryptionEnabled": true,
+      "isShared": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

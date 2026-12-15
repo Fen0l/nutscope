@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nutscope.fullname" . }}
+  labels:
+    {{- include "nutscope.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "nutscope.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: metrics
+      port: {{ .Values.port }}
+      targetPort: metrics

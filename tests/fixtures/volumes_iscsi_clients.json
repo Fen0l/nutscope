@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000201",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:client-1",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "attachedTargets": [
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:volume-group-example-target-1"
+        },
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:volume-group-example-target-2"
+        }
+      ]
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000202",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:client-2",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "attachedTargets": [
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:volume-group-example-target-3"
+        }
+      ]
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000203",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:client-3",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000204",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:client-4",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "attachedTargets": []
+    },
+    {
+      "$objectType": "volumes.v4.config.IscsiClient",
+      "extId": "00000000-0000-4000-8000-000000000205",
+      "iscsiInitiatorName": "iqn.2010-06.com.example:client-5",
+      "clusterReference": "00000000-0000-4000-8000-0000000000f9",
+      "attachedTargets": [
+        {
+          "numVirtualTargets": 32,
+          "iscsiTargetName": "iqn.2010-06.com.example:volume-group-example-target-1"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

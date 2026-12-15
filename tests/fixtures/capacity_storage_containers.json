@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.StorageContainer",
+      "containerExtId": "00000000-0000-4000-8000-0000000000d1",
+      "name": "container-1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "maxCapacityBytes": 10000000000000,
+      "logicalExplicitReservedCapacityBytes": 0
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.StorageContainer",
+      "containerExtId": "00000000-0000-4000-8000-0000000000d2",
+      "name": "container-2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "maxCapacityBytes": 10000000000000,
+      "logicalExplicitReservedCapacityBytes": 2000000000000
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "data": [
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-0000000000e1",
+      "name": "vs-example-0",
+      "description": "",
+      "isDefault": true,
+      "mtu": 1500,
+      "bondMode": "BALANCE_TCP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000000a",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c1",
+              "internalBridgeName": "br-example",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000000a1",
+                "00000000-0000-4000-8000-0000000000b1"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c2",
+              "internalBridgeName": "br-example",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000000a2",
+                "00000000-0000-4000-8000-0000000000b2"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": false,
+      "hasUpdateInProgress": false
+    },
+    {
+      "$objectType": "networking.v4.config.VirtualSwitch",
+      "extId": "00000000-0000-4000-8000-0000000000e2",
+      "name": "vs-example-1",
+      "description": "",
+      "isDefault": false,
+      "mtu": 9000,
+      "bondMode": "ACTIVE_BACKUP",
+      "ownerType": "PE",
+      "clusters": [
+        {
+          "$objectType": "networking.v4.config.Cluster",
+          "extId": "00000000-0000-4000-8000-00000000000a",
+          "hosts": [
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c1",
+              "internalBridgeName": "br-example",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000000a1",
+                "00000000-0000-4000-8000-0000000000b1"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            },
+            {
+              "$objectType": "networking.v4.config.Host",
+              "extId": "00000000-0000-4000-8000-0000000000c2",
+              "internalBridgeName": "br-example",
+              "hostNics": [
+                "00000000-0000-4000-8000-0000000000a2",
+                "00000000-0000-4000-8000-0000000000b2"
+              ],
+              "activeUplink": "",
+              "routeTable": 0
+            }
+          ]
+        }
+      ],
+      "hasDeploymentError": true
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

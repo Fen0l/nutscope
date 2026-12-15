@@ -1,0 +1,100 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "cvmIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.11",
+          "prefixLength": 32
+        }
+      },
+      "nodeIpAddress": {
+        "ipv4": {
+          "value": "192.0.2.21",
+          "prefixLength": 32
+        }
+      },
+      "location": 1,
+      "serialNumber": "EXAMPLE0001",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": true,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "location": 2,
+      "serialNumber": "EXAMPLE0002",
+      "model": "EXAMPLE SSD 2T",
+      "status": "NORMAL",
+      "storageTier": "SSD_SATA",
+      "diskSizeBytes": 1750000000000,
+      "physicalCapacityBytes": 1920000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": false,
+        "isMounted": false,
+        "isUnhealthy": true,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": false
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "location": 1,
+      "serialNumber": "EXAMPLE0003",
+      "model": "EXAMPLE HDD 8T",
+      "status": "DATA_MIGRATION_INITIATED",
+      "storageTier": "DAS_SATA",
+      "diskSizeBytes": 7500000000000,
+      "physicalCapacityBytes": 8000000000000,
+      "diskAdvanceConfig": {
+        "isBootDisk": false,
+        "isOnline": true,
+        "isMounted": true,
+        "isUnhealthy": false,
+        "isSuspectedUnhealthy": false,
+        "isMarkedForRemoval": true
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Disk",
+      "extId": "00000000-0000-4000-8000-0000000000d4",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "serialNumber": "EXAMPLE0004",
+      "status": "NORMAL",
+      "storageTier": "SSD_PCIE",
+      "diskSizeBytes": 3500000000000
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

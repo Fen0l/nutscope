@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000d01",
+      "name": "licensed-hosts",
+      "numVms": 4,
+      "numHosts": 2,
+      "numCompliantVms": 3,
+      "numNonCompliantVms": 1,
+      "vmCategories": [
+        {
+          "extId": "00000000-0000-4000-8000-000000000d11"
+        }
+      ],
+      "hostCategories": [
+        {
+          "extId": "00000000-0000-4000-8000-000000000d12"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

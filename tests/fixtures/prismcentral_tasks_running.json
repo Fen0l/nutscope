@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a4",
+      "operation": "kVmCreate",
+      "operationDescription": "Create VM",
+      "createdTime": "2026-01-02T00:00:00Z",
+      "startedTime": "2026-01-02T00:00:00Z",
+      "progressPercentage": 0,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000e1",
+          "rel": "vmm:ahv:config:vm",
+          "name": "vm-example-1"
+        }
+      ],
+      "isCancelable": false,
+      "status": "RUNNING",
+      "ownedBy": {
+        "extId": "00000000-0000-4000-8000-0000000000e2",
+        "name": "someone@example.com"
+      }
+    },
+    {
+      "$objectType": "prism.v4.config.Task",
+      "extId": "ZXhhbXBsZQ==:00000000-0000-4000-8000-0000000000a5",
+      "operation": "kExampleParent",
+      "operationDescription": "Example parent task",
+      "createdTime": "2026-01-14T10:00:00.5Z",
+      "startedTime": "2026-01-14T10:00:00.5Z",
+      "progressPercentage": 0,
+      "entitiesAffected": [
+        {
+          "extId": "00000000-0000-4000-8000-0000000000e1",
+          "rel": "vmm:ahv:config:vm",
+          "name": "vm-example-1"
+        }
+      ],
+      "isCancelable": false,
+      "status": "RUNNING"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

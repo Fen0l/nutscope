@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authn.Key",
+      "extId": "00000000-0000-4000-8000-0000000000f1",
+      "name": "monitoring",
+      "keyType": "API_KEY",
+      "status": "VALID",
+      "expiryTime": "2026-03-01T00:00:00Z",
+      "creationType": "USERDEFINED"
+    },
+    {
+      "$objectType": "iam.v4.authn.Key",
+      "extId": "00000000-0000-4000-8000-0000000000f2",
+      "name": "old",
+      "keyType": "API_KEY",
+      "status": "EXPIRED",
+      "expiryTime": "2026-01-01T00:00:00Z",
+      "creationType": "USERDEFINED"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

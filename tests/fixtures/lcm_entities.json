@@ -1,0 +1,117 @@
+{
+  "data": [
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "Core Cluster",
+      "entityModel": "AOS",
+      "entityType": "SOFTWARE",
+      "entityVersion": "7.5",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "availableVersions": [
+        {
+          "version": "7.5.1",
+          "status": "AVAILABLE",
+          "isEnabled": true,
+          "order": 21
+        },
+        {
+          "version": "7.6",
+          "status": "RECOMMENDED",
+          "isEnabled": true,
+          "order": 20
+        }
+      ]
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "Hypervisor",
+      "entityModel": "AHV",
+      "entityType": "SOFTWARE",
+      "entityVersion": "11.0",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "availableVersions": [
+        {
+          "version": "11.2",
+          "status": "AVAILABLE",
+          "isEnabled": true,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "Hypervisor",
+      "entityModel": "AHV",
+      "entityType": "SOFTWARE",
+      "entityVersion": "11.0",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "availableVersions": [
+        {
+          "version": "11.2",
+          "status": "AVAILABLE",
+          "isEnabled": true,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "Hypervisor",
+      "entityModel": "AHV",
+      "entityType": "SOFTWARE",
+      "entityVersion": "11.2",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "SATA Drives",
+      "entityModel": "Example Disk 4TB",
+      "entityType": "FIRMWARE",
+      "entityVersion": "FW01",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "SATA Drives",
+      "entityModel": "Example Disk 4TB",
+      "entityType": "FIRMWARE",
+      "entityVersion": "FW01",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "NICs",
+      "entityModel": "Example NIC 25G",
+      "entityType": "FIRMWARE",
+      "entityVersion": "1.0",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "availableVersions": [
+        {
+          "version": "1.1",
+          "status": "AVAILABLE",
+          "isEnabled": false,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Entity",
+      "entityClass": "PC Core Cluster",
+      "entityModel": "PC",
+      "entityType": "SOFTWARE",
+      "entityVersion": "7.5",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "availableVersions": [
+        {
+          "version": "7.6",
+          "status": "AVAILABLE",
+          "isEnabled": true,
+          "order": 1
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

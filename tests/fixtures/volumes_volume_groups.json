@@ -1,0 +1,88 @@
+{
+  "data": [
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000101",
+      "name": "volume-group-example-1",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "EXTERNAL",
+      "protocol": "ISCSI",
+      "description": "An example volume group",
+      "targetName": "volume-group-example-target-1",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000102",
+      "name": "volume-group-example-2",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "usageType": "USER",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "EXTERNAL",
+      "protocol": "ISCSI",
+      "description": "An example volume group",
+      "targetName": "volume-group-example-target-2",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000103",
+      "name": "volume-group-example-3",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "usageType": "USER",
+      "sharingStatus": "SHARED",
+      "attachmentType": "DIRECT",
+      "protocol": "ISCSI",
+      "description": "An example volume group",
+      "targetName": "volume-group-example-target-3",
+      "isHidden": false
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000104",
+      "name": "volume-group-example-4",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "NONE",
+      "protocol": "NOT_ASSIGNED"
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000105",
+      "name": "volume-group-example-5",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "NONE",
+      "protocol": "NOT_ASSIGNED"
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000106",
+      "name": "volume-group-example-6",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "NONE",
+      "protocol": "NOT_ASSIGNED"
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000107",
+      "name": "volume-group-example-7",
+      "clusterReference": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "volumes.v4.config.VolumeGroup",
+      "extId": "00000000-0000-4000-8000-000000000108",
+      "name": "volume-group-example-8",
+      "clusterReference": "00000000-0000-4000-8000-0000000000f9",
+      "sharingStatus": "NOT_SHARED",
+      "attachmentType": "NONE",
+      "protocol": "NOT_ASSIGNED"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

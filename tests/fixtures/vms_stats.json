@@ -1,0 +1,70 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 100000,
+          "memoryUsagePpm": 400000,
+          "controllerNumIops": 50,
+          "controllerAvgIoLatencyMicros": 900,
+          "controllerIoBandwidthKbps": 2000
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 200000,
+          "memoryUsagePpm": 450000,
+          "controllerNumIops": 80,
+          "controllerAvgIoLatencyMicros": 1200,
+          "controllerIoBandwidthKbps": 3000
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 250000,
+          "memoryUsagePpm": 500000,
+          "controllerNumIops": 120,
+          "controllerAvgIoLatencyMicros": 1500,
+          "controllerIoBandwidthKbps": 4000
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 40000,
+          "controllerNumIops": 5,
+          "controllerAvgIoLatencyMicros": 700,
+          "controllerIoBandwidthKbps": 100
+        },
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 50000,
+          "controllerNumIops": 0,
+          "controllerIoBandwidthKbps": 0
+        }
+      ]
+    },
+    {
+      "$objectType": "vmm.v4.ahv.stats.VmStats",
+      "extId": "00000000-0000-4000-8000-0000000000d9",
+      "stats": [
+        {
+          "$objectType": "vmm.v4.ahv.stats.VmStatsTuple",
+          "hypervisorCpuUsagePpm": 900000,
+          "memoryUsagePpm": 800000,
+          "controllerNumIops": 10,
+          "controllerAvgIoLatencyMicros": 2000,
+          "controllerIoBandwidthKbps": 50
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

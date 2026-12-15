@@ -1,0 +1,220 @@
+{
+  "data": [
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000101",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-10T01:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Example recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000102",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-10T02:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Example recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000103",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "VmRecoveryPointSuccessAudit",
+      "classifications": [
+        "DR",
+        "SystemAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-10T03:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Example recovery point created",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000104",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "VMAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-10T04:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "clusterName": "cluster-a",
+      "title": "Example anomaly",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000105",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "LicenseAudit",
+      "classifications": [
+        "UserAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "creationTime": "2026-01-10T05:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "clusterName": "prism-central",
+      "title": "Example license change",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000106",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "LicenseAudit",
+      "classifications": [
+        "UserAction"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "creationTime": "2026-01-10T06:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "clusterName": "prism-central",
+      "title": "Example license change",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000107",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "NodeAnomalyAudit",
+      "classifications": [
+        "Anomaly"
+      ],
+      "sourceClusterUUID": "00000000-0000-4000-8000-0000000000f9",
+      "creationTime": "2026-01-10T07:00:00Z",
+      "message": "An example message of an event.",
+      "clusterUUID": "00000000-0000-4000-8000-0000000000f9",
+      "clusterName": "cluster-unknown",
+      "title": "Example anomaly",
+      "operationType": "UPDATE"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Event",
+      "extId": "00000000-0000-4000-8000-000000000108",
+      "sourceEntity": {
+        "$objectType": "monitoring.v4.serviceability.EventEntityReference",
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "affectedEntities": [
+        {
+          "$objectType": "monitoring.v4.common.EntityReference",
+          "name": "vm-example-1"
+        }
+      ],
+      "eventType": "ClusterAnomalyAudit",
+      "creationTime": "2026-01-10T08:00:00Z",
+      "message": "An example message of an event.",
+      "title": "Example anomaly",
+      "operationType": "UPDATE"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

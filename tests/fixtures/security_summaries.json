@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "$objectType": "security.v4.report.SecuritySummary",
+      "extId": "00000000-0000-4000-8000-0000000000a1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "securityConfigSummary": {
+        "isSecureBootEnabled": false,
+        "isClusterLockdownEnabled": false,
+        "isLogForwardingEnabled": true,
+        "isConsentBannerEnabled": true,
+        "currentIssueCount": 2
+      },
+      "stigSummary": {
+        "passedCount": 30,
+        "failedCount": 12,
+        "notApplicableCount": 5,
+        "currentIssueCount": 12,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 12,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "vulnerabilitiesSummary": {
+        "currentIssueCount": 3,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 3,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ],
+        "vulnerabilityDetails": [
+          {
+            "installedVersion": "7.5",
+            "softwareType": "AOS"
+          }
+        ]
+      },
+      "passwordSummary": {
+        "currentIssueCount": 1,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 1,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "trendType": "DAY",
+      "lastRefreshTime": "2026-01-31T02:29:39.600445157Z"
+    },
+    {
+      "$objectType": "security.v4.report.SecuritySummary",
+      "extId": "00000000-0000-4000-8000-0000000000b1",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "vulnerabilitiesSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ],
+        "vulnerabilityDetails": [
+          {
+            "installedVersion": "7.5",
+            "softwareType": "PC"
+          }
+        ]
+      },
+      "passwordSummary": {
+        "currentIssueCount": 0,
+        "trends": [
+          {
+            "$objectType": "security.v4.report.TrendValue",
+            "count": 0,
+            "timestamp": "2026-01-30T00:00:00Z"
+          }
+        ]
+      },
+      "trendType": "DAY",
+      "lastRefreshTime": "2026-01-31T02:29:39.600445157Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

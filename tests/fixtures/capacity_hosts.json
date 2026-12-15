@@ -1,0 +1,123 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.Host",
+      "extId": "00000000-0000-4000-8000-0000000000c1",
+      "hostName": "host-1",
+      "cluster": {
+        "uuid": "00000000-0000-4000-8000-00000000000a",
+        "name": "cluster-a"
+      },
+      "hypervisor": {
+        "type": "AHV",
+        "numberOfVms": 22,
+        "fullName": "AHV 10.0",
+        "userName": "hypervisor-user-example",
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.11",
+            "prefixLength": 32
+          }
+        },
+        "state": "ACROPOLIS_NORMAL",
+        "acropolisConnectionState": "CONNECTED"
+      },
+      "hostType": "HYPER_CONVERGED",
+      "controllerVm": {
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.21",
+            "prefixLength": 32
+          }
+        },
+        "backplaneAddress": {
+          "ipv4": {
+            "value": "192.0.2.31",
+            "prefixLength": 32
+          }
+        },
+        "isInMaintenanceMode": false
+      },
+      "isSecureBooted": false,
+      "cpuModel": "Example CPU 0000 @ 2.00GHz",
+      "bootTimeUsecs": 1767225600000000,
+      "nodeSerial": "EXAMPLENODE1",
+      "blockSerial": "EXAMPLEBLOCK1",
+      "blockModel": "EXAMPLE-1000",
+      "ipmi": {
+        "ip": {
+          "ipv4": {
+            "value": "192.0.2.41",
+            "prefixLength": 32
+          }
+        },
+        "username": "ipmi-user-example"
+      },
+      "numberOfCpuCores": 24,
+      "memorySizeBytes": 512000000000,
+      "nodeStatus": "NORMAL",
+      "maintenanceState": "normal"
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Host",
+      "extId": "00000000-0000-4000-8000-0000000000c2",
+      "hostName": "host-2",
+      "cluster": {
+        "uuid": "00000000-0000-4000-8000-00000000000a",
+        "name": "cluster-a"
+      },
+      "hypervisor": {
+        "type": "AHV",
+        "numberOfVms": 0,
+        "fullName": "AHV 10.0",
+        "userName": "hypervisor-user-example",
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.12",
+            "prefixLength": 32
+          }
+        },
+        "state": "ENTERED_MAINTENANCE_MODE",
+        "acropolisConnectionState": "DISCONNECTED"
+      },
+      "hostType": "HYPER_CONVERGED",
+      "controllerVm": {
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.22",
+            "prefixLength": 32
+          }
+        },
+        "backplaneAddress": {
+          "ipv4": {
+            "value": "192.0.2.32",
+            "prefixLength": 32
+          }
+        },
+        "isInMaintenanceMode": true
+      },
+      "isSecureBooted": true,
+      "cpuModel": "Example CPU 0000 @ 2.00GHz",
+      "bootTimeUsecs": 1767312000000000,
+      "nodeSerial": "EXAMPLENODE2",
+      "blockSerial": "EXAMPLEBLOCK1",
+      "blockModel": "EXAMPLE-1000",
+      "ipmi": {
+        "ip": {
+          "ipv4": {
+            "value": "192.0.2.42",
+            "prefixLength": 32
+          }
+        },
+        "username": "ipmi-user-example"
+      },
+      "numberOfCpuCores": 24,
+      "memorySizeBytes": 512000000000,
+      "nodeStatus": "TO_BE_REMOVED",
+      "maintenanceState": "in_maintenance"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

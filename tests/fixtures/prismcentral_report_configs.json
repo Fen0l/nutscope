@@ -1,0 +1,130 @@
+{
+  "data": [
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition example-cluster-report",
+      "extId": "00000000-0000-4000-8000-000000000081",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "example-cluster-report",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "CLUSTER",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition example-vm-report",
+      "extId": "00000000-0000-4000-8000-000000000082",
+      "isSystemDefined": true,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "example-vm-report",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "VM",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    },
+    {
+      "$objectType": "opsmgmt.v4.config.ReportConfig",
+      "creationTime": "2026-01-05T09:00:00Z",
+      "description": "Example report definition example-own-report",
+      "extId": "00000000-0000-4000-8000-000000000083",
+      "isSystemDefined": false,
+      "supportedFormats": [
+        "PDF"
+      ],
+      "timezone": "UTC",
+      "name": "example-own-report",
+      "sections": [
+        {
+          "$objectType": "opsmgmt.v4.config.Section",
+          "rows": [
+            {
+              "$objectType": "opsmgmt.v4.config.Row",
+              "widgets": [
+                {
+                  "$objectType": "opsmgmt.v4.config.Widget",
+                  "$widgetInfoItemDiscriminator": "opsmgmt.v4.config.WidgetTemplate",
+                  "widgetInfo": {
+                    "$objectType": "opsmgmt.v4.config.WidgetTemplate",
+                    "widgetTemplate": "BLOCKS_SUMMARY"
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "Summary",
+          "timeFilter": "CREATED_TIME",
+          "description": "Example section"
+        }
+      ],
+      "defaultSectionEntityType": "HOST",
+      "retentionConfig": {
+        "$objectType": "opsmgmt.v4.config.RetentionConfig",
+        "retentionCount": 10
+      },
+      "startTimeOffsetSecs": 86400
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

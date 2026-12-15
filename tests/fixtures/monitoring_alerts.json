@@ -1,0 +1,192 @@
+{
+  "data": [
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-a",
+        "extId": "00000000-0000-4000-8000-0000000000c1"
+      },
+      "title": "Example storage pool is almost full",
+      "alertType": "A1128",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-10T08:30:00.5Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "The example storage pool has little free space left.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "CRITICAL",
+      "isUserDefined": false
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-a",
+        "extId": "00000000-0000-4000-8000-0000000000c2"
+      },
+      "title": "Example check failed",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-05T00:00:00.12345Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "An example check of cluster-a failed.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "severity": "CRITICAL",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-06T00:00:00Z",
+      "primaryImpactType": "AVAILABILITY"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "isAcknowledged": true,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "node",
+        "name": "host-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c3"
+      },
+      "title": "Example check failed",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-02T00:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "An example check of host-example-1 failed.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "CRITICAL",
+      "isUserDefined": false,
+      "lastOccurredTime": "2026-01-07T00:00:00Z",
+      "primaryImpactType": "AVAILABILITY"
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d4",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "vm",
+        "name": "vm-example-1",
+        "extId": "00000000-0000-4000-8000-0000000000c4"
+      },
+      "title": "Example virtual machine is not protected",
+      "alertType": "A1128",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "creationTime": "2026-01-20T12:00:00.12345Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "The virtual machine vm-example-1 is not protected.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "WARNING",
+      "isUserDefined": false
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d5",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-a",
+        "extId": "00000000-0000-4000-8000-0000000000c5"
+      },
+      "title": "Example notice",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "An example notice without a creation time.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000a",
+      "severity": "INFO",
+      "isUserDefined": false
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d6",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "prism-central",
+        "extId": "00000000-0000-4000-8000-0000000000c6"
+      },
+      "title": "Example licence notice",
+      "alertType": "A1128",
+      "clusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "creationTime": "2026-01-15T00:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "An example licence expires soon.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-00000000000b",
+      "severity": "WARNING",
+      "isUserDefined": false
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d7",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "cluster-gone",
+        "extId": "00000000-0000-4000-8000-0000000000c7"
+      },
+      "title": "Example check failed",
+      "alertType": "A1074",
+      "clusterUUID": "00000000-0000-4000-8000-0000000000f9",
+      "creationTime": "2026-01-18T00:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "An example check of an unregistered cluster failed.",
+      "originatingClusterUUID": "00000000-0000-4000-8000-0000000000f9",
+      "severity": "WARNING",
+      "isUserDefined": false
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.Alert",
+      "extId": "00000000-0000-4000-8000-0000000000d8",
+      "isAcknowledged": false,
+      "isAutoResolved": false,
+      "isResolved": false,
+      "sourceEntity": {
+        "type": "cluster",
+        "name": "none",
+        "extId": "00000000-0000-4000-8000-0000000000c8"
+      },
+      "title": "Example notice",
+      "alertType": "A1128",
+      "creationTime": "2026-01-19T00:00:00Z",
+      "impactTypes": [
+        "CONFIGURATION"
+      ],
+      "message": "An example notice that names no cluster.",
+      "severity": "INFO",
+      "isUserDefined": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

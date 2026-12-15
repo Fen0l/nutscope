@@ -1,0 +1,148 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000601",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c1",
+      "description": "Example 10-Gigabit network card",
+      "maxPartitions": 0,
+      "state": "HOST_USED",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "NETWORK_CONTROLLER"
+    },
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000602",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c1",
+      "description": "Example 10-Gigabit network card",
+      "maxPartitions": 0,
+      "state": "HOST_USED",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "NETWORK_CONTROLLER"
+    },
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000603",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c2",
+      "description": "Example 10-Gigabit network card",
+      "maxPartitions": 0,
+      "state": "HOST_USED",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "NETWORK_CONTROLLER"
+    },
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000604",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c2",
+      "description": "Example graphics card",
+      "maxPartitions": 0,
+      "state": "UVM_AVAILABLE",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "DISPLAY_CONTROLLER"
+    },
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000605",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c2",
+      "description": "Example graphics card",
+      "maxPartitions": 0,
+      "state": "UVM_ASSIGNED",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "DISPLAY_CONTROLLER",
+      "ownerVmExtId": "00000000-0000-4000-8000-0000000000d2"
+    },
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000606",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c2",
+      "description": "Example storage controller",
+      "maxPartitions": 0,
+      "state": "HOST_BROKEN",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "MASS_STORAGE_CONTROLLER"
+    },
+    {
+      "$objectType": "clustermgmt.v4.ahv.config.PcieDevice",
+      "extId": "00000000-0000-4000-8000-000000000607",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hostExtId": "00000000-0000-4000-8000-0000000000c9",
+      "description": "Example 10-Gigabit network card",
+      "maxPartitions": 0,
+      "state": "HOST_USED",
+      "configuration": {
+        "vendorId": 1,
+        "deviceId": 2,
+        "subSystemVendorId": 1,
+        "subSystemId": 3,
+        "classId": 2,
+        "subClassId": 0,
+        "progIFace": 0,
+        "$objectType": "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
+      },
+      "type": "NETWORK_CONTROLLER"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 7
+  }
+}

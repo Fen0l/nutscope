@@ -1,0 +1,82 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000121",
+      "displayName": "Role A",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 2,
+      "assignedUserGroupsCount": 1,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-00000000012f"
+      ],
+      "createdTime": "2026-01-01T00:00:00Z",
+      "lastUpdatedTime": "2026-01-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000122",
+      "displayName": "Role B",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-00000000012f"
+      ],
+      "createdTime": "2026-01-01T00:00:00Z",
+      "lastUpdatedTime": "2026-01-01T00:00:00Z"
+    },
+    {
+      "$objectType": "iam.v4.authz.Role",
+      "extId": "00000000-0000-4000-8000-000000000123",
+      "displayName": "Role C",
+      "description": "An example role.",
+      "clientName": "example",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 0,
+      "accessibleClients": [
+        "example"
+      ],
+      "accessibleClientsCount": 1,
+      "accessibleEntityTypes": [
+        "VPC"
+      ],
+      "accessibleEntityTypesCount": 1,
+      "operations": [
+        "00000000-0000-4000-8000-00000000012f"
+      ],
+      "createdTime": "2026-01-01T00:00:00Z",
+      "lastUpdatedTime": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

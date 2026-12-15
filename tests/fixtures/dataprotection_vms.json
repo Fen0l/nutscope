@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.ahv.config.Vm",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "name": "vm-example-1",
+      "cluster": {
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "protectionType": "RULE_PROTECTED"
+    },
+    {
+      "$objectType": "vmm.v4.ahv.config.Vm",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "name": "vm-example-2",
+      "cluster": {
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "protectionType": "RULE_PROTECTED"
+    },
+    {
+      "$objectType": "vmm.v4.ahv.config.Vm",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "name": "vm-example-3",
+      "cluster": {
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      },
+      "protectionType": "UNPROTECTED"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

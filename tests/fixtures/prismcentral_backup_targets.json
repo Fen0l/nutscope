@@ -1,0 +1,50 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.management.BackupTarget",
+      "extId": "00000000-0000-4000-8000-0000000000d1",
+      "location": {
+        "$objectType": "prism.v4.management.ClusterLocation",
+        "config": {
+          "$objectType": "prism.v4.management.ClusterReference",
+          "extId": "00000000-0000-4000-8000-00000000000a",
+          "name": "cluster-a"
+        }
+      },
+      "lastSyncTime": "2026-01-10T00:00:00Z",
+      "isBackupPaused": false
+    },
+    {
+      "$objectType": "prism.v4.management.BackupTarget",
+      "extId": "00000000-0000-4000-8000-0000000000d2",
+      "location": {
+        "$objectType": "prism.v4.management.ObjectStoreLocation",
+        "providerConfig": {
+          "$objectType": "prism.v4.management.AWSS3Config",
+          "bucketName": "pc-backup-example",
+          "region": "us-east-1"
+        },
+        "backupPolicy": {
+          "rpoInMinutes": 60
+        }
+      },
+      "lastSyncTime": "2026-01-09T00:00:00Z",
+      "isBackupPaused": true,
+      "backupPauseReason": "The backup is paused due to an upgrade in progress."
+    },
+    {
+      "$objectType": "prism.v4.management.BackupTarget",
+      "extId": "00000000-0000-4000-8000-0000000000d3",
+      "location": {
+        "$objectType": "prism.v4.management.ClusterLocation",
+        "config": {
+          "$objectType": "prism.v4.management.ClusterReference",
+          "extId": "00000000-0000-4000-8000-0000000000f9"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

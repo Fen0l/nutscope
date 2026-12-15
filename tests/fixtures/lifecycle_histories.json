@@ -1,0 +1,135 @@
+{
+  "data": [
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000301",
+      "operationType": "INVENTORY",
+      "startTime": "2026-01-29T02:00:00Z",
+      "endTime": "2026-01-29T02:12:40Z",
+      "operationStatus": "SUCCEEDED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "cluster-a",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000302",
+      "operationType": "INVENTORY",
+      "startTime": "2026-01-30T02:00:00Z",
+      "endTime": "2026-01-30T02:11:05Z",
+      "operationStatus": "SUCCEEDED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "cluster-a",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000303",
+      "operationType": "UPGRADE",
+      "startTime": "2026-01-30T09:15:00Z",
+      "endTime": "2026-01-30T09:48:20Z",
+      "operationStatus": "FAILED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "cluster-a",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "operationInfo": {
+        "$objectType": "lifecycle.v4.resources.UpgradeInfo",
+        "componentDetails": [
+          {
+            "$objectType": "lifecycle.v4.resources.ComponentDetails",
+            "extId": "00000000-0000-4000-8000-000000000313",
+            "entityClass": "Hypervisor",
+            "entityModel": "AHV",
+            "entityType": "SOFTWARE",
+            "entityVersion": "11.0",
+            "deviceId": "",
+            "locationInfo": {
+              "uuid": "00000000-0000-4000-8000-00000000000a",
+              "$objectType": "lifecycle.v4.common.LocationInfo",
+              "locationType": "CLUSTER",
+              "locationName": "cluster-a"
+            },
+            "upgradedVersion": "11.2",
+            "upgradeStatus": "QUEUED",
+            "groupUuid": "00000000-0000-4000-8000-000000000413"
+          }
+        ]
+      }
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000304",
+      "operationType": "UPGRADE",
+      "startTime": "2026-01-30T14:00:00Z",
+      "endTime": "2026-01-30T15:02:00Z",
+      "operationStatus": "SUCCEEDED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "cluster-a",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "operationInfo": {
+        "$objectType": "lifecycle.v4.resources.UpgradeInfo",
+        "componentDetails": [
+          {
+            "$objectType": "lifecycle.v4.resources.ComponentDetails",
+            "extId": "00000000-0000-4000-8000-000000000314",
+            "entityClass": "Hypervisor",
+            "entityModel": "AHV",
+            "entityType": "SOFTWARE",
+            "entityVersion": "11.0",
+            "deviceId": "",
+            "locationInfo": {
+              "uuid": "00000000-0000-4000-8000-00000000000a",
+              "$objectType": "lifecycle.v4.common.LocationInfo",
+              "locationType": "CLUSTER",
+              "locationName": "cluster-a"
+            },
+            "upgradedVersion": "11.2",
+            "upgradeStatus": "QUEUED",
+            "groupUuid": "00000000-0000-4000-8000-000000000414"
+          }
+        ]
+      }
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000305",
+      "operationType": "UPLOAD",
+      "startTime": "2026-01-28T10:00:00Z",
+      "endTime": "2026-01-28T10:04:30Z",
+      "operationStatus": "SUCCEEDED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "prism-central",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "operationInfo": {
+        "$objectType": "lifecycle.v4.resources.UploadInfo",
+        "name": "example-software-1.2.tar.gz",
+        "type": "SOFTWARE"
+      }
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000306",
+      "operationType": "INVENTORY",
+      "startTime": "2026-01-30T03:00:00Z",
+      "endTime": "2026-01-30T03:06:00Z",
+      "operationStatus": "SUCCEEDED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "prism-central",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.LcmHistory",
+      "extId": "00000000-0000-4000-8000-000000000307",
+      "operationType": "INVENTORY",
+      "startTime": "2026-01-30T04:00:00Z",
+      "endTime": "2026-01-30T04:09:00Z",
+      "operationStatus": "SUCCEEDED",
+      "frameworkVersion": "3.4.0.12345",
+      "clusterName": "cluster-z",
+      "clusterExtId": "00000000-0000-4000-8000-0000000000ff"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 7
+  }
+}

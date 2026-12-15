@@ -1,0 +1,131 @@
+{
+  "data": [
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000401",
+      "name": "example-software-1.2.tar.gz",
+      "sizeBytes": 1500000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000411",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000421",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-software-1.2.tar.gz",
+              "sizeBytes": 1500000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000401"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+          "isStub": false,
+          "entityClass": "Example Class",
+          "entityModel": "Example Software",
+          "entityVersion": "1.2",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "createdTime": "2026-01-28T10:04:30Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000402",
+      "name": "example-software-1.3.tar.gz",
+      "sizeBytes": 2500000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000412",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000422",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-software-1.3.tar.gz",
+              "sizeBytes": 2500000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000402"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+          "isStub": false,
+          "entityClass": "Example Class",
+          "entityModel": "Example Software",
+          "entityVersion": "1.3",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000b",
+      "createdTime": "2026-01-29T10:04:30Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000403",
+      "name": "example-hypervisor-11.2.tar.gz",
+      "sizeBytes": 3000000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000413",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000423",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-hypervisor-11.2.tar.gz",
+              "sizeBytes": 3000000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000403"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+          "isStub": false,
+          "entityClass": "Hypervisor",
+          "entityModel": "AHV",
+          "entityVersion": "11.2",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "createdTime": "2026-01-20T08:00:00Z"
+    },
+    {
+      "$objectType": "lifecycle.v4.resources.Bundle",
+      "extId": "00000000-0000-4000-8000-000000000404",
+      "name": "example-core-7.6.tar.gz",
+      "sizeBytes": 6000000000,
+      "type": "SOFTWARE",
+      "images": [
+        {
+          "$objectType": "lifecycle.v4.resources.Image",
+          "extId": "00000000-0000-4000-8000-000000000414",
+          "files": [
+            {
+              "fileLocationId": "00000000-0000-4000-8000-000000000424",
+              "$objectType": "lifecycle.v4.resources.ImageFile",
+              "name": "example-core-7.6.tar.gz",
+              "sizeBytes": 6000000000,
+              "checksumType": "SHASUM",
+              "checksum": "0000000000000000000000000000000000000000000000000000000000000404"
+            }
+          ],
+          "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+          "isStub": false,
+          "entityClass": "Core Cluster",
+          "entityModel": "AOS",
+          "entityVersion": "7.6",
+          "releaseNotes": "https://docs.example.com/release-notes"
+        }
+      ],
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "createdTime": "2026-01-20T08:30:00Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

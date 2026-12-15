@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000101",
+      "name": "NCI Pro",
+      "type": "NCI",
+      "category": "PRO",
+      "subCategory": "$UNKNOWN",
+      "expiryDate": "2027-01-01",
+      "salesforceLicenseId": "LIC-00000001",
+      "meter": "CORES",
+      "scope": "PE",
+      "quantity": 64.0,
+      "isDeleted": false
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000102",
+      "name": "NUS Pro",
+      "type": "NUS",
+      "category": "PRO",
+      "subCategory": "$UNKNOWN",
+      "expiryDate": "2027-01-01",
+      "salesforceLicenseId": "LIC-00000002",
+      "meter": "TIB",
+      "scope": "PC_PE",
+      "quantity": 5.0,
+      "isDeleted": false
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000103",
+      "name": "NUS Pro",
+      "type": "NUS",
+      "category": "PRO",
+      "subCategory": "$UNKNOWN",
+      "expiryDate": "2026-03-01",
+      "salesforceLicenseId": "LIC-00000003",
+      "meter": "TIB",
+      "scope": "PC_PE",
+      "quantity": 5.0,
+      "isDeleted": false
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000104",
+      "name": "NCM Starter",
+      "type": "NCM",
+      "category": "STARTER",
+      "subCategory": "$UNKNOWN",
+      "expiryDate": "2025-01-01",
+      "salesforceLicenseId": "LIC-00000004",
+      "meter": "CORES",
+      "scope": "PC",
+      "quantity": 32.0,
+      "isDeleted": true
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

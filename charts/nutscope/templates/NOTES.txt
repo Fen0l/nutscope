@@ -1,0 +1,10 @@
+nutscope reads Prism Central every {{ .Values.interval }} seconds and serves the result on
+http://{{ include "nutscope.fullname" . }}.{{ .Release.Namespace }}.svc:{{ .Values.port }}/metrics
+
+The first result is there after the first reading. To look at it:
+
+  kubectl --namespace {{ .Release.Namespace }} port-forward service/{{ include "nutscope.fullname" . }} {{ .Values.port }}
+  curl http://127.0.0.1:{{ .Values.port }}/metrics
+
+If Prism Central rejects the credential, nutscope_credential_rejected is 1 and nutscope
+sends nothing more. Correct the Secret, then restart the pod.

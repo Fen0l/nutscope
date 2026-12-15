@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "isMulticluster": false,
+      "featureViolations": [
+        {
+          "featureId": "max_replication_factor",
+          "name": "Max replication factor",
+          "description": "Configured Replication factor value 2 is greater than permitted value 0",
+          "affectedEntity": "Storage Container example-container-1"
+        },
+        {
+          "featureId": "max_replication_factor",
+          "name": "Max replication factor",
+          "description": "Configured Replication factor value 2 is greater than permitted value 0",
+          "affectedEntity": "Storage Container example-container-2"
+        },
+        {
+          "featureId": "inline_compression_enabled",
+          "name": "Inline_compression",
+          "description": "Inline compression enabled",
+          "affectedEntity": "Storage Container example-container-2"
+        }
+      ],
+      "capacityViolations": [
+        {
+          "type": "NCI",
+          "category": "PRO",
+          "meter": "CORES",
+          "shortfall": 16.0
+        }
+      ],
+      "expiredLicenses": [
+        {
+          "name": "NCM Starter",
+          "type": "NCM",
+          "category": "STARTER",
+          "expiryDate": "2025-01-01",
+          "licenseId": "LIC-00000004",
+          "meter": "CORES",
+          "usedQuantity": 32.0
+        },
+        {
+          "name": "NUS Pro",
+          "type": "NUS",
+          "category": "PRO",
+          "expiryDate": "2025-01-01",
+          "licenseId": "LIC-00000005",
+          "meter": "TIB",
+          "usedQuantity": 1.0
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "isMulticluster": true
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

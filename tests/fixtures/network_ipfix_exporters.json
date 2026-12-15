@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "$objectType": "networking.v4.config.IPFIXExporter",
+      "extId": "00000000-0000-4000-8000-000000000151",
+      "name": "exporter-a",
+      "protocol": "TLS_TCP",
+      "collectorPort": 4739,
+      "exportScopes": [
+        {
+          "$objectType": "networking.v4.config.ExportScope",
+          "uuid": "00000000-0000-4000-8000-00000000000b",
+          "scopeType": "PC"
+        }
+      ],
+      "description": "Example exporter"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

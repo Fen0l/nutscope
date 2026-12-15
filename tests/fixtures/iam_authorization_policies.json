@@ -1,0 +1,136 @@
+{
+  "data": [
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000131",
+      "displayName": "Policy A",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_READ_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000121",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-00000000013f"
+                ]
+              },
+              "group": {
+                "anyof": []
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2026-01-01T00:00:00Z",
+      "lastUpdatedTime": "2026-01-01T00:00:00Z",
+      "assignedUsersCount": 3,
+      "assignedUserGroupsCount": 1
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000132",
+      "displayName": "Policy B",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "PREDEFINED_UPDATE_IDENTITY_ONLY",
+      "isSystemDefined": true,
+      "isGlobal": false,
+      "isSharedWithAllProjects": true,
+      "role": "00000000-0000-4000-8000-000000000122",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-00000000013f"
+                ]
+              },
+              "group": {
+                "anyof": []
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2026-01-01T00:00:00Z",
+      "lastUpdatedTime": "2026-01-01T00:00:00Z",
+      "assignedUsersCount": 0,
+      "assignedUserGroupsCount": 0
+    },
+    {
+      "$objectType": "iam.v4.authz.AuthorizationPolicyProjection",
+      "extId": "00000000-0000-4000-8000-000000000133",
+      "displayName": "Policy C",
+      "description": "An example policy.",
+      "clientName": "example",
+      "authorizationPolicyType": "USER_DEFINED",
+      "isSystemDefined": false,
+      "isGlobal": false,
+      "isSharedWithAllProjects": false,
+      "role": "00000000-0000-4000-8000-000000000123",
+      "entities": [
+        {
+          "entityFilter": {
+            "*": {
+              "*": {
+                "eq": "*"
+              }
+            }
+          }
+        }
+      ],
+      "identities": [
+        {
+          "identityFilter": {
+            "user": {
+              "uuid": {
+                "anyof": [
+                  "00000000-0000-4000-8000-00000000013f"
+                ]
+              },
+              "group": {
+                "anyof": []
+              }
+            }
+          }
+        }
+      ],
+      "createdTime": "2026-01-01T00:00:00Z",
+      "lastUpdatedTime": "2026-01-01T00:00:00Z",
+      "assignedUsersCount": 1,
+      "assignedUserGroupsCount": 2
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

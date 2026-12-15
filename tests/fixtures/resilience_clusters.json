@@ -1,0 +1,150 @@
+{
+  "data": [
+    {
+      "$objectType": "clustermgmt.v4.config.Cluster",
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "name": "cluster-a",
+      "upgradeStatus": "SUCCEEDED",
+      "vmCount": 40,
+      "inefficientVmCount": 0,
+      "nodes": {
+        "numberOfNodes": 3
+      },
+      "config": {
+        "hypervisorTypes": [
+          "AHV"
+        ],
+        "timezone": "UTC",
+        "clusterSoftwareMap": [
+          {
+            "softwareType": "NCC",
+            "version": "ncc-0.0.0"
+          }
+        ],
+        "isRemoteSupportEnabled": false,
+        "isLts": false,
+        "isPasswordRemoteLoginEnabled": true,
+        "isAvailable": true,
+        "buildInfo": {
+          "buildType": "release",
+          "version": "7.0.0",
+          "fullVersion": "el9-release-example-7.0.0-stable-0000000000000000000000000000000000000000"
+        },
+        "clusterFunction": [
+          "AOS"
+        ],
+        "redundancyFactor": 2,
+        "clusterArch": "X86_64",
+        "faultToleranceState": {
+          "currentMaxFaultTolerance": 1,
+          "desiredMaxFaultTolerance": 1,
+          "domainAwarenessLevel": "NODE",
+          "currentClusterFaultTolerance": "CFT_1N_OR_1D",
+          "desiredClusterFaultTolerance": "CFT_1N_OR_1D",
+          "isStrictRackAwarenessEnabled": false
+        },
+        "operationMode": "NORMAL",
+        "pulseStatus": {
+          "isEnabled": true
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Cluster",
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "name": "prism-central",
+      "nodes": {
+        "numberOfNodes": 1
+      },
+      "config": {
+        "hypervisorTypes": [
+          "AHV"
+        ],
+        "timezone": "UTC",
+        "clusterSoftwareMap": [
+          {
+            "softwareType": "NCC",
+            "version": "ncc-0.0.0"
+          }
+        ],
+        "isRemoteSupportEnabled": false,
+        "isLts": false,
+        "isPasswordRemoteLoginEnabled": true,
+        "isAvailable": true,
+        "buildInfo": {
+          "buildType": "release",
+          "version": "7.0.0",
+          "fullVersion": "el9-release-example-7.0.0-stable-0000000000000000000000000000000000000000"
+        },
+        "clusterFunction": [
+          "PRISM_CENTRAL"
+        ],
+        "redundancyFactor": 2,
+        "clusterArch": "X86_64",
+        "faultToleranceState": {
+          "currentMaxFaultTolerance": 0,
+          "desiredMaxFaultTolerance": 0,
+          "domainAwarenessLevel": "NODE",
+          "currentClusterFaultTolerance": "CFT_0N_AND_0D",
+          "desiredClusterFaultTolerance": "CFT_0N_AND_0D",
+          "isStrictRackAwarenessEnabled": false
+        },
+        "pulseStatus": {
+          "isEnabled": true
+        }
+      }
+    },
+    {
+      "$objectType": "clustermgmt.v4.config.Cluster",
+      "extId": "00000000-0000-4000-8000-00000000000c",
+      "name": "cluster-c",
+      "upgradeStatus": "FAILED",
+      "vmCount": 12,
+      "inefficientVmCount": 0,
+      "nodes": {
+        "numberOfNodes": 4
+      },
+      "config": {
+        "hypervisorTypes": [
+          "AHV"
+        ],
+        "timezone": "UTC",
+        "clusterSoftwareMap": [
+          {
+            "softwareType": "NCC",
+            "version": "ncc-0.0.0"
+          }
+        ],
+        "isRemoteSupportEnabled": true,
+        "isLts": true,
+        "isPasswordRemoteLoginEnabled": false,
+        "isAvailable": true,
+        "buildInfo": {
+          "buildType": "release",
+          "version": "7.0.0",
+          "fullVersion": "el9-release-example-7.0.0-stable-0000000000000000000000000000000000000000"
+        },
+        "clusterFunction": [
+          "AOS"
+        ],
+        "redundancyFactor": 2,
+        "clusterArch": "X86_64",
+        "faultToleranceState": {
+          "currentMaxFaultTolerance": 0,
+          "desiredMaxFaultTolerance": 1,
+          "domainAwarenessLevel": "NODE",
+          "currentClusterFaultTolerance": "CFT_0N_AND_0D",
+          "desiredClusterFaultTolerance": "CFT_1N_OR_1D",
+          "isStrictRackAwarenessEnabled": false
+        },
+        "operationMode": "READ_ONLY",
+        "pulseStatus": {
+          "isEnabled": false
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

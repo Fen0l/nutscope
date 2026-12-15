@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "$objectType": "datapolicies.v4.config.StoragePolicy",
+      "extId": "00000000-0000-4000-8000-0000000000f3",
+      "name": "example-storage",
+      "categoryExtIds": [
+        "00000000-0000-4000-8000-0000000000e3"
+      ],
+      "compressionSpec": {
+        "compressionState": "INLINE"
+      },
+      "encryptionSpec": {
+        "encryptionState": "SYSTEM_DERIVED"
+      },
+      "faultToleranceSpec": {
+        "replicationFactor": "TWO"
+      },
+      "policyType": "SYSTEM"
+    },
+    {
+      "$objectType": "datapolicies.v4.config.StoragePolicy",
+      "extId": "00000000-0000-4000-8000-0000000000f4",
+      "name": "example-bare",
+      "policyType": "USER"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

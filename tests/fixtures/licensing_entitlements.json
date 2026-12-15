@@ -1,0 +1,81 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "isMulticluster": false,
+      "isRegistered": true,
+      "name": "cluster-a",
+      "type": "NUTANIX",
+      "isDeleted": false,
+      "details": [
+        {
+          "name": "NCI Pro",
+          "type": "NCI",
+          "category": "PRO",
+          "subCategory": "$UNKNOWN",
+          "meter": "CORES",
+          "quantity": 64.0,
+          "earliestExpiryDate": "2027-01-01",
+          "scope": "$UNKNOWN",
+          "isDeleted": false
+        },
+        {
+          "name": "NUS Pro",
+          "type": "NUS",
+          "category": "PRO",
+          "subCategory": "$UNKNOWN",
+          "meter": "$UNKNOWN",
+          "quantity": 0.0,
+          "earliestExpiryDate": "2027-01-01",
+          "scope": "$UNKNOWN",
+          "isDeleted": false
+        },
+        {
+          "name": "UNKNOWN",
+          "type": "PRISM",
+          "category": "NO_LICENSE",
+          "subCategory": "$UNKNOWN",
+          "meter": "$UNKNOWN",
+          "quantity": 0.0,
+          "scope": "$UNKNOWN",
+          "isDeleted": false
+        },
+        {
+          "name": "NCM Starter",
+          "type": "NCM",
+          "category": "STARTER",
+          "subCategory": "$UNKNOWN",
+          "meter": "CORES",
+          "quantity": 32.0,
+          "earliestExpiryDate": "2025-01-01",
+          "scope": "$UNKNOWN",
+          "isDeleted": true
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "isMulticluster": true,
+      "isRegistered": false,
+      "name": "prism-central",
+      "type": "NUTANIX",
+      "isDeleted": false,
+      "details": [
+        {
+          "name": "NUS Pro",
+          "type": "NUS",
+          "category": "PRO",
+          "subCategory": "$UNKNOWN",
+          "meter": "TIB",
+          "quantity": 10.0,
+          "earliestExpiryDate": "2026-03-01",
+          "scope": "$UNKNOWN",
+          "isDeleted": false
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

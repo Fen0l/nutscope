@@ -1,0 +1,34 @@
+{
+  "data": [
+    {
+      "$objectType": "security.v4.report.Stig",
+      "extId": "00000000-0000-4000-8000-0000000000c1",
+      "ruleId": "SV-000001r000001_rule",
+      "title": "An example control about passwords.",
+      "severity": "HIGH",
+      "status": "APPLICABLE",
+      "affectedClusters": [
+        "00000000-0000-4000-8000-00000000000a",
+        "00000000-0000-4000-8000-00000000000b"
+      ],
+      "benchmarkId": "EXAMPLE_STIG",
+      "fixText": "Fix it."
+    },
+    {
+      "$objectType": "security.v4.report.Stig",
+      "extId": "00000000-0000-4000-8000-0000000000c2",
+      "ruleId": "SV-000002r000002_rule",
+      "title": "An example control to review.",
+      "severity": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "affectedClusters": [
+        "00000000-0000-4000-8000-00000000000a"
+      ],
+      "benchmarkId": "EXAMPLE_STIG",
+      "fixText": "Review it."
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

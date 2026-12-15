@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000701",
+      "name": "web-shop",
+      "type": "APPLICATION",
+      "state": "ENFORCE",
+      "scope": "ALL_VLAN",
+      "isSystemDefined": false,
+      "isHitlogEnabled": true,
+      "securedGroups": [
+        "cat-1"
+      ],
+      "creationTime": "2026-10-01T08:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:30:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000702",
+      "name": "payroll",
+      "type": "APPLICATION",
+      "state": "ENFORCE",
+      "scope": "ALL_VLAN",
+      "isSystemDefined": false,
+      "isHitlogEnabled": false,
+      "securedGroups": [
+        "cat-1"
+      ],
+      "creationTime": "2026-10-01T08:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:30:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000703",
+      "name": "reporting",
+      "type": "APPLICATION",
+      "state": "MONITOR",
+      "scope": "ALL_VLAN",
+      "isSystemDefined": false,
+      "isHitlogEnabled": true,
+      "securedGroups": [
+        "cat-1"
+      ],
+      "creationTime": "2026-10-01T08:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:30:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000704",
+      "name": "prod-from-test",
+      "type": "ISOLATION",
+      "state": "ENFORCE",
+      "scope": "ALL_VLAN",
+      "isSystemDefined": false,
+      "isHitlogEnabled": false,
+      "securedGroups": [
+        "cat-1"
+      ],
+      "creationTime": "2026-10-01T08:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:30:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000705",
+      "name": "quarantine-forensics",
+      "type": "QUARANTINE",
+      "state": "MONITOR",
+      "scope": "ALL_VLAN",
+      "isSystemDefined": true,
+      "isHitlogEnabled": false,
+      "securedGroups": [
+        "cat-1"
+      ],
+      "creationTime": "2026-10-01T08:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:30:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000706",
+      "name": "quarantine-strict",
+      "type": "QUARANTINE",
+      "state": "ENFORCE",
+      "scope": "ALL_VLAN",
+      "isSystemDefined": true,
+      "isHitlogEnabled": false,
+      "securedGroups": [
+        "cat-1"
+      ],
+      "creationTime": "2026-10-01T08:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:30:00Z"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 6
+  }
+}

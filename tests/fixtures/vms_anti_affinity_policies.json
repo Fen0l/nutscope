@@ -1,0 +1,74 @@
+{
+  "data": [
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000a1",
+      "name": "db-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-0000000000d1"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-0000000000d2"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000a2",
+      "name": "web-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-0000000000d3"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000a3",
+      "name": "empty-group",
+      "vms": [],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000000a"
+      }
+    },
+    {
+      "$objectType": "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000a4",
+      "name": "db-apart",
+      "vms": [
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-0000000000d7"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-0000000000d8"
+        },
+        {
+          "$objectType": "vmm.v4.ahv.policies.VmReference",
+          "extId": "00000000-0000-4000-8000-0000000000d9"
+        }
+      ],
+      "cluster": {
+        "$objectType": "vmm.v4.ahv.policies.ClusterReference",
+        "extId": "00000000-0000-4000-8000-00000000009c"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}
