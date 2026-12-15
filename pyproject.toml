@@ -1,0 +1,37 @@
+[project]
+name = "nutscope"
+version = "0.1.0"
+description = "Prometheus exporter, dashboards and alert rules for Nutanix Prism Central"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=51.0.1",
+    "prometheus-client",
+]
+
+[project.scripts]
+nutscope = "nutscope.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "tools"]  # lets tests import tests/helpers.py and tools/site_catalog.py

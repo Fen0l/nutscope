@@ -1,0 +1,58 @@
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: The tag must be the version written in the code
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep --quiet --line-regexp "version = \"$version\"" pyproject.toml
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          # ghcr.io wants lower case, and an owner name may have capitals.
+          echo "REGISTRY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+
+      - run: make ci
+
+      - name: Build and push the image
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build \
+            --tag "$REGISTRY/nutscope:$VERSION" \
+            --tag "$REGISTRY/nutscope:latest" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.licenses=MIT" \
+            .
+          docker push "$REGISTRY/nutscope:$VERSION"
+          docker push "$REGISTRY/nutscope:latest"
+
+      - name: Package and push the chart
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # The chart of a release points at the image of that release.
+          sed --in-place "s|^  repository: \"\"$|  repository: $REGISTRY/nutscope|" charts/nutscope/values.yaml
+          grep --quiet "^  repository: $REGISTRY/nutscope$" charts/nutscope/values.yaml
+          helm package charts/nutscope --destination dist
+          echo "$GITHUB_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          helm push "dist/nutscope-$VERSION.tgz" "oci://$REGISTRY/charts"
+
+      - name: Create the GitHub release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes

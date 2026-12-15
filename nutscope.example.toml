@@ -1,0 +1,31 @@
+# Copy to nutscope.toml, then: chmod 600 nutscope.toml
+# Every key can also come from an environment variable, which wins over this file:
+# NUTSCOPE_HOST, NUTSCOPE_PORT, NUTSCOPE_API_KEY, NUTSCOPE_USERNAME, NUTSCOPE_PASSWORD,
+# NUTSCOPE_CA_FILE, NUTSCOPE_INSECURE.
+
+[prism_central]
+host = "pc.example.com"
+
+# The credential of a read-only account. Either an API key:
+api_key = "change-me"
+# or a user name and a password:
+# username = "viewer"
+# password = "change-me"
+
+# port = 9440
+# ca_file = "/path/to/root-ca.crt"
+
+# For self-signed certificate
+# insecure = true
+
+# Several Prism Centrals: use one [[prism_central]] block for each
+#
+# [[prism_central]]
+# name    = "site-a"
+# host    = "pc-a.example.com"
+# api_key = "change-me"
+#
+# [[prism_central]]
+# name    = "site-b"
+# host    = "pc-b.example.com"
+# api_key = "change-me"
