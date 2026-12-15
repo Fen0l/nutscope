@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nutscope, a Prometheus exporter for Nutanix Prism Central</title>
+  <meta name="description" content="A Prometheus exporter for Nutanix Prism Central, with Grafana dashboards and alert rules.">
+  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="builder.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="index.html">nutscope</a>
+    <nav>
+      <a class="here" aria-current="page" href="index.html">Home</a>
+      <a href="exporter.html">Prometheus exporter</a>
+      <a href="dashboards.html">Dashboards</a>
+      <a href="build.html">Build your dashboard</a>
+    </nav>
+    <a class="button" href="build.html">Build your dashboard</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <p class="badge">Open source, MIT licence</p>
+        <h1>Prometheus exporter for Nutanix Prism Central. <span>With the
+          dashboards.</span></h1>
+        <p class="lead">nutscope turns what Prism Central knows into Prometheus metrics:
+          licences, updates, security, data protection, capacity. The Grafana dashboards
+          and the alert rules come with it.</p>
+        <div class="buttons">
+          <a class="button" href="build.html">Build your dashboard</a>
+          <a class="button second" href="dashboards.html">See the dashboards</a>
+        </div>
+        <div class="figures">
+          <div><b id="figure-areas">&nbsp;</b>areas covered</div>
+          <div><b id="figure-panels">&nbsp;</b>panels</div>
+          <div><b id="figure-rules">&nbsp;</b>alert rules</div>
+        </div>
+      </div>
+      <div id="showcase" hidden>
+        <div class="dash">
+          <div class="dash-top"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i>&nbsp; <span class="dash-title"></span></div>
+          <button class="stage" aria-label="Show this dashboard large"></button>
+        </div>
+        <div class="marks"></div>
+        <p class="caption">The dashboards in Grafana, on a test lab. Click one to see it large.</p>
+      </div>
+    </div>
+
+    <section>
+      <p class="kicker">What it covers</p>
+      <p id="message" class="note"></p>
+      <div id="coverage" class="facts"></div>
+    </section>
+
+    <section>
+      <p class="kicker">How it works</p>
+      <div class="chain">
+        <div>Prism Central<span>v4 REST API</span></div>
+        <div class="us">nutscope<span>metrics</span></div>
+        <div>Prometheus<span>history and alert rules</span></div>
+        <div>Grafana<span>dashboards</span></div>
+      </div>
+      <p>nutscope reads Prism Central on a timer, every 300 seconds by default, and keeps
+        the answers. Prometheus reads nutscope, never Prism Central.
+        <a href="exporter.html">How the exporter works</a></p>
+    </section>
+
+    <section>
+      <p class="kicker">Safe for your Prism Central</p>
+      <div class="facts three">
+        <div><b>Read only</b>GET requests only, with an account that holds the Prism
+          Viewer and Security Viewer roles. Nothing is created, changed or deleted.</div>
+        <div><b>A rejected credential is final</b>When Prism Central rejects the
+          credential, nutscope stops signing in and reports it as a metric. It does not
+          try again with the same credential. Trying again is what locks an account.</div>
+        <div><b>Paced requests</b>It sends one request at a time, at most one per second.
+          Prometheus never causes a request to Prism Central.</div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Every metric is traceable</p>
+      <p>A metric maps to one field of an answer of Prism Central. Its help text names
+        that field, says what it is and its unit. Nothing is estimated or invented.</p>
+    </section>
+
+    <section class="run install" id="install">
+      <div>
+        <h2>Install it</h2>
+        <p>Give the address of Prism Central and the credential of a read-only account.
+          The account needs the Prism Viewer and Security Viewer roles.</p>
+        <p>Then point Prometheus at port 10065.</p>
+      </div>
+      <div>
+        <div class="tabs" hidden>
+          <button data-way="kubernetes">Kubernetes</button>
+          <button data-way="docker">Docker</button>
+          <button data-way="source">From source</button>
+        </div>
+        <div class="way" data-way="kubernetes">
+          <h3>Kubernetes</h3>
+<pre><code><span class="c"># the credential, in a Secret the chart reads</span>
+kubectl create secret generic nutscope-credential \
+  --from-literal=api_key='...'
+
+helm install nutscope oci://<span class="registry">ghcr.io/fen0l</span>/charts/nutscope \
+  --set prismCentral.host=pc.example.com \
+  --set prismCentral.credentialSecret=nutscope-credential \
+  --set serviceMonitor.enabled=true \
+  --set prometheusRule.enabled=true \
+  --set dashboards.enabled=true</code></pre>
+          <p class="note">The Helm chart runs one pod. The last three lines also install
+            the scrape, the alert rules and the dashboards, for the Prometheus Operator
+            and the dashboard sidecar of Grafana. Leave them out without those.</p>
+        </div>
+        <div class="way" data-way="docker">
+          <h3>Docker</h3>
+<pre><code>read -s NUTSCOPE_API_KEY   <span class="c"># paste the key, it is not shown</span>
+export NUTSCOPE_API_KEY
+
+docker run --detach --publish 10065:10065 \
+  --env NUTSCOPE_HOST=pc.example.com \
+  --env NUTSCOPE_API_KEY \
+  <span class="registry">ghcr.io/fen0l</span>/nutscope</code></pre>
+          <p class="note">A variable named without a value is read from your shell, so
+            the key is not written on the command line.</p>
+        </div>
+        <div class="way" data-way="source">
+          <h3>From source</h3>
+<pre><code>git clone <span class="source">https://github.com/Fen0l/nutscope</span>
+cd nutscope
+uv sync     <span class="c"># create the virtual environment</span>
+cp nutscope.example.toml nutscope.toml
+chmod 600 nutscope.toml   <span class="c"># then write the address and the credential in it</span>
+make run    <span class="c"># http://127.0.0.1:10065/metrics</span></code></pre>
+          <p class="note">Requires uv and Python 3.11 or later. <code>make dev</code> adds
+            a local Prometheus and Grafana, to look at the dashboards. It needs Docker.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>nutscope is open source under the MIT licence.</footer>
+</body>
+</html>

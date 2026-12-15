@@ -1,0 +1,1870 @@
+{
+  "title": "Nutanix / Hardware",
+  "uid": "nutscope-hardware",
+  "tags": [
+    "nutscope",
+    "nutanix"
+  ],
+  "schemaVersion": 39,
+  "editable": true,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "refresh": "5m",
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Data source",
+        "type": "datasource",
+        "query": "prometheus"
+      },
+      {
+        "name": "pc",
+        "label": "Prism Central",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "query": "label_values(nutscope_last_refresh_timestamp_seconds, pc)",
+        "definition": "label_values(nutscope_last_refresh_timestamp_seconds, pc)",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {}
+      },
+      {
+        "name": "cluster",
+        "label": "Cluster",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "query": "label_values(nutscope_cluster_info{pc=~\"$pc\"}, cluster)",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {},
+        "definition": "label_values(nutscope_cluster_info{pc=~\"$pc\"}, cluster)"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Hosts not in normal status",
+      "description": "Hosts with a node status other than Normal, for example a host being removed from its cluster. 0 when all is well. From the hosts list, field nodeStatus. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(count(nutscope_capacity_host_status{pc=~\"$pc\",cluster=~\"$cluster\",node_status!=\"NORMAL\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"capacity_hosts\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Hypervisors not connected",
+      "description": "Hosts whose hypervisor is not connected to Acropolis. 0 when all is well. From the hosts list, field hypervisor.acropolisConnectionState. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(count(nutscope_hardware_host_hypervisor_connected{pc=~\"$pc\",cluster=~\"$cluster\"} == 0) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"hardware_hosts\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Disks not normal",
+      "description": "Disks with a status other than Normal, or offline, or unhealthy. 0 when all is well. From the disks list. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(count(nutscope_hardware_disk_status{pc=~\"$pc\",cluster=~\"$cluster\",status!~\"NORMAL|\"} or nutscope_hardware_disk_status{pc=~\"$pc\",cluster=~\"$cluster\",online=\"false\"} or nutscope_hardware_disk_status{pc=~\"$pc\",cluster=~\"$cluster\",unhealthy=\"true\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"hardware_disks\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "PCIe devices broken",
+      "description": "PCIe devices that Prism Central reports as broken or not working. 0 when all is well. From the PCIe devices list, state HOST_BROKEN. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_hardware_pcie_devices{pc=~\"$pc\",cluster=~\"$cluster\",state=\"HOST_BROKEN\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"hardware_pcie_devices\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Controller VMs in maintenance mode",
+      "description": "Hosts whose controller VM is in maintenance mode. Maintenance is a planned state, so this figure has no colour. From the hosts list, field controllerVm.isInMaintenanceMode. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(count(nutscope_hardware_host_controller_vm_in_maintenance_mode{pc=~\"$pc\",cluster=~\"$cluster\"} == 1) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"hardware_hosts\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Disks",
+      "description": "Disks of the selected clusters, counted in the disks list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(nutscope_hardware_disks{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 4
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Host NICs",
+      "description": "Network ports of the hosts of the selected clusters, counted in the host NICs list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "count(nutscope_hardware_nic_link_up{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 4
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Host NICs down",
+      "description": "Network ports of the hosts whose link is down. A port with nothing plugged in is down too, so this number is not an alarm by itself and has no colour. From the host NICs list. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(count(nutscope_hardware_nic_link_up{pc=~\"$pc\",cluster=~\"$cluster\"} == 0) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"hardware_nics\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 4
+      }
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Hosts",
+      "description": "One row per host, from the hosts list. Connected says whether Acropolis is connected to the hypervisor. CVM in maintenance says whether the controller VM is in maintenance mode. Uptime is the time since the host was started. Hosts that are not connected come first. An empty cell means Prism Central did not return that field.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, node_status) (nutscope_capacity_host_status{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, state) (nutscope_hardware_host_hypervisor_state{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host) (nutscope_hardware_host_hypervisor_connected{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host) (nutscope_hardware_host_controller_vm_in_maintenance_mode{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "time() - max by (cluster, host) (nutscope_hardware_host_boot_timestamp_seconds{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host) (nutscope_capacity_host_vms{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "F"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value #A": true,
+              "Value #B": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "host": 1,
+              "node_status": 2,
+              "Value #C": 3,
+              "state": 4,
+              "Value #D": 5,
+              "Value #E": 6,
+              "Value #F": 7
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "host": "Host",
+              "node_status": "Node status",
+              "state": "Hypervisor state",
+              "Value #C": "Connected",
+              "Value #D": "CVM in maintenance",
+              "Value #E": "Uptime",
+              "Value #F": "VMs"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Node status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "NORMAL": {
+                        "text": "Normal",
+                        "index": 0,
+                        "color": "green"
+                      },
+                      "TO_BE_REMOVED": {
+                        "text": "To be removed",
+                        "index": 1,
+                        "color": "red"
+                      },
+                      "OK_TO_BE_REMOVED": {
+                        "text": "Ok to be removed",
+                        "index": 2,
+                        "color": "red"
+                      },
+                      "NEW_NODE": {
+                        "text": "New node",
+                        "index": 3,
+                        "color": "red"
+                      },
+                      "TO_BE_PREPROTECTED": {
+                        "text": "To be preprotected",
+                        "index": 4,
+                        "color": "red"
+                      },
+                      "PREPROTECTED": {
+                        "text": "Preprotected",
+                        "index": 5,
+                        "color": "red"
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "^(?!NORMAL$).*",
+                      "result": {
+                        "color": "red",
+                        "index": 6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Connected"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "No",
+                        "color": "red"
+                      },
+                      "1": {
+                        "text": "Yes",
+                        "color": "green"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hypervisor state"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "ACROPOLIS_NORMAL": {
+                        "text": "Acropolis normal",
+                        "index": 0
+                      },
+                      "ENTERING_MAINTENANCE_MODE": {
+                        "text": "Entering maintenance mode",
+                        "index": 1
+                      },
+                      "ENTERED_MAINTENANCE_MODE": {
+                        "text": "Entered maintenance mode",
+                        "index": 2
+                      },
+                      "RESERVED_FOR_HA_FAILOVER": {
+                        "text": "Reserved for HA failover",
+                        "index": 3
+                      },
+                      "ENTERING_MAINTENANCE_MODE_FROM_HA_FAILOVER": {
+                        "text": "Entering maintenance mode from HA failover",
+                        "index": 4
+                      },
+                      "RESERVING_FOR_HA_FAILOVER": {
+                        "text": "Reserving for HA failover",
+                        "index": 5
+                      },
+                      "HA_FAILOVER_SOURCE": {
+                        "text": "HA failover source",
+                        "index": 6
+                      },
+                      "HA_FAILOVER_TARGET": {
+                        "text": "HA failover target",
+                        "index": 7
+                      },
+                      "HA_HEALING_SOURCE": {
+                        "text": "HA healing source",
+                        "index": 8
+                      },
+                      "HA_HEALING_TARGET": {
+                        "text": "HA healing target",
+                        "index": 9
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CVM in maintenance"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "No"
+                      },
+                      "1": {
+                        "text": "Yes"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uptime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dtdurations"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "VMs"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Connected",
+            "desc": false
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Disks that are not normal",
+      "description": "One row per disk with a status other than Normal, or offline, or unhealthy. Empty when all is well. Disk is the slot of the disk in its host. The statuses other than Normal follow the removal of a disk: none of them says that a disk failed. From the disks list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, disk, serial_number, storage_tier, status, online, unhealthy) (nutscope_hardware_disk_status{pc=~\"$pc\",cluster=~\"$cluster\",status!~\"NORMAL|\"} or nutscope_hardware_disk_status{pc=~\"$pc\",cluster=~\"$cluster\",online=\"false\"} or nutscope_hardware_disk_status{pc=~\"$pc\",cluster=~\"$cluster\",unhealthy=\"true\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "host": 1,
+              "disk": 2,
+              "status": 3,
+              "online": 4,
+              "unhealthy": 5,
+              "storage_tier": 6,
+              "serial_number": 7
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "host": "Host",
+              "disk": "Disk",
+              "status": "Status",
+              "online": "Online",
+              "unhealthy": "Unhealthy",
+              "storage_tier": "Storage tier",
+              "serial_number": "Serial number"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cluster"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Host"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Disk"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 55
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "NORMAL": {
+                        "text": "Normal",
+                        "index": 0,
+                        "color": "green"
+                      },
+                      "MARKED_FOR_REMOVAL_BUT_NOT_DETACHABLE": {
+                        "text": "Marked for removal, not detachable",
+                        "index": 1,
+                        "color": "orange"
+                      },
+                      "DETACHABLE": {
+                        "text": "Detachable",
+                        "index": 2,
+                        "color": "orange"
+                      },
+                      "DATA_MIGRATION_INITIATED": {
+                        "text": "Data migration initiated",
+                        "index": 3,
+                        "color": "orange"
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "^(?!NORMAL$).*",
+                      "result": {
+                        "color": "orange",
+                        "index": 4
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 215
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Online"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "true": {
+                        "text": "Yes",
+                        "color": "green"
+                      },
+                      "false": {
+                        "text": "No",
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unhealthy"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "true": {
+                        "text": "Yes",
+                        "color": "red"
+                      },
+                      "false": {
+                        "text": "No",
+                        "color": "green"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Storage tier"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 0,
+        "y": 17
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Disks per cluster and storage tier",
+      "description": "Number of disks, their size and their physical capacity, added up per cluster and storage tier. The storage tier is the text Prism Central gives, such as SSD_SATA. An empty cell means Prism Central did not return that figure. From the disks list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, storage_tier) (nutscope_hardware_disks{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, storage_tier) (nutscope_hardware_disk_size_bytes{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, storage_tier) (nutscope_hardware_disk_physical_capacity_bytes{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "C"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "storage_tier": 1,
+              "Value #A": 2,
+              "Value #B": 3,
+              "Value #C": 4
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "storage_tier": "Storage tier",
+              "Value #A": "Disks",
+              "Value #B": "Size",
+              "Value #C": "Physical capacity"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Disks"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Size"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Physical capacity"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 17
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Link of the host NICs",
+      "description": "One row per network port of a host, the ports that are down first. Link is down for a port with nothing plugged in too. Speed is the current speed of the link, maximum speed is the highest the port can be set to. An empty cell means Prism Central did not return that figure. From the host NICs list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, nic) (nutscope_hardware_nic_link_up{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, nic) (nutscope_hardware_nic_link_speed_bits_per_second{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, nic) (nutscope_hardware_nic_link_capacity_bits_per_second{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, nic) (nutscope_hardware_nic_mtu_bytes{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "D"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "host": 1,
+              "nic": 2,
+              "Value #A": 3,
+              "Value #B": 4,
+              "Value #C": 5,
+              "Value #D": 6
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "host": "Host",
+              "nic": "Port",
+              "Value #A": "Link",
+              "Value #B": "Speed",
+              "Value #C": "Maximum speed",
+              "Value #D": "MTU (bytes)"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Link"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "1": {
+                        "text": "Up",
+                        "color": "green"
+                      },
+                      "0": {
+                        "text": "Down",
+                        "color": "orange"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Speed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Maximum speed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MTU (bytes)"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Link",
+            "desc": false
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 14,
+        "x": 0,
+        "y": 25
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "PCIe devices",
+      "description": "PCIe devices of the hosts, counted per host, type and state. Host used: the host uses the device. UVM available: it can be passed to a VM. UVM assigned: it is given to a VM. Host broken: it is broken or does not work. Broken devices come first. From the PCIe devices list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, host, type, state) (nutscope_hardware_pcie_devices{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "host": 1,
+              "type": 2,
+              "state": 3,
+              "Value": 4
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "host": "Host",
+              "type": "Type",
+              "state": "State",
+              "Value": "Devices"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "NETWORK_CONTROLLER": {
+                        "text": "Network controller",
+                        "index": 0
+                      },
+                      "MASS_STORAGE_CONTROLLER": {
+                        "text": "Mass storage controller",
+                        "index": 1
+                      },
+                      "DISPLAY_CONTROLLER": {
+                        "text": "Display controller",
+                        "index": 2
+                      },
+                      "PROCESSING_ACCELERATOR": {
+                        "text": "Processing accelerator",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 185
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Host"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "State"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "HOST_USED": {
+                        "text": "Host used",
+                        "index": 0
+                      },
+                      "HOST_UNUSED": {
+                        "text": "Host unused",
+                        "index": 1
+                      },
+                      "HOST_PARTITIONED": {
+                        "text": "Host partitioned",
+                        "index": 2
+                      },
+                      "UVM_AVAILABLE": {
+                        "text": "UVM available",
+                        "index": 3
+                      },
+                      "UVM_RESERVED": {
+                        "text": "UVM reserved",
+                        "index": 4
+                      },
+                      "UVM_ASSIGNED": {
+                        "text": "UVM assigned",
+                        "index": 5
+                      },
+                      "HOST_BROKEN": {
+                        "text": "Host broken",
+                        "index": 6,
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Devices"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "State",
+            "desc": false
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 10,
+        "x": 14,
+        "y": 25
+      }
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "Host inventory",
+      "description": "One row per host: what the machine is. Hypervisor is the full name of the hypervisor, with its version. Secure boot says whether the host was started with secure boot. An empty cell means Prism Central did not return that field. From the hosts list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host, model, serial_number, hypervisor_version, cpu_model) (nutscope_hardware_host_info{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster, host) (nutscope_hardware_host_secure_boot_enabled{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value #A": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "host": 1,
+              "model": 2,
+              "serial_number": 3,
+              "hypervisor_version": 4,
+              "cpu_model": 5,
+              "Value #B": 6
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "host": "Host",
+              "model": "Model",
+              "serial_number": "Serial number",
+              "hypervisor_version": "Hypervisor",
+              "cpu_model": "CPU model",
+              "Value #B": "Secure boot"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Secure boot"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "No"
+                      },
+                      "1": {
+                        "text": "Yes"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cluster"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Host"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Model"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Serial number"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hypervisor"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 36
+      }
+    }
+  ]
+}

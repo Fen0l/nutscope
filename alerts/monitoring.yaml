@@ -1,0 +1,48 @@
+groups:
+  - name: nutscope-monitoring
+    rules:
+      - alert: NutanixCriticalAlertNotAcknowledged
+        expr: >-
+          sum by (pc, cluster) (
+            nutscope_monitoring_unresolved_alerts{severity="CRITICAL",acknowledged="false"}
+          ) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Cluster {{ $labels.cluster }} has {{ $value }} critical alerts that nobody
+            has acknowledged
+          description: >-
+            Prism Central raised critical alerts about this cluster. Look at them on the
+            Alerts page of Prism Central. Acknowledging or resolving them there ends this
+            alert.
+
+      - alert: NutanixCriticalAlertUnresolvedForLong
+        expr: >-
+          time() - min by (pc, cluster) (
+            nutscope_monitoring_oldest_unresolved_alert_timestamp_seconds{severity="CRITICAL"}
+          ) > 7 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Cluster {{ $labels.cluster }} has a critical alert that is unresolved for
+            more than 7 days
+          description: >-
+            Acknowledging an alert does not resolve it. Fix the cause, or resolve the
+            alert on the Alerts page of Prism Central when it no longer applies.
+
+      - alert: NutanixAlertEmailTransportFailing
+        expr: nutscope_monitoring_alert_email_transport_status{status="FAILED"} == 1
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Prism Central reports the status FAILED for its alert e-mail service
+          description: >-
+            Prism Central reports the status FAILED for the transport of its alert
+            e-mails. Its alerts may no longer reach anyone by e-mail. Check the alert
+            e-mail settings in Prism Central.

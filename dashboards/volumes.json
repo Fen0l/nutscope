@@ -1,0 +1,741 @@
+{
+  "title": "Nutanix / Volumes",
+  "uid": "nutscope-volumes",
+  "tags": [
+    "nutscope",
+    "nutanix"
+  ],
+  "schemaVersion": 39,
+  "editable": true,
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "5m",
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Data source",
+        "type": "datasource",
+        "query": "prometheus"
+      },
+      {
+        "name": "pc",
+        "label": "Prism Central",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "query": "label_values(nutscope_last_refresh_timestamp_seconds, pc)",
+        "definition": "label_values(nutscope_last_refresh_timestamp_seconds, pc)",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {}
+      },
+      {
+        "name": "cluster",
+        "label": "Cluster",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${datasource}"
+        },
+        "query": "label_values(nutscope_cluster_info{pc=~\"$pc\"}, cluster)",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {},
+        "definition": "label_values(nutscope_cluster_info{pc=~\"$pc\"}, cluster)"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Volume groups",
+      "description": "Volume groups of the selected clusters, counted in the volume groups list. With the Nutanix CSI driver, every persistent volume of Kubernetes on Nutanix Volumes is one volume group. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_volumes_volume_groups{pc=~\"$pc\",cluster=~\"$cluster\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"volumes_volume_groups\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Volume groups not attached",
+      "description": "Volume groups that are attached to nothing: no VM and no iSCSI or NVMe-TCP client. They still take storage. From the volume groups list, attachment type NONE. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_volumes_volume_groups{pc=~\"$pc\",cluster=~\"$cluster\",attachment_type=\"NONE\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"volumes_volume_groups\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "iSCSI clients",
+      "description": "iSCSI clients known to the selected clusters, counted in the iSCSI clients list. An iSCSI client is an initiator that can be attached to a volume group as an external attachment. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_volumes_iscsi_clients{pc=~\"$pc\",cluster=~\"$cluster\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"volumes_iscsi_clients\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "iSCSI clients attached to a volume group",
+      "description": "iSCSI clients that are attached to at least one target of a volume group. From the iSCSI clients list, field attachedTargets. Shows \"Not read\" when a list it needs could not be read: see the Exporter dashboard.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_volumes_iscsi_clients{pc=~\"$pc\",cluster=~\"$cluster\",attached=\"true\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"volumes_iscsi_clients\"}) == 1)",
+          "instant": true,
+          "format": "time_series",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Volumes per cluster",
+      "description": "Current numbers, the cluster with the most volume groups first. An empty cell means the cluster has none. A cluster without volume groups and without iSCSI clients has no line. From the volume groups list and the iSCSI clients list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster) (sum by (cluster) (nutscope_volumes_volume_groups{pc=~\"$pc\",cluster=~\"$cluster\"}))",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster) (sum by (cluster) (nutscope_volumes_volume_groups{pc=~\"$pc\",cluster=~\"$cluster\",attachment_type=\"NONE\"}))",
+          "instant": true,
+          "format": "table",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster) (sum by (cluster) (nutscope_volumes_iscsi_clients{pc=~\"$pc\",cluster=~\"$cluster\"}))",
+          "instant": true,
+          "format": "table",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (cluster) (sum by (cluster) (nutscope_volumes_iscsi_clients{pc=~\"$pc\",cluster=~\"$cluster\",attached=\"true\"}))",
+          "instant": true,
+          "format": "table",
+          "refId": "D"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Value #D": 4
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "Value #A": "Volume groups",
+              "Value #B": "Not attached",
+              "Value #C": "iSCSI clients",
+              "Value #D": "Clients attached"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Volume groups"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Not attached"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iSCSI clients"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Clients attached"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Volume groups",
+            "desc": true
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Volume groups by kind",
+      "description": "The volume groups of each cluster, counted by what Prism Central reports for them, the largest count first. Attachment is None, Direct for a VM, or External for an iSCSI or NVMe-TCP client. An empty cell means Prism Central did not return that field. From the volume groups list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, usage_type, sharing_status, attachment_type, protocol) (nutscope_volumes_volume_groups{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "instant": true,
+          "format": "table",
+          "refId": "A"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "Value": 1,
+              "attachment_type": 2,
+              "usage_type": 3,
+              "sharing_status": 4,
+              "protocol": 5
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "usage_type": "Usage",
+              "sharing_status": "Sharing",
+              "attachment_type": "Attachment",
+              "protocol": "Protocol",
+              "Value": "Volume groups"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Volume groups"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 125
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Attachment"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "NONE": {
+                        "text": "None",
+                        "index": 0
+                      },
+                      "DIRECT": {
+                        "text": "Direct",
+                        "index": 1
+                      },
+                      "EXTERNAL": {
+                        "text": "External",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Usage"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "USER": {
+                        "text": "User",
+                        "index": 0
+                      },
+                      "INTERNAL": {
+                        "text": "Internal",
+                        "index": 1
+                      },
+                      "TEMPORARY": {
+                        "text": "Temporary",
+                        "index": 2
+                      },
+                      "BACKUP_TARGET": {
+                        "text": "Backup target",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sharing"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "SHARED": {
+                        "text": "Shared",
+                        "index": 0
+                      },
+                      "NOT_SHARED": {
+                        "text": "Not shared",
+                        "index": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Protocol"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "NOT_ASSIGNED": {
+                        "text": "Not assigned",
+                        "index": 0
+                      },
+                      "ISCSI": {
+                        "text": "iSCSI",
+                        "index": 1
+                      },
+                      "NVMF": {
+                        "text": "NVMF",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Volume groups",
+            "desc": true
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 10,
+        "y": 4
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Volume groups, over time",
+      "description": "Number of volume groups of each cluster. A line that only rises means volumes are created and never deleted. From the volume groups list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster) (nutscope_volumes_volume_groups{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{cluster}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "lineInterpolation": "stepAfter"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {},
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "maxDataPoints": 10000
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "iSCSI clients, over time",
+      "description": "Number of iSCSI clients known to each cluster. From the iSCSI clients list.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster) (nutscope_volumes_iscsi_clients{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "range": true,
+          "instant": false,
+          "legendFormat": "{{cluster}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "lineInterpolation": "stepAfter"
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {},
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "maxDataPoints": 10000
+    }
+  ]
+}

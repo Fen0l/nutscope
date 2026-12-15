@@ -1,0 +1,31 @@
+groups:
+  - name: nutscope-exporter
+    rules:
+      - alert: NutscopeCredentialRejected
+        expr: nutscope_credential_rejected == 1
+        labels:
+          severity: critical
+        annotations:
+          summary: Prism Central rejected the nutscope credential
+          description: >-
+            Prism Central answered 401. nutscope has stopped sending requests so that the
+            account is not locked. Fix the credential, then restart nutscope.
+
+      - alert: NutscopeCollectorFailing
+        expr: nutscope_collector_success == 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: The nutscope collector {{ $labels.collector }} is failing
+          description: >-
+            The collector {{ $labels.collector }} could not read its endpoint for 30
+            minutes. Its metrics are absent. The reason is in the nutscope log.
+
+      - alert: NutscopeDataStale
+        expr: time() - nutscope_last_refresh_timestamp_seconds > 1800
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: nutscope has not refreshed its data for 30 minutes

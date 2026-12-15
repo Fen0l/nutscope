@@ -1,0 +1,42 @@
+groups:
+  - name: nutscope-lifecycle
+    rules:
+      - alert: NutanixLcmUpdateSourceUnreachable
+        expr: nutscope_lcm_url_accessible == 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: Cluster {{ $labels.cluster }} cannot reach the LCM update source
+          description: >-
+            LCM on this cluster cannot reach the address it downloads updates from.
+            The list of available updates is not reliable until it can.
+
+      - alert: NutanixLcmLastInventoryFailed
+        expr: nutscope_lcm_last_inventory_successful == 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: The last LCM inventory of cluster {{ $labels.cluster }} failed
+          description: >-
+            Until an inventory succeeds, LCM does not know which updates apply to this
+            cluster.
+
+      - alert: NutanixLcmLastUpgradeFailed
+        expr: nutscope_lcm_last_upgrade_successful == 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: The last LCM upgrade of cluster {{ $labels.cluster }} failed
+
+      - alert: NutanixLcmUpdatesAvailable
+        expr: sum by (pc, cluster) (nutscope_lcm_entities_with_update) > 0
+        for: 1d
+        labels:
+          severity: info
+        annotations:
+          summary: >-
+            {{ $value }} components of cluster {{ $labels.cluster }} have an update
+            available

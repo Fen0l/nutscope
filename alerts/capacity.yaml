@@ -1,0 +1,71 @@
+groups:
+  - name: nutscope-capacity
+    rules:
+      - alert: NutanixClusterStorageUsageHigh
+        expr: >-
+          nutscope_capacity_cluster_storage_usage_bytes
+          / nutscope_capacity_cluster_storage_capacity_bytes > 0.8
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The storage of cluster {{ $labels.cluster }} is
+            {{ $value | humanizePercentage }} full
+          description: >-
+            More than 80 percent of the storage capacity is in use. A cluster needs free
+            space to rebuild its data after the loss of a disk or of a host.
+
+      - alert: NutanixClusterStorageUsageCritical
+        expr: >-
+          nutscope_capacity_cluster_storage_usage_bytes
+          / nutscope_capacity_cluster_storage_capacity_bytes > 0.9
+        for: 1h
+        labels:
+          severity: critical
+        annotations:
+          summary: >-
+            The storage of cluster {{ $labels.cluster }} is
+            {{ $value | humanizePercentage }} full
+          description: >-
+            More than 90 percent of the storage capacity is in use. Free space or add
+            capacity before writes are refused.
+
+      - alert: NutanixClusterCpuUsageHigh
+        expr: nutscope_capacity_cluster_cpu_usage_ratio > 0.85
+        for: 2h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The CPU usage of cluster {{ $labels.cluster }} is
+            {{ $value | humanizePercentage }}
+          description: >-
+            The hypervisors of the cluster have used more than 85 percent of their CPU
+            for two hours.
+
+      - alert: NutanixClusterMemoryUsageHigh
+        expr: nutscope_capacity_cluster_memory_usage_ratio > 0.85
+        for: 2h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The memory usage of cluster {{ $labels.cluster }} is
+            {{ $value | humanizePercentage }}
+          description: >-
+            The hypervisors of the cluster have used more than 85 percent of their memory
+            for two hours. The VMs of a lost host may then not fit on the hosts that remain.
+
+      - alert: NutanixHostNotNormal
+        expr: nutscope_capacity_host_status{node_status!="NORMAL"} == 1
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Host {{ $labels.host }} of cluster {{ $labels.cluster }} has the node status
+            {{ $labels.node_status }}
+          description: >-
+            Prism Central lists this host with a node status other than NORMAL, for example
+            a host being removed from the cluster.

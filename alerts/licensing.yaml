@@ -1,0 +1,64 @@
+groups:
+  - name: nutscope-licensing
+    rules:
+      - alert: NutanixLicenseExpiresSoon
+        # Above 0: a licence that has already expired is the next alert, not this one.
+        expr: (nutscope_licensing_license_expiry_timestamp_seconds - time() < 30 * 86400) > 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The licence {{ $labels.name }} ({{ $labels.meter }}) of Prism Central expires
+            in less than 30 days
+          description: >-
+            Renew the licence and apply the new one before that date. The date is the
+            earliest among the licences with this name, type, category, unit and scope.
+
+      - alert: NutanixLicenseExpired
+        expr: nutscope_licensing_license_expiry_timestamp_seconds < time()
+        for: 1h
+        labels:
+          severity: critical
+        annotations:
+          summary: >-
+            The licence {{ $labels.name }} ({{ $labels.meter }}) of Prism Central has
+            expired
+          description: >-
+            The expiry date of this licence has passed. Apply a valid licence. The date is
+            the earliest among the licences with this name, type, category, unit and scope.
+
+      - alert: NutanixClusterHasExpiredLicenses
+        expr: nutscope_licensing_expired_licenses > 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: Cluster {{ $labels.cluster }} has {{ $value }} expired licences
+          description: >-
+            Prism Central lists expired licences for this cluster. Replace them with
+            valid ones.
+
+      - alert: NutanixServiceNotLicensed
+        expr: nutscope_licensing_service_compliant == 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The service {{ $labels.service }} of cluster {{ $labels.cluster }} is out of
+            licence compliance
+          description: >-
+            Prism Central reports that the licences of this cluster do not cover the
+            service. It needs a licence of type {{ $labels.license_type }}.
+
+      - alert: NutanixLicenseCapacityViolation
+        expr: nutscope_licensing_capacity_violations > 0
+        for: 1d
+        labels:
+          severity: warning
+        annotations:
+          summary: Cluster {{ $labels.cluster }} has {{ $value }} licence capacity violations
+          description: >-
+            The cluster uses more capacity than its licences cover, for example after
+            nodes were added. Apply licences for the added capacity.

@@ -1,0 +1,72 @@
+groups:
+  - name: nutscope-resilience
+    rules:
+      - alert: NutanixClusterNotInNormalMode
+        expr: nutscope_resilience_cluster_operation_mode{mode!="NORMAL"} == 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Cluster {{ $labels.cluster }} is in the operation mode
+            {{ $labels.mode }}
+          description: >-
+            Prism Central reports an operation mode other than NORMAL for this cluster:
+            READ_ONLY, STAND_ALONE, SWITCH_TO_TWO_NODE or OVERRIDE. Check the cluster
+            in Prism Central.
+
+      - alert: NutanixClusterNotAvailable
+        expr: nutscope_resilience_cluster_available == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Cluster {{ $labels.cluster }} is not available to Prism Central
+          description: >-
+            Prism Central reports that it can not contact this cluster. What it shows
+            about the cluster may be out of date. Check the cluster and its connection
+            to Prism Central.
+
+      - alert: NutanixClusterFaultToleranceReduced
+        expr: >-
+          nutscope_resilience_cluster_fault_tolerance_current
+          < nutscope_resilience_cluster_fault_tolerance_desired
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Cluster {{ $labels.cluster }} has a fault tolerance of {{ $value }},
+            below the desired one
+          description: >-
+            The current fault tolerance of the cluster is below the desired one: it can
+            handle fewer faults now than it is configured for. Check the data resiliency
+            of the cluster in Prism Central.
+
+      # CANCELLED does not fire: someone cancelled the upgrade.
+      - alert: NutanixClusterUpgradeFailed
+        expr: nutscope_resilience_cluster_upgrade_status{status="FAILED"} == 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The upgrade of cluster {{ $labels.cluster }} failed
+          description: >-
+            Prism Central reports the upgrade status FAILED for this cluster. Look at
+            the upgrade in Prism Central and at its tasks.
+
+      - alert: NutanixClusterProfileDrift
+        expr: nutscope_resilience_cluster_profile_compliant == 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Cluster {{ $labels.cluster }} no longer matches its cluster profile
+            {{ $labels.profile }}
+          description: >-
+            Settings of the cluster differ from the cluster profile Prism Central applies
+            to it. Look at the profile in Prism Central and apply it again or accept the
+            change.

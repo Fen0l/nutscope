@@ -1,0 +1,17 @@
+groups:
+  - name: nutscope-iam
+    rules:
+      - alert: NutanixKeyExpiresSoon
+        expr: >-
+          nutscope_iam_key_expiry_timestamp_seconds - time() < 30 * 86400
+          and nutscope_iam_key_valid == 1
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The key {{ $labels.key_name }} of service account {{ $labels.username }}
+            expires in less than 30 days
+          description: >-
+            The program that signs in to Prism Central with this key is locked out when
+            it expires. Create a new key and give it to that program first.

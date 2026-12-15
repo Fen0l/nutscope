@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your dashboard - nutscope</title>
+  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="builder.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="index.html">nutscope</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="exporter.html">Prometheus exporter</a>
+      <a href="dashboards.html">Dashboards</a>
+      <a class="here" aria-current="page" href="build.html">Build your dashboard</a>
+    </nav>
+  </header>
+  <main>
+    <div class="top">
+      <h1>Build your dashboard</h1>
+      <p class="lead">Tick the areas you want, untick the panels you do not need, and
+        download one Grafana dashboard with its alert rules.</p>
+    </div>
+    <p id="message" class="note"></p>
+    <div id="builder" class="builder" hidden>
+      <div id="areas"></div>
+      <div class="result">
+        <div class="box fields">
+          <div>
+            <label for="title">Title</label>
+            <input id="title" value="Nutanix / My dashboard">
+          </div>
+          <div>
+            <label for="layout">Layout</label>
+            <select id="layout">
+              <option value="open">Sections open</option>
+              <option value="collapsed">Sections collapsed</option>
+            </select>
+          </div>
+        </div>
+        <div class="downloads">
+          <button id="download-dashboard" class="button">Download dashboard (JSON)</button>
+          <button id="download-alerts" class="button second">Download alert rules (YAML)</button>
+        </div>
+        <p class="note">The alert rules follow the areas, not the single panels. The rules
+          about the exporter itself are always included. Nothing you tick here is sent
+          anywhere.</p>
+        <div class="box">
+          <div class="preview-head">
+            <span id="summary"></span>
+            <button id="enlarge">See it large</button>
+          </div>
+          <p id="empty" class="note">Tick an area and its panels show here, as they look
+            in Grafana on a test lab.</p>
+          <div class="preview-frame"><div id="preview" class="preview"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>nutscope is open source under the MIT licence.</footer>
+</body>
+</html>

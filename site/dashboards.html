@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboards - nutscope</title>
+  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="builder.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="index.html">nutscope</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="exporter.html">Prometheus exporter</a>
+      <a class="here" aria-current="page" href="dashboards.html">Dashboards</a>
+      <a href="build.html">Build your dashboard</a>
+    </nav>
+    <a class="button" href="build.html">Build your dashboard</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>Dashboards</h1>
+      <p class="lead">Each dashboard comes with its alert rules. Import the JSON file in
+        Grafana and load the YAML file in Prometheus.</p>
+    </div>
+    <p id="message" class="note"></p>
+    <div id="cards" class="cards"></div>
+  </main>
+  <footer>nutscope is open source under the MIT licence.</footer>
+</body>
+</html>

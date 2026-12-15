@@ -1,0 +1,57 @@
+groups:
+  - name: nutscope-network
+    rules:
+      - alert: NutanixNetworkControllerDown
+        expr: nutscope_network_controller_up == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The network controller of Prism Central is not up
+          description: >-
+            Prism Central reports its network controller, the one of Flow Virtual
+            Networking, with a status other than UP: DEGRADED (unhealthy and operating
+            in a degraded state) or DOWN. Check the network controller in Prism Central.
+
+      - alert: NutanixNetworkControllerClusterDisconnected
+        expr: nutscope_network_controller_cluster_connected == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The network controller is not connected to cluster {{ $labels.cluster }}
+          description: >-
+            The network controller of Prism Central reports its connection to cluster
+            {{ $labels.cluster }} with a status other than UP: DEGRADED or DOWN. Check the
+            network controller in Prism Central.
+
+      - alert: NutanixVirtualSwitchDeploymentError
+        expr: nutscope_network_virtual_switch_deployment_error == 1
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Virtual switch {{ $labels.virtual_switch }} of cluster
+            {{ $labels.cluster }} is not deployed on every node
+          description: >-
+            Prism Central reports a deployment error for this virtual switch: its
+            configuration is not applied on every node of the cluster. Check the virtual
+            switch in Prism Central.
+
+      - alert: NutanixSubnetPoolExhausted
+        expr: nutscope_network_subnet_pool_free_ips == 0
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Subnet {{ $labels.subnet }} has no free address left in its pools
+          description: >-
+            Every address of the address pools of subnet {{ $labels.subnet }}
+            ({{ $labels.type }} {{ $labels.network_id }}, cluster
+            "{{ $labels.cluster }}", empty for an overlay subnet) is taken. A new VM on
+            this subnet gets no address from Prism Central. Extend a pool of the subnet
+            or free addresses.

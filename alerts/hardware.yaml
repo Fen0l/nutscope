@@ -1,0 +1,81 @@
+groups:
+  - name: nutscope-hardware
+    rules:
+      - alert: NutanixDiskOfflineOrUnhealthy
+        expr: >-
+          nutscope_hardware_disk_status{online="false"} == 1
+          or nutscope_hardware_disk_status{unhealthy="true"} == 1
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: >-
+            Disk {{ $labels.disk }} of host {{ $labels.host }} of cluster
+            {{ $labels.cluster }} is offline or unhealthy
+          description: >-
+            Prism Central lists the disk with serial number {{ $labels.serial_number }}
+            as offline (online is {{ $labels.online }}) or as unhealthy (unhealthy is
+            {{ $labels.unhealthy }}). Look at the disk in Prism and replace it if it failed.
+
+      # An empty status means the answer had no status for the disk. It does not fire.
+      - alert: NutanixDiskNotNormal
+        expr: nutscope_hardware_disk_status{status!~"NORMAL|"} == 1
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Disk {{ $labels.disk }} of host {{ $labels.host }} of cluster
+            {{ $labels.cluster }} has the status {{ $labels.status }}
+          description: >-
+            Prism Central lists the disk with serial number {{ $labels.serial_number }}
+            with a status other than NORMAL. These statuses follow the removal of a disk:
+            marked for removal, data being moved away, ready to be detached.
+
+      # A port that is down may simply be unused, so a port that is down does not fire.
+      # This rule fires for a port that is down now and was up at some time in the last
+      # day. It stops by itself one day after the link went down, repaired or not.
+      - alert: NutanixHostNicLinkLost
+        expr: >-
+          nutscope_hardware_nic_link_up == 0
+          and max_over_time(nutscope_hardware_nic_link_up[1d]) == 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Port {{ $labels.nic }} of host {{ $labels.host }} of cluster
+            {{ $labels.cluster }} lost its link
+          description: >-
+            The link of this port was up during the last day and is down now. Check the
+            cable, the transceiver and the switch port. The alert stops by itself after
+            one day.
+
+      # The node status of a host has its rule in capacity.yaml: NutanixHostNotNormal.
+      # A hypervisor in maintenance mode is a planned state and has no rule.
+      - alert: NutanixHostHypervisorDisconnected
+        expr: nutscope_hardware_host_hypervisor_connected == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The hypervisor of host {{ $labels.host }} of cluster {{ $labels.cluster }}
+            is disconnected
+          description: >-
+            Prism Central reports that Acropolis is not connected to the hypervisor of
+            this host. Check the host and its hypervisor in Prism.
+
+      - alert: NutanixPcieDeviceBroken
+        expr: nutscope_hardware_pcie_devices{state="HOST_BROKEN"} > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            A PCIe device of host {{ $labels.host }} of cluster {{ $labels.cluster }}
+            is broken
+          description: >-
+            Prism Central reports the state HOST_BROKEN for {{ $value }} device(s) of
+            type {{ $labels.type }} on this host: broken or not working. Check the
+            hardware of the host in Prism.

@@ -1,0 +1,20 @@
+groups:
+  - name: nutscope-dataprotection
+    rules:
+      # Only for a cluster that stores recovery points. Set the threshold above the
+      # longest recovery point objective of the protection policies.
+      - alert: NutanixNoRecentRecoveryPoint
+        expr: >-
+          time() - max by (pc, cluster)
+          (nutscope_dataprotection_recovery_point_newest_timestamp_seconds) > 2 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            No recovery point was created on cluster {{ $labels.cluster }} for more
+            than 2 days
+          description: >-
+            The cluster stores recovery points and the newest is older than 2 days.
+            Check in Prism Central that the protection policies still apply to the VMs
+            and volume groups and that their schedules run.

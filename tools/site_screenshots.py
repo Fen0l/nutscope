@@ -11,7 +11,7 @@ DRAWING_TIME = 30000
 # Size cust conf
 WIDTH = 1600
 TOP_HEIGHT = 1000
-LEFT = 16 
+LEFT = 16
 TOP = 65
 GAP = 8
 UNIT = 30
@@ -55,7 +55,7 @@ def take(grafana: str, name: str, dashboard: dict) -> None:
     cut(whole, f"{WIDTH}x{TOP_HEIGHT}+0+0", OUT / f"{name}.png")
     for panel in dashboard["panels"]:
         cut(whole, place(panel["gridPos"]), OUT / "panels" / f"{name}-{panel['id']}.png")
-        
+
     whole.unlink()
 
 

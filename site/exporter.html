@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prometheus exporter - nutscope</title>
+  <meta name="description" content="How the nutscope Prometheus exporter reads Nutanix Prism Central: the roles it needs, its configuration and its own metrics.">
+  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="builder.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="index.html">nutscope</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="here" aria-current="page" href="exporter.html">Prometheus exporter</a>
+      <a href="dashboards.html">Dashboards</a>
+      <a href="build.html">Build your dashboard</a>
+    </nav>
+    <a class="button" href="build.html">Build your dashboard</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>The Prometheus exporter</h1>
+      <p class="lead">One process. It reads the Prism Central v4 REST API with a read-only
+        account and serves what it found on <code>/metrics</code>.</p>
+    </div>
+
+    <section>
+      <p class="kicker">How it works</p>
+      <div class="chain">
+        <div>Prism Central<span>v4 REST API, port 9440</span></div>
+        <div class="us">nutscope<span>/metrics, port 10065</span></div>
+        <div>Prometheus<span>history and alert rules</span></div>
+        <div>Grafana<span>dashboards</span></div>
+      </div>
+      <div class="steps">
+        <div><b>1</b><h2>It reads on a timer</h2>
+          <p>One loop reads Prism Central every 300 seconds by default. Prometheus never
+            causes a request to Prism Central: <code>/metrics</code> serves the result of
+            the last reading.</p></div>
+        <div><b>2</b><h2>Collectors fail alone</h2>
+          <p>Each collector reads one part of the API and fails alone. An endpoint that refuses
+            the account does not hide the others, and
+            <code>nutscope_collector_success</code> says which one failed.</p></div>
+        <div><b>3</b><h2>No old value shown as current</h2>
+          <p>The result is replaced as a whole at each reading. A collector that fails
+            publishes nothing. Nothing is retried, the next reading is the retry.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">What it needs on Prism Central</p>
+      <div class="facts three">
+        <div><b>Roles: Prism Viewer and Security Viewer</b>The account needs these two
+          roles of Prism Central. nutscope sends GET requests only.</div>
+        <div><b>An API key, or a user and a password</b>Give one or the other, not both.
+          Only the API key has been run against a real Prism Central so far.</div>
+        <div><b>A certificate it can verify</b>Give the root certificate with
+          <code>ca_file</code> when Prism Central uses a private one.
+          <code>insecure</code> turns the verification off and is a last resort.</div>
+      </div>
+      <p class="note">When an endpoint refuses the account, Prism Central answers 403 for
+        that endpoint. Its collector reports 0 in
+        <code>nutscope_collector_success</code> and the others carry on.</p>
+    </section>
+
+    <section>
+      <p class="kicker">Configuration</p>
+      <div class="two">
+        <div>
+          <h2>A file, or the environment</h2>
+          <p>The address and the credential come from a TOML file or from environment
+            variables. A variable wins over the file. A secret is never accepted on the
+            command line, and the file should be readable by its owner only.</p>
+<pre><code>[prism_central]
+host = "pc.example.com"
+api_key = "change-me"
+<span class="c"># or: username = "viewer" and password = "change-me"</span>
+<span class="c"># port = 9440</span>
+<span class="c"># ca_file = "/path/to/root-ca.crt"</span></code></pre>
+        </div>
+        <div>
+          <h2>Environment variables</h2>
+          <table class="list">
+            <tr><td><code>NUTSCOPE_HOST</code></td><td>address of Prism Central</td></tr>
+            <tr><td><code>NUTSCOPE_PORT</code></td><td>optional, 9440 by default</td></tr>
+            <tr><td><code>NUTSCOPE_API_KEY</code></td><td>the API key</td></tr>
+            <tr><td><code>NUTSCOPE_USERNAME</code></td><td>the user name</td></tr>
+            <tr><td><code>NUTSCOPE_PASSWORD</code></td><td>the password</td></tr>
+            <tr><td><code>NUTSCOPE_CA_FILE</code></td><td>optional, the root certificate</td></tr>
+            <tr><td><code>NUTSCOPE_INSECURE</code></td><td>optional, false by default</td></tr>
+            <tr><td><code>NUTSCOPE_CONFIG</code></td><td>the file, when not given on the command line</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Command line</p>
+      <table class="list">
+        <tr><td><code>--config</code></td><td>the configuration file</td></tr>
+        <tr><td><code>--address</code></td><td>address to listen on, 127.0.0.1 by default</td></tr>
+        <tr><td><code>--port</code></td><td>port to listen on, 10065 by default</td></tr>
+        <tr><td><code>--interval</code></td><td>seconds between two readings of Prism Central, 300 by default</td></tr>
+        <tr><td><code>--skip</code></td><td>a collector not to run. It may be given several times</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <p class="kicker">Safe for your Prism Central</p>
+      <div class="facts three">
+        <div><b>Read only</b>GET requests only. Nothing is created, changed or
+          deleted.</div>
+        <div><b>A rejected credential is final</b>After a 401 the process keeps running
+          and serving, sends nothing more to Prism Central, and exposes
+          <code>nutscope_credential_rejected</code>. Trying again is what locks an
+          account.</div>
+        <div><b>Paced requests</b>One request at a time, at most one per second,
+          on a timer. A scrape by Prometheus never causes a request.</div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Metrics</p>
+      <div class="two">
+        <div>
+          <h2>Every metric is traceable</h2>
+          <p>A metric maps to one field of an answer of Prism Central. Its help text names
+            that field, says what it is and its unit. Nothing is estimated or invented.
+            For example:</p>
+<pre><code><span class="c"># HELP nutscope_lcm_entities Number of LCM entities
+# (software and firmware components) with this cluster,
+# type, class, model and current version.
+# Source: lifecycle entities.</span></code></pre>
+        </div>
+        <div>
+          <h2>Metrics about nutscope itself</h2>
+          <table class="list">
+            <tr><td><code>nutscope_collector_success</code></td><td>1 when the last reading of this collector read everything it needs, else 0</td></tr>
+            <tr><td><code>nutscope_credential_rejected</code></td><td>1 when Prism Central rejected the credential</td></tr>
+            <tr><td><code>nutscope_last_refresh_timestamp_seconds</code></td><td>when the last reading ended</td></tr>
+            <tr><td><code>nutscope_cluster_info</code></td><td>one series per cluster that Prism Central manages</td></tr>
+            <tr><td><code>nutscope_build_info</code></td><td>version of the running exporter</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="run install" id="install">
+      <div>
+        <h2>Install it</h2>
+        <p>Give the address of Prism Central and the credential of a read-only account.
+          The account needs the Prism Viewer and Security Viewer roles.</p>
+        <p>Then point Prometheus at port 10065.</p>
+      </div>
+      <div>
+        <div class="tabs" hidden>
+          <button data-way="kubernetes">Kubernetes</button>
+          <button data-way="docker">Docker</button>
+          <button data-way="source">From source</button>
+        </div>
+        <div class="way" data-way="kubernetes">
+          <h3>Kubernetes</h3>
+<pre><code><span class="c"># the credential, in a Secret the chart reads</span>
+kubectl create secret generic nutscope-credential \
+  --from-literal=api_key='...'
+
+helm install nutscope oci://<span class="registry">ghcr.io/fen0l</span>/charts/nutscope \
+  --set prismCentral.host=pc.example.com \
+  --set prismCentral.credentialSecret=nutscope-credential \
+  --set serviceMonitor.enabled=true \
+  --set prometheusRule.enabled=true \
+  --set dashboards.enabled=true</code></pre>
+          <p class="note">The Helm chart runs one pod. The last three lines also install
+            the scrape, the alert rules and the dashboards, for the Prometheus Operator
+            and the dashboard sidecar of Grafana. Leave them out without those.</p>
+        </div>
+        <div class="way" data-way="docker">
+          <h3>Docker</h3>
+<pre><code>read -s NUTSCOPE_API_KEY   <span class="c"># paste the key, it is not shown</span>
+export NUTSCOPE_API_KEY
+
+docker run --detach --publish 10065:10065 \
+  --env NUTSCOPE_HOST=pc.example.com \
+  --env NUTSCOPE_API_KEY \
+  <span class="registry">ghcr.io/fen0l</span>/nutscope</code></pre>
+          <p class="note">A variable named without a value is read from your shell, so
+            the key is not written on the command line.</p>
+        </div>
+        <div class="way" data-way="source">
+          <h3>From source</h3>
+<pre><code>git clone <span class="source">https://github.com/Fen0l/nutscope</span>
+cd nutscope
+uv sync     <span class="c"># create the virtual environment</span>
+cp nutscope.example.toml nutscope.toml
+chmod 600 nutscope.toml   <span class="c"># then write the address and the credential in it</span>
+make run    <span class="c"># http://127.0.0.1:10065/metrics</span></code></pre>
+          <p class="note">Requires uv and Python 3.11 or later. <code>make dev</code> adds
+            a local Prometheus and Grafana, to look at the dashboards. It needs Docker.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>nutscope is open source under the MIT licence.</footer>
+</body>
+</html>

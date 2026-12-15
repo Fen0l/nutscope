@@ -1,0 +1,28 @@
+groups:
+  - name: nutscope-flow
+    rules:
+      - alert: NutanixLayer2StretchInterfaceNotUp
+        expr: sum by (pc, stretch) (nutscope_flow_layer2_stretch_remote_interfaces{state!="UP"}) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The layer 2 stretch {{ $labels.stretch }} has {{ $value }} remote interfaces
+            that are not up
+          description: >-
+            A subnet extended to another site has lost a remote interface. VMs on the two
+            sides of the stretch may no longer reach each other.
+
+      - alert: NutanixVpcWithoutActiveGateway
+        expr: >-
+          nutscope_flow_vpc_active_gateways == 0
+          and on (pc, vpc) nutscope_flow_vpc_external_subnets > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: The VPC {{ $labels.vpc }} has no active gateway
+          description: >-
+            The VPC is attached to an external subnet and no gateway node is active for
+            it. Its VMs cannot reach anything outside the VPC.

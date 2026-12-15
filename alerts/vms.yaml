@@ -1,0 +1,18 @@
+groups:
+  - name: nutscope-vms
+    rules:
+      - alert: NutanixVmAffinityPolicyNotCompliant
+        expr: >-
+          nutscope_vms_vm_anti_affinity_policy_vms{state="non_compliant"} > 0
+          or nutscope_vms_host_affinity_policy_vms{state="non_compliant"} > 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The affinity policy {{ $labels.policy }} has {{ $value }} VMs that do not
+            comply
+          description: >-
+            Prism Central could not place these VMs as the policy asks: VMs that must be
+            apart share a host, or VMs run on a host outside the allowed ones. Often the
+            cluster lacks room on the right hosts.

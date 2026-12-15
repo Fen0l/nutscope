@@ -1,0 +1,58 @@
+groups:
+  - name: nutscope-security
+    rules:
+      - alert: NutanixVulnerabilityIssues
+        expr: nutscope_security_vulnerability_issues > 0
+        for: 1d
+        labels:
+          severity: warning
+        annotations:
+          summary: Cluster {{ $labels.cluster }} has {{ $value }} vulnerability issues
+          description: >-
+            The Security Dashboard of Prism Central lists vulnerability issues for this
+            cluster for more than a day.
+
+      - alert: NutanixDefaultPassword
+        expr: sum by (pc, cluster) (nutscope_security_system_passwords{status="DEFAULT"}) > 0
+        for: 1d
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            {{ $value }} system accounts of cluster {{ $labels.cluster }} still have a
+            default password
+          description: >-
+            Accounts such as admin, nutanix and root were delivered with a known password.
+            Change it on every machine of the cluster.
+
+      - alert: NutanixSystemPasswordExpiresSoon
+        expr: nutscope_security_system_password_expiry_timestamp_seconds - time() < 14 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The password of {{ $labels.username }} ({{ $labels.system_type }}) on cluster
+            {{ $labels.cluster }} expires in less than 14 days
+
+      - alert: NutanixSecurityFiguresStale
+        expr: time() - nutscope_security_last_refresh_timestamp_seconds > 3 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Prism Central has not refreshed the security figures of cluster
+            {{ $labels.cluster }} for more than 3 days
+
+      - alert: NutanixCertificateExpiresSoon
+        expr: nutscope_security_certificate_expiry_timestamp_seconds - time() < 30 * 86400
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: The SSL certificate of cluster {{ $labels.cluster }} expires in less than 30 days
+          description: >-
+            Once it has expired, browsers and every program that checks certificates
+            refuse to talk to the cluster. An exporter that verifies the certificate of
+            Prism Central is one of them.

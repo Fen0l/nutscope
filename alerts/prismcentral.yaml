@@ -1,0 +1,28 @@
+groups:
+  - name: nutscope-prismcentral
+    rules:
+      - alert: NutanixPrismCentralHasNoBackupTarget
+        expr: nutscope_prismcentral_backup_targets == 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Prism Central {{ $labels.prism_central }} has no backup target
+          description: >-
+            The configuration of Prism Central is copied nowhere. Give Prism Central a
+            backup target: a cluster or an object store.
+
+      # Any failed task is reported. A task and its failed subtask count as two. On a
+      # site where some tasks fail every day, raise the 0 above what a normal day gives.
+      - alert: NutanixTasksFailed
+        expr: sum by (pc) (nutscope_prismcentral_failed_tasks) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            {{ $value }} tasks of Prism Central failed in the last 24 hours
+          description: >-
+            Look at the failed tasks on the Tasks page of Prism Central. The dashboard
+            Nutanix / Prism Central counts them per operation.

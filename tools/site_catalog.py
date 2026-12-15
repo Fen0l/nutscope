@@ -1,5 +1,5 @@
 """Builds the website into `_site/`.
-    python tools/site_catalog.py
+python tools/site_catalog.py
 """
 
 import json
