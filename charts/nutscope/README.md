@@ -75,7 +75,8 @@ another one.
 
 | Value | Default | Meaning |
 |---|---|---|
-| `image.repository` | set by the release | address of the image |
+| `image.registry` | set by the release | registry of the image |
+| `image.repository` | `nutscope` | name of the image in the registry |
 | `image.tag` | the version of the chart | tag of the image |
 | `prismCentral.port` | `9440` | port of Prism Central |
 | `interval` | `300` | seconds between two readings of Prism Central |
@@ -101,11 +102,11 @@ A changed Secret is also only read after a restart.
 
 ## From a checkout
 
-`image.repository` is empty in the repository. Build the image and give its address:
+`image.registry` is empty in the repository. Build the image and give its tag:
 
 ```sh
 make image
-helm install nutscope charts/nutscope --set image.repository=nutscope --set image.tag=dev ...
+helm install nutscope charts/nutscope --set image.tag=dev ...
 ```
 
 The folders `dashboards` and `alerts` of the chart are links to the folders of the

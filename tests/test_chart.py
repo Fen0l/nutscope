@@ -14,7 +14,7 @@ CHART = REPO / "charts" / "nutscope"
 DASHBOARDS = sorted(REPO.glob("dashboards/*.json"))
 ALERTS = sorted(REPO.glob("alerts/*.yaml"))
 
-IMAGE = ["image.repository=registry.example.com/nutscope"]
+IMAGE = ["image.registry=registry.example.com"]
 ONE_PRISM_CENTRAL = [
     *IMAGE,
     "prismCentral.host=pc.example.com",
@@ -67,6 +67,20 @@ def test_by_default_the_chart_gives_one_pod_and_its_service():
 
 
 @needs_helm
+def test_the_registry_is_the_only_value_to_change_for_another_registry():
+    rendered = render(ONE_PRISM_CENTRAL)
+
+    assert f"image: registry.example.com/nutscope:{__version__}" in rendered
+
+
+@needs_helm
+def test_without_a_registry_the_image_is_a_local_one():
+    rendered = render(ONE_PRISM_CENTRAL[1:])
+
+    assert f"image: nutscope:{__version__}" in rendered
+
+
+@needs_helm
 def test_one_prism_central_is_given_by_variables_and_the_secret():
     rendered = render(ONE_PRISM_CENTRAL)
 
@@ -91,7 +105,6 @@ def test_several_prism_centrals_are_given_by_a_file_and_no_variable():
         (IMAGE, "set prismCentral.host"),
         ([*ONE_PRISM_CENTRAL, "configSecret=nutscope-config"], "not both"),
         ([*IMAGE, "prismCentral.host=pc.example.com"], "set prismCentral.credentialSecret"),
-        (ONE_PRISM_CENTRAL[1:], "set image.repository"),
     ],
 )
 def test_values_that_cannot_work_are_refused(settings: list[str], message: str):

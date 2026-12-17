@@ -46,8 +46,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # The chart of a release points at the image of that release.
-          sed --in-place "s|^  repository: \"\"$|  repository: $REGISTRY/nutscope|" charts/nutscope/values.yaml
-          grep --quiet "^  repository: $REGISTRY/nutscope$" charts/nutscope/values.yaml
+          sed --in-place "s|^  registry: \"\"$|  registry: $REGISTRY|" charts/nutscope/values.yaml
+          grep --quiet "^  registry: $REGISTRY$" charts/nutscope/values.yaml
           helm package charts/nutscope --destination dist
           echo "$GITHUB_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           helm push "dist/nutscope-$VERSION.tgz" "oci://$REGISTRY/charts"

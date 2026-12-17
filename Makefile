@@ -33,7 +33,7 @@ image:
 	docker build --tag nutscope:dev .
 
 chart:
-	helm lint charts/nutscope --set image.repository=nutscope \
+	helm lint charts/nutscope \
 		--set prismCentral.host=pc.example.com --set prismCentral.credentialSecret=nutscope
 
 site:

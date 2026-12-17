@@ -1,6 +1,7 @@
 image:
   # filled by the release workflow
-  repository: ""
+  registry: ""
+  repository: nutscope
   # defaults to the chart version
   tag: ""
   pullPolicy: IfNotPresent

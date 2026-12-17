@@ -63,6 +63,7 @@ With the Prometheus Operator and the Grafana dashboard sidecar, add:
 ```
 
 Values: [charts/nutscope/README.md](charts/nutscope/README.md).
+No internet in the cluster: [docs/airgap.md](docs/airgap.md).
 
 ### Docker
 
