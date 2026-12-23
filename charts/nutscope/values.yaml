@@ -22,7 +22,11 @@ caConfigMap: ""
 
 # seconds between two readings
 interval: 300
-# collectors to leave out, e.g. capacity_host_stats
+# settings that rarely change (licences, users, policies) are read at one reading out of
+# this many; 1 reads everything every time
+slowEvery: 6
+# collectors to leave out for every Prism Central, e.g. capacity_host_stats.
+# For one Prism Central only, write skip in its block of the configuration file.
 skip: []
 port: 10065
 

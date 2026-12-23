@@ -1,0 +1,15 @@
+groups:
+  - name: nutscope-files
+    rules:
+      - alert: NutanixFilesShareNotOnline
+        expr: sum by (pc, file_server) (nutscope_files_shares{state!="ONLINE"}) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            The file server {{ $labels.file_server }} has {{ $value }} shares that are not
+            online
+          description: >-
+            Prism Central reports a state other than ONLINE for these shares. Their users
+            cannot reach them. Check the file server in Prism Central.

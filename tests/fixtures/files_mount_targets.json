@@ -1,0 +1,46 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000f101",
+      "name": "home",
+      "protocol": "SMB",
+      "state": "ONLINE",
+      "statusType": "AVAILABLE",
+      "type": "GENERAL",
+      "isReadOnly": false,
+      "maxSizeGB": 500
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f102",
+      "name": "projects",
+      "protocol": "SMB",
+      "state": "ONLINE",
+      "statusType": "AVAILABLE",
+      "type": "GENERAL",
+      "isReadOnly": false,
+      "maxSizeGB": 200
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f103",
+      "name": "scratch",
+      "protocol": "NFS",
+      "state": "ONLINE",
+      "statusType": "AVAILABLE",
+      "type": "GENERAL",
+      "isReadOnly": false,
+      "maxSizeGB": 50
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f104",
+      "name": "archive",
+      "protocol": "NFS",
+      "state": "OFFLINE",
+      "statusType": "AVAILABLE",
+      "type": "GENERAL",
+      "isReadOnly": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

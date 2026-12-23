@@ -80,7 +80,8 @@ another one.
 | `image.tag` | the version of the chart | tag of the image |
 | `prismCentral.port` | `9440` | port of Prism Central |
 | `interval` | `300` | seconds between two readings of Prism Central |
-| `skip` | `[]` | collectors not to run |
+| `slowEvery` | `6` | settings that rarely change are read at one reading out of this many; `1` reads everything every time |
+| `skip` | `[]` | collectors not to run, for every Prism Central. For one Prism Central only, write `skip` in its block of the configuration file |
 | `port` | `10065` | port of `/metrics` |
 | `resources` | `{}` | requests and limits of the pod |
 

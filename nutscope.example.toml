@@ -29,3 +29,4 @@ api_key = "change-me"
 # name    = "site-b"
 # host    = "pc-b.example.com"
 # api_key = "change-me"
+# skip    = ["vms_stats"]   # collectors not to run for this Prism Central only

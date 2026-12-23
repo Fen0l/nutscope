@@ -3,13 +3,15 @@ import json
 import re
 from pathlib import Path
 
+import pytest
 from prometheus_client import generate_latest
 from prometheus_client.core import GaugeMetricFamily
 
 from helpers import CLUSTERS, ENTITIES, EVERYTHING, SUMMARIES, FakePrismCentral, exposition
 from nutscope import __version__
-from nutscope.__main__ import DEFAULT_PORT, parse_args
-from nutscope.app import Snapshot, build_registry, labelled, refresh
+from nutscope.__main__ import DEFAULT_PORT, collectors_for, parse_args
+from nutscope.app import COLLECTORS, Snapshot, build_registry, labelled, refresh
+from nutscope.config import ConfigError, PrismCentral
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -220,3 +222,71 @@ def test_cluster_names_of_the_last_good_refresh_are_kept_when_they_cannot_be_rea
     output = exposition(metrics)
     assert 'nutscope_collector_success{collector="cluster_names"} 0.0' in output
     assert 'nutscope_cluster_info{cluster="cluster-a"' in output
+
+
+def test_a_collector_is_left_out_for_one_prism_central_only():
+    with_skip = collectors_for(PrismCentral("a.example.com", "k", skip=("vms_stats",)), [])
+    without = collectors_for(PrismCentral("b.example.com", "k"), ["vms_images"])
+
+    assert "vms_stats" not in with_skip and "vms_images" in with_skip
+    assert "vms_images" not in without and "vms_stats" in without
+
+
+def test_an_unknown_collector_in_skip_is_an_error():
+    with pytest.raises(ConfigError, match="unknown collector in skip of site-a: no_such"):
+        collectors_for(PrismCentral("a.example.com", "k", name="site-a", skip=("no_such",)), [])
+
+
+def test_a_collector_left_out_says_nothing_about_itself():
+    server = FakePrismCentral(dict(EVERYTHING))
+    table = {name: run for name, run in COLLECTORS.items() if name != "vms_stats"}
+
+    output = exposition(refresh(server.client(), table))
+
+    assert 'collector="vms_stats"' not in output
+    assert 'nutscope_collector_success{collector="vms_images"} 1.0' in output
+
+
+def test_each_collector_says_how_long_it_took_and_how_many_requests_it_sent():
+    output = scrape(FakePrismCentral(dict(EVERYTHING)))
+
+    assert 'nutscope_collector_requests{collector="files_file_servers"} 3.0' in output
+    assert 'nutscope_collector_duration_seconds{collector="files_file_servers"}' in output
+
+
+def test_slow_collectors_are_served_again_without_a_request_between_two_full_readings():
+    server = FakePrismCentral(dict(EVERYTHING))
+    client = server.client()
+    kept: dict = {}
+
+    full = exposition(refresh(client, kept=kept, read_slow=True))
+    asked_by_full = len(server.asked)
+    light = exposition(refresh(client, kept=kept, read_slow=False))
+    asked_by_light = len(server.asked) - asked_by_full
+
+    assert asked_by_light < asked_by_full
+    assert 'nutscope_collector_requests{collector="licensing_licenses"} 0.0' in light
+    assert 'nutscope_collector_success{collector="licensing_licenses"} 1.0' in light
+    licences = [line for line in full.splitlines() if line.startswith("nutscope_licensing_")]
+    assert licences
+    assert set(licences) <= set(light.splitlines())
+
+
+def test_a_slow_collector_that_failed_is_read_again_at_the_next_refresh():
+    kept: dict = {}
+    failing = FakePrismCentral(EVERYTHING | {"/api/licensing/v4.3/config/licenses": 500})
+    refresh(failing.client(), kept=kept, read_slow=True)
+    working = FakePrismCentral(dict(EVERYTHING))
+
+    output = exposition(refresh(working.client(), kept=kept, read_slow=False))
+
+    assert any("/licensing/v4.3/config/licenses" in path for path in working.asked)
+    assert 'nutscope_collector_success{collector="licensing_licenses"} 1.0' in output
+
+
+def test_health_and_usage_are_read_at_every_refresh():
+    from nutscope.app import SLOW
+
+    for name in ("monitoring_alerts", "vms_stats", "capacity_clusters", "hardware_disks"):
+        assert name not in SLOW
+    assert "licensing_licenses" in SLOW

@@ -13,6 +13,7 @@ from nutscope import (
     capacity,
     clusters,
     dataprotection,
+    files,
     flow,
     hardware,
     iam,
@@ -108,12 +109,47 @@ COLLECTORS: dict[str, Collector] = {
     "vms_vm_startup_policies": vms.collect_vm_startup_policies,
     "vms_image_rate_limit_policies": vms.collect_image_rate_limit_policies,
     "vms_image_placement_policies": vms.collect_image_placement_policies,
+    "files_file_servers": files.collect_file_servers,
     "prismcentral_domain_managers": prismcentral.collect_domain_managers,
     "prismcentral_backup_targets": prismcentral.collect_backup_targets,
     "prismcentral_tasks": prismcentral.collect_tasks,
     "prismcentral_categories": prismcentral.collect_categories,
     "prismcentral_report_configs": prismcentral.collect_report_configs,
 }
+
+
+# Collectors of settings and inventories that change when somebody changes them. They are
+# read at one refresh out of `slow_every`; in between, their last result is served again.
+SLOW_PREFIXES = (
+    "licensing_",
+    "iam_",
+    "security_",
+    "lcm_",
+    "lifecycle_config",
+    "lifecycle_bundles",
+    "lifecycle_histories",
+    "prismcentral_categories",
+    "prismcentral_report_configs",
+    "vms_images",
+    "vms_templates",
+    "vms_anti_affinity_policies",
+    "vms_vm_",
+    "vms_image_",
+    "flow_security_policies",
+    "flow_routing_policies",
+    "resilience_cluster_profiles",
+    "dataprotection_protection_policies",
+    "dataprotection_storage_policies",
+    "dataprotection_recovery_plans",
+    "dataprotection_capabilities",
+    "dataprotection_consistency_groups",
+    "dataprotection_entity_sync_policies",
+    "network_virtual_switches",
+    "network_ipfix_exporters",
+    "storage_container_settings",
+    "hardware_pcie_devices",
+)
+SLOW = frozenset(name for name in COLLECTORS if name.startswith(SLOW_PREFIXES))
 
 
 class Snapshot:
@@ -152,6 +188,8 @@ def refresh(
     client: Client,
     collectors: dict[str, Collector] = COLLECTORS,
     known_names: Names | None = None,
+    kept: dict[str, list[Metric]] | None = None,
+    read_slow: bool = True,
 ) -> list[Metric]:
     success = GaugeMetricFamily(
         "nutscope_collector_success",
@@ -178,8 +216,34 @@ def refresh(
             known_names.update(names)
     names = names or {}
     metrics: list[Metric] = clusters.name_metrics(names)
+    took = GaugeMetricFamily(
+        "nutscope_collector_duration_seconds",
+        "Time this collector took at the last refresh, in seconds. Requests are paced, so "
+        "it grows with the number of requests.",
+        labels=["collector"],
+    )
+    sent = GaugeMetricFamily(
+        "nutscope_collector_requests",
+        "Requests this collector sent to Prism Central at the last refresh. A list that an "
+        "earlier collector already read in the same refresh is not asked again.",
+        labels=["collector"],
+    )
     for name, collect in collectors.items():
-        metrics += attempt(name, partial(collect, client, names), success, failure) or []
+        before = (time.time(), client.sent)
+        if kept is not None and name in SLOW and not read_slow and name in kept:
+            metrics += kept[name]
+            success.add_metric([name], 1)
+        else:
+            result = attempt(name, partial(collect, client, names), success, failure)
+            metrics += result or []
+            if kept is not None:
+                # Only a good result is kept: a slow collector that failed is read again
+                # at the next refresh.
+                kept.pop(name, None)
+                if result is not None:
+                    kept[name] = result
+        took.add_metric([name], time.time() - before[0])
+        sent.add_metric([name], client.sent - before[1])
 
     rejected = GaugeMetricFamily(
         "nutscope_credential_rejected",
@@ -203,7 +267,7 @@ def refresh(
         "Requests sent to Prism Central during the last refresh.",
         value=client.sent - sent_before,
     )
-    return [*metrics, success, failure, rejected, last_refresh, duration, requests]
+    return [*metrics, success, failure, took, sent, rejected, last_refresh, duration, requests]
 
 
 def attempt(
@@ -236,13 +300,15 @@ def serve(
     port: int,
     clients: dict[str, Client],
     interval: float,
-    collectors: dict[str, Collector] = COLLECTORS,
+    collectors: dict[str, dict[str, Collector]] | None = None,
+    slow_every: int = 1,
 ) -> None:
     snapshot = Snapshot()
     start_http_server(port, addr=address, registry=build_registry(snapshot))
     log.info("listening on http://%s:%s/metrics, refresh every %s s", address, port, interval)
     for name, client in clients.items():
-        loop = partial(keep_refreshing, snapshot, name, client, interval, collectors)
+        mine = (collectors or {}).get(name, COLLECTORS)
+        loop = partial(keep_refreshing, snapshot, name, client, interval, mine, slow_every)
         threading.Thread(target=loop, name=name, daemon=True).start()
     threading.Event().wait()
 
@@ -253,8 +319,14 @@ def keep_refreshing(
     client: Client,
     interval: float,
     collectors: dict[str, Collector],
+    slow_every: int = 1,
 ) -> None:
     known_names: Names = {}
+    kept: dict[str, list[Metric]] = {}
+    turn = 0
     while True:
-        snapshot.metrics[name] = labelled(refresh(client, collectors, known_names), name)
+        read_slow = turn % max(slow_every, 1) == 0
+        metrics = refresh(client, collectors, known_names, kept, read_slow)
+        snapshot.metrics[name] = labelled(metrics, name)
+        turn += 1
         time.sleep(interval)

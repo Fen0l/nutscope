@@ -134,6 +134,12 @@ FLOW = {
     "/api/networking/v4.2/config/layer2-stretches": "flow_layer2_stretches.json",
     "/api/clustermgmt/v4.2/config/cluster-profiles": "resilience_cluster_profiles.json",
 }
+FILE_SERVER = "00000000-0000-4000-8000-00000000f001"
+FILES = {
+    "/api/files/v4.0/config/file-servers": "files_file_servers.json",
+    f"/api/files/v4.0/config/file-servers/{FILE_SERVER}/mount-targets": "files_mount_targets.json",
+    f"/api/files/v4.0/stats/file-servers/{FILE_SERVER}": "files_server_stats.json",
+}
 EVERYTHING = (
     LIFECYCLE
     | SECURITY
@@ -148,6 +154,7 @@ EVERYTHING = (
     | VMS
     | PRISMCENTRAL
     | FLOW
+    | FILES
 )
 NAMES = {
     "00000000-0000-4000-8000-00000000000a": "cluster-a",

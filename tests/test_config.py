@@ -164,3 +164,24 @@ def test_each_of_several_prism_centrals_is_checked(tmp_path):
 
     with pytest.raises(ConfigError, match="no credential"):
         load(several(tmp_path, text), environ={})
+
+
+def test_a_prism_central_can_leave_collectors_out(tmp_path):
+    path = tmp_path / "nutscope.toml"
+    path.write_text(
+        '[[prism_central]]\nhost = "a.example.com"\napi_key = "k"\nskip = ["vms_stats"]\n'
+        '[[prism_central]]\nhost = "b.example.com"\napi_key = "k"\n'
+    )
+
+    first, second = load(str(path), environ={})
+
+    assert first.skip == ("vms_stats",)
+    assert second.skip == ()
+
+
+def test_skip_must_be_a_list(tmp_path):
+    path = tmp_path / "nutscope.toml"
+    path.write_text('[prism_central]\nhost = "a.example.com"\napi_key = "k"\nskip = "vms_stats"\n')
+
+    with pytest.raises(ConfigError, match="skip must be a list"):
+        load(str(path), environ={})

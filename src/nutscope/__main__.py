@@ -4,12 +4,13 @@ import logging
 import sys
 
 from nutscope import __version__
-from nutscope.app import COLLECTORS, serve
+from nutscope.app import COLLECTORS, Collector, serve
 from nutscope.config import ConfigError, PrismCentral, load
 from nutscope.prism import Client, api_key, basic, https_sender
 
 DEFAULT_PORT = 10065
 DEFAULT_INTERVAL = 300
+DEFAULT_SLOW_EVERY = 6
 
 log = logging.getLogger("nutscope")
 
@@ -28,6 +29,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=float,
         default=DEFAULT_INTERVAL,
         help="seconds between two readings of Prism Central",
+    )
+    parser.add_argument(
+        "--slow-every",
+        type=int,
+        default=DEFAULT_SLOW_EVERY,
+        metavar="N",
+        help="read the settings that rarely change, such as licences, users and policies, "
+        "at one reading out of N; 1 reads everything every time",
     )
     parser.add_argument(
         "--skip",
@@ -50,12 +59,21 @@ def client_for(pc: PrismCentral) -> Client:
     return Client(pc.host, credential, pc.port, send=https_sender(pc.ca_file, pc.insecure))
 
 
+def collectors_for(pc: PrismCentral, skip: list[str]) -> dict[str, Collector]:
+    unknown = sorted(set(pc.skip) - set(COLLECTORS))
+    if unknown:
+        raise ConfigError(f"unknown collector in skip of {pc.name}: {', '.join(unknown)}")
+    left_out = {*skip, *pc.skip}
+    return {name: run for name, run in COLLECTORS.items() if name not in left_out}
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     try:
         prism_centrals = load(args.config)
         clients = {pc.name: client_for(pc) for pc in prism_centrals}
+        collectors = {pc.name: collectors_for(pc, args.skip) for pc in prism_centrals}
     except ConfigError as error:
         print(f"Configuration error: {error}", file=sys.stderr)
         return 2
@@ -64,8 +82,7 @@ def main(argv: list[str] | None = None) -> int:
             log.warning("the certificate of Prism Central %s is not verified", pc.name)
 
     with contextlib.suppress(KeyboardInterrupt):
-        collectors = {name: run for name, run in COLLECTORS.items() if name not in args.skip}
-        serve(args.address, args.port, clients, args.interval, collectors)
+        serve(args.address, args.port, clients, args.interval, collectors, args.slow_every)
     return 0
 
 

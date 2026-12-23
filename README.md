@@ -110,7 +110,8 @@ scrape_configs:
 ```
 
 The exporter reads Prism Central every 300 seconds on its own timer. A scrape never
-triggers a request to Prism Central, so any scrape interval is safe.
+triggers a request to Prism Central, so any scrape interval is safe. Settings that rarely
+change, such as licences, users and policies, are read at one reading out of six.
 
 **Alert rules**: copy the files of [alerts/](alerts) next to your Prometheus configuration
 and load them.
@@ -137,7 +138,8 @@ For a single dashboard with only the panels you want, use the
 | `--address` | 127.0.0.1 | address to listen on, the image uses 0.0.0.0 |
 | `--port` | 10065 | port to listen on |
 | `--interval` | 300 | seconds between two readings of Prism Central |
-| `--skip` | | collector to leave out, may be repeated |
+| `--slow-every` | 6 | settings that rarely change are read at one reading out of this many, 1 reads everything every time |
+| `--skip` | | collector to leave out, may be repeated. `skip = [...]` in a `[[prism_central]]` block does it for one Prism Central |
 
 ## Behaviour toward Prism Central
 
@@ -171,7 +173,7 @@ Releasing: [docs/releasing.md](docs/releasing.md).
 
 ## TODO
 
-- Files and Objects collectors.
+- Objects collector.
 - User name and password login is untested against a real Prism Central. Only the API
   key is.
 - Register port 10065 on the Prometheus default port list.
