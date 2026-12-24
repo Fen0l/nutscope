@@ -13,3 +13,47 @@ groups:
           description: >-
             Prism Central reports a state other than ONLINE for these shares. Their users
             cannot reach them. Check the file server in Prism Central.
+
+      - alert: NutanixFilesPartnerServerNotReachable
+        expr: >-
+          sum by (pc, file_server, partner_server, partner_type) (nutscope_files_partner_servers{connection_status="NOT_REACHABLE"}) > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Partner server {{ $labels.partner_server }} of file server {{
+            $labels.file_server }} is not reachable
+          description: >-
+            The file server reports the connection to this {{ $labels.partner_type }}
+            partner server as NOT_REACHABLE. Check the partner server and the network
+            path from the file server. The duration is a starting point.
+
+      - alert: NutanixFilesDnsRecordsNotVerified
+        expr: sum by (pc, file_server) (nutscope_files_dns_records{verified="false"}) > 0
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            File server {{ $labels.file_server }} has {{ $value }} DNS records that
+            are not verified
+          description: >-
+            Some DNS records of this file server are not verified on the DNS server.
+            Clients may fail to resolve it. Check the DNS entries of the file server
+            in Prism Central. The duration is a starting point.
+
+      - alert: NutanixFilesNoSnapshotSchedule
+        expr: >-
+          (nutscope_files_server_info unless on (pc, file_server) nutscope_files_snapshot_schedules) and on (pc) (nutscope_collector_success{collector="files_file_server_settings"} == 1)
+        for: 1h
+        labels:
+          severity: info
+        annotations:
+          summary: >-
+            File server {{ $labels.file_server }} has no snapshot schedule
+          description: >-
+            No snapshot schedule is configured on this file server, so no self-service
+            restore snapshot is taken. Optional rule: drop it if this is intended. It
+            stays silent while the collector files_file_server_settings fails. The
+            duration is a starting point.

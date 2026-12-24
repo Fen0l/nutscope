@@ -2,8 +2,12 @@ import json
 import re
 from pathlib import Path
 
-from helpers import NAMES, FakePrismCentral, exposition, fixture
+import pytest
+
+from helpers import EVERYTHING, NAMES, FakePrismCentral, exposition, fixture
 from nutscope.licensing import (
+    allowance_metrics,
+    collect_allowances,
     collect_compliances,
     collect_entitlements,
     collect_eula,
@@ -19,6 +23,7 @@ from nutscope.licensing import (
     setting_metrics,
     violation_metrics,
 )
+from nutscope.prism import RequestFailed
 
 LICENSING = {
     "/api/licensing/v4.3/config/licenses": "licensing_licenses.json",
@@ -27,10 +32,12 @@ LICENSING = {
     "/api/licensing/v4.3/config/violations": "licensing_violations.json",
     "/api/licensing/v4.3/config/settings": "licensing_settings.json",
     "/api/licensing/v4.3/agreements/eula": "licensing_eula.json",
+    "/api/licensing/v4.3/config/allowances": "licensing_allowances.json",
 }
 CONSUMPTION = LICENSING | {
     "/api/licensing/v4.3/config/licenses": "licensing_licenses_consumption.json"
 }
+ALLOWANCES_PATH = "/api/licensing/v4.3/config/allowances"
 REPO = Path(__file__).parent.parent
 COLLECTORS = (
     collect_licenses,
@@ -305,7 +312,7 @@ def test_each_collector_sends_one_request():
 
 
 def everything() -> str:
-    return "".join(scrape(collect) for collect in COLLECTORS)
+    return "".join(scrape(collect) for collect in COLLECTORS) + allowances()
 
 
 def test_the_dashboard_uses_only_metrics_that_are_exposed():
@@ -334,3 +341,131 @@ def test_every_query_on_a_metric_of_a_cluster_filters_by_cluster():
             assert metrics, panel["title"]
             for metric in set(metrics) - WITHOUT_CLUSTER:
                 assert metric + '{pc=~"$pc",cluster=~"$cluster"' in target["expr"], panel["title"]
+
+
+def allowances() -> str:
+    return scrape(collect_allowances)
+
+
+def allowance(details: list[dict]) -> list[dict]:
+    return [{"extId": "00000000-0000-4000-8000-00000000000a", "details": details}]
+
+
+def test_features_are_counted_per_cluster_scope_and_allowed_or_not():
+    output = allowances()
+    name = "nutscope_licensing_allowance_features"
+
+    assert f'{name}{{allowed="true",{CLUSTER_A[1:-1]},scope="PE"}} 2.0' in output
+    assert f'{name}{{allowed="false",{CLUSTER_A[1:-1]},scope="PE"}} 1.0' in output
+    assert f'{name}{{allowed="false",{CLUSTER_A[1:-1]},scope="PC"}} 1.0' in output
+    assert f'{name}{{allowed="true",{PRISM_CENTRAL[1:-1]},scope="PC"}} 2.0' in output
+
+
+def test_a_feature_is_not_a_label():
+    output = allowances()
+
+    assert "feature_id" not in output
+    assert "inline_compression_enabled" not in output
+    assert "app_monitoring" not in output
+    assert "max_nodes" not in output
+
+
+def test_a_value_that_is_neither_true_nor_false_is_not_counted():
+    details = [{"featureId": "x", "valueType": "BOOLEAN", "value": "maybe", "scope": "PC"}]
+
+    assert allowance_metrics(allowance(details), NAMES)[0].samples == []
+    assert 'allowed="maybe"' not in allowances()
+
+
+def test_a_feature_that_carries_a_number_is_not_counted():
+    details = [
+        {"featureId": "x", "valueType": "INTEGER", "value": "4", "scope": "PE"},
+        {"featureId": "y", "valueType": "INTEGER", "value": "true", "scope": "PE"},
+    ]
+
+    assert allowance_metrics(allowance(details), NAMES)[0].samples == []
+
+
+def test_a_detail_of_another_value_type_is_not_counted():
+    details = [
+        {"featureId": "x", "valueType": "$UNKNOWN", "value": "true", "scope": "PE"},
+        {"featureId": "y", "value": "true", "scope": "PE"},
+    ]
+
+    assert allowance_metrics(allowance(details), NAMES)[0].samples == []
+
+
+def test_the_allowances_of_a_deleted_cluster_are_left_out():
+    assert "00000000-0000-4000-8000-0000000000fe" not in allowances()
+
+
+def test_the_name_and_type_of_an_allowance_are_not_published():
+    output = allowances()
+
+    assert "example-allowance" not in output
+    assert "NUTANIX" not in output
+
+
+def test_the_allowances_of_a_cluster_whose_name_is_not_known_show_its_identifier():
+    unknown = "00000000-0000-4000-8000-0000000000ff"
+    details = [{"featureId": "x", "valueType": "BOOLEAN", "value": "true", "scope": "PE"}]
+
+    output = exposition(allowance_metrics([{"extId": unknown, "details": details}], NAMES))
+
+    assert f'cluster="{unknown}",cluster_ext_id="{unknown}"' in output
+
+
+def test_no_allowance_gives_no_series():
+    for answer in ([], [{}], [{"extId": "00000000-0000-4000-8000-00000000000a"}], allowance([])):
+        metrics = allowance_metrics(answer, NAMES)
+
+        assert len(metrics) == 1
+        assert metrics[0].samples == []
+
+
+def test_an_answer_without_data_gives_no_series_and_costs_one_request():
+    server = FakePrismCentral(EVERYTHING | {ALLOWANCES_PATH: "licensing_allowances_empty.json"})
+
+    metrics = collect_allowances(server.client(), NAMES)
+
+    assert len(metrics) == 1
+    assert metrics[0].samples == []
+    assert len(server.asked) == 1
+
+
+def test_the_allowances_cost_one_request():
+    server = FakePrismCentral(EVERYTHING | LICENSING)
+
+    collect_allowances(server.client(), NAMES)
+
+    assert server.asked == [f"{ALLOWANCES_PATH}?$page=0&$limit=100"]
+
+
+def test_allowances_that_prism_central_refuses_fail_the_collector_with_the_status():
+    for status in (403, 500):
+        server = FakePrismCentral(EVERYTHING | {ALLOWANCES_PATH: status})
+
+        with pytest.raises(RequestFailed) as refused:
+            collect_allowances(server.client(), NAMES)
+
+        assert refused.value.status == status
+        assert len(server.asked) == 1
+
+
+def test_the_help_text_of_the_allowances_names_the_field():
+    output = allowances()
+
+    assert "Source: licensing allowances, details with valueType BOOLEAN" in output
+    assert "Not in the published specification." in output
+
+
+def test_the_demonstration_has_allowances_for_clusters_it_knows():
+    clusters = json.loads(
+        (REPO / "demo/data/api/clustermgmt/v4.2/config/clusters.json").read_text()
+    )
+    answer = json.loads((REPO / f"demo/data{ALLOWANCES_PATH}.json").read_text())
+    known = {cluster["extId"]: cluster["name"] for cluster in clusters["data"]}
+
+    assert answer["metadata"]["totalAvailableResults"] == len(answer["data"])
+    assert {allowance["extId"] for allowance in answer["data"]} <= set(known)
+    assert allowance_metrics(answer["data"], known)[0].samples

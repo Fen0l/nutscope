@@ -343,3 +343,27 @@ def collect_ipfix_exporters(client: Client, names: Names) -> list[Metric]:
             "nutscope_network_ipfix_exporters", "IPFIX exporters", "ipfix-exporters", exporters
         )
     ]
+
+
+def collect_bgp_routes(client: Client, names: Names) -> list[Metric]:
+    counts: Counter = Counter()
+    for session in client.read_list(BGP_SESSIONS):
+        if "extId" not in session:
+            continue
+        for route in client.read_list(f"{BGP_SESSIONS}/{session['extId']}/bgp-routes"):
+            counts[(str(route.get("bgpRouteType", "")),)] += 1
+    return [bgp_route_metric(counts)]
+
+
+def bgp_route_metric(counts: Counter) -> Metric:
+    return counted(
+        "nutscope_network_bgp_routes",
+        "Number of routes of the BGP sessions, added over the sessions. type is "
+        "ADVERTISED as seen, the specification also lists RECEIVED and "
+        "RECEIVED_AND_IGNORED, a route that was received and is not programmed in the "
+        "route table. Source: networking bgp-sessions/{extId}/bgp-routes, bgpRouteType. "
+        "One request per BGP session and per 100 routes, bounded by the list of BGP "
+        "sessions.",
+        ["type"],
+        counts,
+    )

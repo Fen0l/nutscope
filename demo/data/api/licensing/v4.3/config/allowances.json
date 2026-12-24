@@ -1,0 +1,193 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000000a",
+      "isMulticluster": false,
+      "isDeleted": false,
+      "name": "example-allowance-a",
+      "type": "NUTANIX",
+      "details": [
+        {
+          "featureId": "max_replication_factor",
+          "valueType": "INTEGER",
+          "value": "3",
+          "scope": "PE"
+        },
+        {
+          "featureId": "max_nodes",
+          "valueType": "INTEGER",
+          "value": "32",
+          "scope": "PE"
+        },
+        {
+          "featureId": "inline_compression_enabled",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "erasure_coding_enabled",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "data_at_rest_encryption",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "vm_centric_snapshots",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "capacity_forecast",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PC"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000010b",
+      "isMulticluster": false,
+      "isDeleted": false,
+      "name": "example-allowance-b",
+      "type": "NUTANIX",
+      "details": [
+        {
+          "featureId": "max_replication_factor",
+          "valueType": "INTEGER",
+          "value": "3",
+          "scope": "PE"
+        },
+        {
+          "featureId": "max_nodes",
+          "valueType": "INTEGER",
+          "value": "32",
+          "scope": "PE"
+        },
+        {
+          "featureId": "inline_compression_enabled",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "erasure_coding_enabled",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "data_at_rest_encryption",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "vm_centric_snapshots",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "capacity_forecast",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PC"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000010c",
+      "isMulticluster": false,
+      "isDeleted": false,
+      "name": "example-allowance-c",
+      "type": "NUTANIX",
+      "details": [
+        {
+          "featureId": "max_replication_factor",
+          "valueType": "INTEGER",
+          "value": "2",
+          "scope": "PE"
+        },
+        {
+          "featureId": "max_nodes",
+          "valueType": "INTEGER",
+          "value": "32",
+          "scope": "PE"
+        },
+        {
+          "featureId": "inline_compression_enabled",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "erasure_coding_enabled",
+          "valueType": "BOOLEAN",
+          "value": "false",
+          "scope": "PE"
+        },
+        {
+          "featureId": "data_at_rest_encryption",
+          "valueType": "BOOLEAN",
+          "value": "false",
+          "scope": "PE"
+        },
+        {
+          "featureId": "vm_centric_snapshots",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PE"
+        },
+        {
+          "featureId": "capacity_forecast",
+          "valueType": "BOOLEAN",
+          "value": "false",
+          "scope": "PC"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000000b",
+      "isMulticluster": true,
+      "isDeleted": false,
+      "name": "example-allowance-pc",
+      "type": "NUTANIX",
+      "details": [
+        {
+          "featureId": "app_monitoring",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PC"
+        },
+        {
+          "featureId": "capacity_forecast",
+          "valueType": "BOOLEAN",
+          "value": "true",
+          "scope": "PC"
+        },
+        {
+          "featureId": "self_service",
+          "valueType": "BOOLEAN",
+          "value": "false",
+          "scope": "PC"
+        },
+        {
+          "featureId": "max_managed_vms",
+          "valueType": "INTEGER",
+          "value": "500",
+          "scope": "PC"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

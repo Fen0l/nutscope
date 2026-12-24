@@ -738,6 +738,382 @@
         "x": 12,
         "y": 12
       }
+    },
+    {
+      "title": "Snapshot schedules",
+      "description": "Snapshot schedules of each file server, per type, and how many snapshots they keep at most. A file server without a schedule has no row.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (pc, file_server, type) (nutscope_files_snapshot_schedules{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (pc, file_server, type) (nutscope_files_snapshot_schedules_max_retention{pc=~\"$pc\"})",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "pc": 0,
+              "file_server": 1,
+              "type": 2,
+              "Value #A": 3,
+              "Value #B": 4
+            },
+            "renameByName": {
+              "pc": "Prism Central",
+              "file_server": "File server",
+              "type": "Type",
+              "Value #A": "Schedules",
+              "Value #B": "Snapshots kept at most"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 11,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      }
+    },
+    {
+      "title": "File servers without a snapshot schedule",
+      "description": "Number of file servers that have no snapshot schedule at all. 0 is the good value. No data when one of the two Files collectors failed.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(count(nutscope_files_server_info{pc=~\"$pc\"} unless on (pc, file_server) nutscope_files_snapshot_schedules{pc=~\"$pc\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"files_file_servers\"}) == 1) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"files_file_server_settings\"}) == 1)",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "id": 12,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 20
+      }
+    },
+    {
+      "title": "Partner servers",
+      "description": "Partner servers of each file server (notification, backup, migration) with their connection status: OK, NOT_TESTED or NOT_REACHABLE. Empty when no partner server is registered.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (pc, file_server, partner_server, partner_type, connection_status) (nutscope_files_partner_servers{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "pc": 0,
+              "file_server": 1,
+              "partner_server": 2,
+              "partner_type": 3,
+              "connection_status": 4,
+              "Value": 5
+            },
+            "renameByName": {
+              "pc": "Prism Central",
+              "file_server": "File server",
+              "partner_server": "Partner server",
+              "partner_type": "Partner type",
+              "connection_status": "Connection status",
+              "Value": "Partner servers"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 13,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 28
+      }
+    },
+    {
+      "title": "Partner servers not reachable",
+      "description": "Number of partner servers whose connection status is NOT_REACHABLE. 0 is the good value. No data when the collector failed.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_files_partner_servers{pc=~\"$pc\",connection_status=\"NOT_REACHABLE\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"files_file_server_settings\"}) == 1)",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "id": 14,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 28
+      }
+    },
+    {
+      "title": "DNS records not verified",
+      "description": "Number of DNS records of the file servers that are not verified on the DNS server. 0 is the good value. No data when the collector failed.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_files_dns_records{pc=~\"$pc\",verified=\"false\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"files_file_server_settings\"}) == 1)",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "id": 15,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 28
+      }
+    },
+    {
+      "title": "DNS records",
+      "description": "DNS records of each file server, verified on the DNS server or not. An empty cell means no record in that state.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (pc, file_server) (nutscope_files_dns_records{pc=~\"$pc\",verified=\"true\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (pc, file_server) (nutscope_files_dns_records{pc=~\"$pc\",verified=\"false\"})",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "pc": 0,
+              "file_server": 1,
+              "Value #A": 2,
+              "Value #B": 3
+            },
+            "renameByName": {
+              "pc": "Prism Central",
+              "file_server": "File server",
+              "Value #A": "Verified",
+              "Value #B": "Not verified"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 16,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 36
+      }
     }
   ]
 }

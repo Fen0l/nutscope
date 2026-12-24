@@ -1,0 +1,44 @@
+{
+  "data": {
+    "diskUsagePpm": [
+      {
+        "timestamp": "2026-01-31T10:53:00Z",
+        "value": 800000
+      },
+      {
+        "timestamp": "2026-01-31T10:48:00Z",
+        "value": 800000
+      }
+    ],
+    "diskCapacityBytes": [
+      {
+        "timestamp": "2026-01-31T10:53:00Z",
+        "value": 7500000000000
+      },
+      {
+        "timestamp": "2026-01-31T10:48:00Z",
+        "value": 7500000000000
+      }
+    ],
+    "diskNumIops": [
+      {
+        "timestamp": "2026-01-31T10:53:00Z",
+        "value": 120
+      },
+      {
+        "timestamp": "2026-01-31T10:48:00Z",
+        "value": 110
+      }
+    ],
+    "diskAvgIoLatencyMicrosec": [
+      {
+        "timestamp": "2026-01-31T10:53:00Z",
+        "value": 9000
+      },
+      {
+        "timestamp": "2026-01-31T10:48:00Z",
+        "value": 8000
+      }
+    ]
+  }
+}

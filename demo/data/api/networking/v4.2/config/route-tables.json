@@ -1,0 +1,51 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000b01",
+      "vpcReference": "00000000-0000-4000-8000-000000000801",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "metadata": {
+        "ownerReferenceId": "00000000-0000-4000-8000-000000009101",
+        "ownerUserName": "user-01",
+        "projectReferenceId": "00000000-0000-4000-8000-000000009001",
+        "projectName": "project-01"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000b02",
+      "vpcReference": "00000000-0000-4000-8000-000000000802",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "metadata": {
+        "ownerReferenceId": "00000000-0000-4000-8000-000000009101",
+        "ownerUserName": "user-01",
+        "projectReferenceId": "00000000-0000-4000-8000-000000009001",
+        "projectName": "project-01"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000b03",
+      "vpcReference": "00000000-0000-4000-8000-000000000803",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "metadata": {
+        "ownerReferenceId": "00000000-0000-4000-8000-000000009101",
+        "ownerUserName": "user-01",
+        "projectReferenceId": "00000000-0000-4000-8000-000000009001",
+        "projectName": "project-01"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000b04",
+      "vpcReference": "00000000-0000-4000-8000-000000000804",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "metadata": {
+        "ownerReferenceId": "00000000-0000-4000-8000-000000009101",
+        "ownerUserName": "user-01",
+        "projectReferenceId": "00000000-0000-4000-8000-000000009001",
+        "projectName": "project-01"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

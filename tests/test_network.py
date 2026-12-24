@@ -4,8 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from helpers import NAMES, FakePrismCentral, exposition
+from helpers import NAMES, FakePrismCentral, exposition, page
 from nutscope.network import (
+    collect_bgp_routes,
     collect_bgp_sessions,
     collect_controllers,
     collect_gateways,
@@ -43,6 +44,12 @@ NETWORK = {
     f"{ONE_SUBNET}4": "network_subnet_4.json",
     f"{ONE_SUBNET}5": "network_subnet_5.json",
 }
+BGP_SESSION = f"{NETWORKING}/bgp-sessions/00000000-0000-4000-8000-0000000005a"
+BGP = {
+    f"{NETWORKING}/bgp-sessions": "network_bgp_sessions.json",
+    f"{BGP_SESSION}1/bgp-routes": "network_bgp_routes_1.json",
+    f"{BGP_SESSION}2/bgp-routes": "network_bgp_routes_2.json",
+}
 COLLECTORS = (
     collect_subnets,
     collect_subnet_usage,
@@ -62,6 +69,7 @@ WITHOUT_CLUSTER = {
     "nutscope_network_vpn_connections",
     "nutscope_network_bgp_sessions",
     "nutscope_network_ipfix_exporters",
+    "nutscope_network_bgp_routes",
 }
 
 CLUSTER_A = f'cluster="cluster-a",cluster_ext_id="{A}"'
@@ -376,7 +384,8 @@ def test_no_label_carries_an_address_or_an_identifier_other_than_the_one_of_the_
 
 
 def everything() -> str:
-    return "".join(scrape(collect) for collect in COLLECTORS)
+    routes = exposition(collect_bgp_routes(FakePrismCentral(NETWORK | BGP).client(), NAMES))
+    return "".join(scrape(collect) for collect in COLLECTORS) + routes
 
 
 def test_the_dashboard_and_the_alerts_use_only_metrics_that_are_exposed():
@@ -474,3 +483,64 @@ def test_one_subnet_that_does_not_answer_fails_the_collector():
 
     with pytest.raises(RequestFailed):
         collect_subnet_usage(server.client(), NAMES)
+
+
+def test_bgp_routes_are_counted_per_type_over_the_sessions():
+    output = scrape(collect_bgp_routes, NETWORK | BGP)
+
+    assert 'nutscope_network_bgp_routes{type="ADVERTISED"} 3.0' in output
+    assert 'nutscope_network_bgp_routes{type="RECEIVED"} 1.0' in output
+    assert "192.0.2." not in output
+    assert "00000000-0000-4000-8000" not in output
+
+
+def test_the_bgp_routes_cost_one_request_per_session_and_share_the_list_of_sessions():
+    server = FakePrismCentral(NETWORK | BGP)
+    client = server.client()
+
+    collect_bgp_sessions(client, NAMES)
+    collect_bgp_routes(client, NAMES)
+
+    paging = "?$page=0&$limit=100"
+    assert server.asked == [
+        f"{NETWORKING}/bgp-sessions{paging}",
+        f"{BGP_SESSION}1/bgp-routes{paging}",
+        f"{BGP_SESSION}2/bgp-routes{paging}",
+    ]
+
+
+def test_no_bgp_session_gives_no_series_and_asks_for_no_routes():
+    server = FakePrismCentral(NETWORK)
+
+    output = exposition(collect_bgp_routes(server.client(), NAMES))
+
+    assert "nutscope_network_bgp_routes{" not in output
+    assert server.asked == [f"{NETWORKING}/bgp-sessions?$page=0&$limit=100"]
+
+
+def test_one_bgp_session_that_does_not_answer_fails_the_collector():
+    server = FakePrismCentral(NETWORK | BGP | {f"{BGP_SESSION}2/bgp-routes": 500})
+
+    with pytest.raises(RequestFailed):
+        collect_bgp_routes(server.client(), NAMES)
+
+
+def test_a_refused_list_of_bgp_sessions_fails_the_bgp_routes():
+    server = FakePrismCentral(NETWORK | {f"{NETWORKING}/bgp-sessions": 403})
+
+    with pytest.raises(RequestFailed):
+        collect_bgp_routes(server.client(), NAMES)
+
+
+def test_a_bgp_session_without_an_identifier_is_not_asked_for_its_routes():
+    class Bare(FakePrismCentral):
+        def __call__(self, request):
+            self.asked.append(request.selector)
+            return page([{}], 1)
+
+    server = Bare({})
+
+    output = exposition(collect_bgp_routes(server.client(), NAMES))
+
+    assert "nutscope_network_bgp_routes{" not in output
+    assert server.asked == [f"{NETWORKING}/bgp-sessions?$page=0&$limit=100"]

@@ -314,3 +314,91 @@ def test_after_a_401_a_list_that_was_kept_is_not_handed_out():
 
     with pytest.raises(CredentialRejected):
         client.read_list("/api/x/v4.0/things")
+
+
+class WithSession:
+    def __init__(self, *statuses: int) -> None:
+        self.statuses = list(statuses)
+        self.requests: list[urllib.request.Request] = []
+
+    def __call__(self, request: urllib.request.Request) -> Reply:
+        self.requests.append(request)
+        headers = {"set-cookie": "NTNX_SESSION_ID=s3ss10n; Path=/; Secure; HttpOnly"}
+        return Reply(self.statuses.pop(0), headers, b"{}", 0.0)
+
+
+def client_with_session(server: WithSession) -> Client:
+    return Client("pc.example.com", api_key("k3y"), send=server, sleep=lambda seconds: None)
+
+
+def test_the_session_is_sent_in_place_of_the_credential_after_the_first_request():
+    server = WithSession(200, 200)
+    client = client_with_session(server)
+
+    client.get("/a")
+    client.get("/b")
+
+    first, second = server.requests
+    assert first.get_header("X-ntnx-api-key") == "k3y"
+    assert first.get_header("Cookie") is None
+    assert second.get_header("Cookie") == "NTNX_SESSION_ID=s3ss10n"
+    assert second.get_header("X-ntnx-api-key") is None
+
+
+def test_a_session_that_ended_is_not_a_rejected_credential():
+    server = WithSession(200, 401, 200)
+    client = client_with_session(server)
+
+    client.get("/a")
+    reply = client.get("/b")
+
+    assert reply.status == 200
+    assert client.rejected is False
+    assert server.requests[2].get_header("X-ntnx-api-key") == "k3y"
+    assert server.requests[2].get_header("Cookie") is None
+    assert client.sent == 3
+
+
+def test_a_401_on_the_credential_after_a_session_ended_is_final():
+    server = WithSession(200, 401, 401)
+    client = client_with_session(server)
+    client.get("/a")
+
+    with pytest.raises(CredentialRejected):
+        client.get("/b")
+    with pytest.raises(CredentialRejected):
+        client.get("/c")
+
+    assert len(server.requests) == 3
+
+
+def test_a_401_on_the_credential_is_final_even_when_it_comes_with_a_session():
+    server = WithSession(401)
+    client = client_with_session(server)
+
+    with pytest.raises(CredentialRejected):
+        client.get("/a")
+
+    assert len(server.requests) == 1
+    assert client.rejected is True
+
+
+def test_a_session_is_taken_only_from_an_answer_200():
+    server = WithSession(500, 200)
+    client = client_with_session(server)
+
+    client.get("/a")
+    client.get("/b")
+
+    assert server.requests[1].get_header("X-ntnx-api-key") == "k3y"
+    assert server.requests[1].get_header("Cookie") is None
+
+
+def test_without_a_session_cookie_the_credential_is_sent_every_time():
+    server = FakePrismCentral(200, 200)
+    client = Client("pc.example.com", api_key("k3y"), send=server, sleep=lambda seconds: None)
+
+    client.get("/a")
+    client.get("/b")
+
+    assert server.requests[1].get_header("X-ntnx-api-key") == "k3y"

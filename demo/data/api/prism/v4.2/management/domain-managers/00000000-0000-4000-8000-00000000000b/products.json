@@ -1,0 +1,116 @@
+{
+  "data": [
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e1",
+      "name": "FLOW_VIRTUAL_NETWORKING",
+      "enablementState": "ENABLED",
+      "serviceEnablementTime": "2026-01-05T09:00:00Z",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 2,
+        "memorySizeBytes": 4294967296
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e2",
+      "name": "FLOW_NETWORK_SECURITY",
+      "enablementState": "ENABLED",
+      "serviceEnablementTime": "2026-01-05T09:00:00Z",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 2,
+        "memorySizeBytes": 4294967296
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e3",
+      "name": "NUTANIX_DISASTER_RECOVERY",
+      "enablementState": "ENABLED",
+      "serviceEnablementTime": "2026-01-05T09:00:00Z",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 1,
+        "memorySizeBytes": 2147483648
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e4",
+      "name": "SELF_SERVICE",
+      "enablementState": "DISABLED",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 0,
+        "memorySizeBytes": 0
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e5",
+      "name": "NUTANIX_MARKETPLACE",
+      "enablementState": "DISABLED",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 0,
+        "memorySizeBytes": 0
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e6",
+      "name": "INTELLIGENT_OPERATIONS",
+      "enablementState": "ENABLED",
+      "serviceEnablementTime": "2026-01-05T09:00:00Z",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 4,
+        "memorySizeBytes": 8589934592
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e7",
+      "name": "NUTANIX_CLOUD_MANAGER",
+      "enablementState": "DISABLED",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 0,
+        "memorySizeBytes": 0
+      }
+    },
+    {
+      "$objectType": "prism.v4.management.Product",
+      "extId": "00000000-0000-4000-8000-0000000000e8",
+      "name": "FLOW_CONTROLLER",
+      "enablementState": "ENABLED",
+      "serviceEnablementTime": "2026-01-05T09:00:00Z",
+      "lastModifiedTime": "2026-01-05T09:00:00Z",
+      "resizeTime": "2026-01-05T09:00:00Z",
+      "resourceSpec": {
+        "$objectType": "prism.v4.management.ResourceSpec",
+        "cpuCount": 1,
+        "memorySizeBytes": 2147483648
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 8
+  }
+}

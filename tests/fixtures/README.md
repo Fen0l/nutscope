@@ -79,3 +79,8 @@ specification only. The anti-affinity policy with an empty list of VMs, the poli
 name and the device of a host with no known name are made up. The
 `maxPartitions` of a PCIe device is in the answer and not in the published specification:
 no collector reads it.
+
+The fixtures of the batch of 2026-12-23 (object stores, cluster settings, disk statistics,
+Files settings, products, registrations, VMs of a policy, allowances, routes, groups, BGP
+routes, user-defined alert policies) are written by hand from the field names of the real
+answers. Their values and names are made up.

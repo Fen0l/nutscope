@@ -1085,6 +1085,269 @@
           }
         ]
       }
+    },
+    {
+      "title": "Registered clusters",
+      "description": "Number of clusters and other Prism Centrals registered with Prism Central.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(nutscope_prismcentral_registrations{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "id": 16,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 0,
+        "y": 22
+      }
+    },
+    {
+      "title": "Registrations",
+      "description": "One row per cluster registered with Prism Central: its name, its type (AOS for a cluster, DOMAIN_MANAGER for another Prism Central), its version and the connectivity status as Prism Central gives it. Hide the value column. Do not colour the status column: the values of a healthy and of a broken registration are not known yet.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (prism_central, remote, remote_type, version, connectivity_status) (nutscope_prismcentral_registrations{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "prism_central": 0,
+              "remote": 1,
+              "remote_type": 2,
+              "version": 3,
+              "connectivity_status": 4,
+              "Value": 5
+            },
+            "renameByName": {
+              "prism_central": "Prism central",
+              "remote": "Remote",
+              "remote_type": "Remote type",
+              "version": "Version",
+              "connectivity_status": "Connectivity status",
+              "Value": "Present"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 17,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 4,
+        "y": 22
+      }
+    },
+    {
+      "title": "Enabled products",
+      "description": "Number of named products of Prism Central that are enabled. A product that Prism Central gives without a name is not counted.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(nutscope_prismcentral_product_enabled{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "id": 18,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 22
+      }
+    },
+    {
+      "title": "Products",
+      "description": "One row per named product of Prism Central: enabled or not, and the additional virtual CPUs and memory Prism Central is given for it. A product without a name is not shown. When Prism Central gives a name more than once, the product is enabled when one of the items is. An empty cell means Prism Central did not give that value, or gave different values for the same name.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (prism_central, product) (nutscope_prismcentral_product_enabled{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (prism_central, product) (nutscope_prismcentral_product_vcpus{pc=~\"$pc\"})",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (prism_central, product) (nutscope_prismcentral_product_memory_bytes{pc=~\"$pc\"})",
+          "refId": "C",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "prism_central": 0,
+              "product": 1,
+              "Value #A": 2,
+              "Value #B": 3,
+              "Value #C": 4
+            },
+            "renameByName": {
+              "prism_central": "Prism central",
+              "product": "Product",
+              "Value #A": "Enabled (1 yes, 0 no)",
+              "Value #B": "Additional vCPUs",
+              "Value #C": "Additional memory"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Additional memory"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 19,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 30
+      }
     }
   ]
 }

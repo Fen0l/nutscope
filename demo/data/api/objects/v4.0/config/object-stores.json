@@ -1,0 +1,141 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-0000000b5001",
+      "name": "store-01",
+      "description": "",
+      "creationTime": "2025-06-10T08:00:00Z",
+      "lastUpdateTime": "2026-01-20T09:30:00Z",
+      "deploymentVersion": "5.2",
+      "domain": "objects.example.com",
+      "clusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "hypervisorType": "AHV",
+      "numWorkerNodes": 3,
+      "totalCapacityGiB": 2000,
+      "state": "OBJECT_STORE_AVAILABLE",
+      "errorMessage": "",
+      "isHighPerfConfigEnabled": false,
+      "shouldUseMaxLbForHybridCluster": false,
+      "storageNetworkReference": "00000000-0000-4000-8000-0000000000f1",
+      "storageNetworkVip": {
+        "ipv4": {
+          "value": "192.0.2.10",
+          "prefixLength": 32
+        }
+      },
+      "storageNetworkDnsIp": {
+        "ipv4": {
+          "value": "192.0.2.11",
+          "prefixLength": 32
+        }
+      },
+      "publicNetworkReference": "00000000-0000-4000-8000-0000000000f1",
+      "publicNetworkIps": [
+        {
+          "ipv4": {
+            "value": "192.0.2.12",
+            "prefixLength": 32
+          }
+        },
+        {
+          "ipv4": {
+            "value": "192.0.2.13",
+            "prefixLength": 32
+          }
+        }
+      ],
+      "vip": {
+        "ipv4": {
+          "value": "192.0.2.14",
+          "prefixLength": 32
+        }
+      },
+      "dnsIp": {
+        "ipv4": {
+          "value": "192.0.2.15",
+          "prefixLength": 32
+        }
+      },
+      "certificateExtIds": [
+        "00000000-0000-4000-8000-0000000bc001"
+      ],
+      "bucketCount": 24,
+      "objectCount": 1840000,
+      "storageUsageBytes": 1342177280000,
+      "localUsageBytes": 1342177280000,
+      "licensingUsageBytes": 1342177280000,
+      "tieredUsageBytes": 0,
+      "tieredGarbageBytes": 0
+    },
+    {
+      "extId": "00000000-0000-4000-8000-0000000b5002",
+      "name": "store-backup",
+      "description": "",
+      "creationTime": "2025-06-10T08:00:00Z",
+      "lastUpdateTime": "2026-01-20T09:30:00Z",
+      "deploymentVersion": "5.2",
+      "domain": "objects.example.com",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "hypervisorType": "AHV",
+      "numWorkerNodes": 4,
+      "totalCapacityGiB": 5000,
+      "state": "OBJECT_STORE_AVAILABLE",
+      "errorMessage": "",
+      "isHighPerfConfigEnabled": false,
+      "shouldUseMaxLbForHybridCluster": false,
+      "storageNetworkReference": "00000000-0000-4000-8000-0000000000f1",
+      "storageNetworkVip": {
+        "ipv4": {
+          "value": "192.0.2.20",
+          "prefixLength": 32
+        }
+      },
+      "storageNetworkDnsIp": {
+        "ipv4": {
+          "value": "192.0.2.21",
+          "prefixLength": 32
+        }
+      },
+      "publicNetworkReference": "00000000-0000-4000-8000-0000000000f1",
+      "publicNetworkIps": [
+        {
+          "ipv4": {
+            "value": "192.0.2.22",
+            "prefixLength": 32
+          }
+        },
+        {
+          "ipv4": {
+            "value": "192.0.2.23",
+            "prefixLength": 32
+          }
+        }
+      ],
+      "vip": {
+        "ipv4": {
+          "value": "192.0.2.24",
+          "prefixLength": 32
+        }
+      },
+      "dnsIp": {
+        "ipv4": {
+          "value": "192.0.2.25",
+          "prefixLength": 32
+        }
+      },
+      "certificateExtIds": [
+        "00000000-0000-4000-8000-0000000bc002"
+      ],
+      "bucketCount": 6,
+      "objectCount": 412000,
+      "storageUsageBytes": 4187593113600,
+      "localUsageBytes": 4187593113600,
+      "licensingUsageBytes": 4187593113600,
+      "tieredUsageBytes": 0,
+      "tieredGarbageBytes": 0
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

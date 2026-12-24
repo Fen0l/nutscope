@@ -1,0 +1,134 @@
+{
+  "data": {
+    "diskUsagePpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 570000
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 570000
+      }
+    ],
+    "diskCapacityBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 1750000000000
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 1750000000000
+      }
+    ],
+    "diskNumIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 696
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 668
+      }
+    ],
+    "diskIoBandwidthkbps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 19488
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 18704
+      }
+    ],
+    "diskAvgIoLatencyMicrosec": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 374
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 385
+      }
+    ],
+    "diskFreeBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 752500000000
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 752500000000
+      }
+    ],
+    "diskUsageBytes": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 997500000000
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 997500000000
+      }
+    ],
+    "diskReadIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 417
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 400
+      }
+    ],
+    "diskWriteIops": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 279
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 267
+      }
+    ],
+    "diskReadIoBandwidthkbps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 11676
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 11200
+      }
+    ],
+    "diskWriteIoBandwidthkbps": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 7812
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 7476
+      }
+    ],
+    "diskReadIoPpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 600000
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 600000
+      }
+    ],
+    "diskWriteIoPpm": [
+      {
+        "timestamp": "2026-01-30T23:59:00Z",
+        "value": 400000
+      },
+      {
+        "timestamp": "2026-01-30T23:54:00Z",
+        "value": 400000
+      }
+    ]
+  }
+}

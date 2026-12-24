@@ -1,0 +1,46 @@
+{
+  "data": {
+    "isEnabled": true,
+    "traps": [
+      {
+        "extId": "00000000-0000-4000-8000-000000005a01",
+        "address": {
+          "ipv4": {
+            "value": "192.0.2.51",
+            "prefixLength": 32
+          }
+        },
+        "port": 162,
+        "protocol": "UDP",
+        "recieverName": "trap-01",
+        "shouldInform": false,
+        "version": "V3",
+        "username": "snmp-user-01"
+      },
+      {
+        "extId": "00000000-0000-4000-8000-000000005a02",
+        "address": {
+          "ipv4": {
+            "value": "192.0.2.52",
+            "prefixLength": 32
+          }
+        },
+        "port": 162,
+        "protocol": "UDP",
+        "recieverName": "trap-02",
+        "shouldInform": false,
+        "version": "V3",
+        "username": "snmp-user-01"
+      }
+    ],
+    "users": [
+      {
+        "extId": "00000000-0000-4000-8000-000000005b01",
+        "username": "snmp-user-01",
+        "authType": "SHA",
+        "privType": "AES"
+      }
+    ]
+  },
+  "metadata": {}
+}

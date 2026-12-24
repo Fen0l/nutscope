@@ -1,0 +1,184 @@
+{
+  "data": {
+    "objectCount": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "bucketCount": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "storageUsageBytes": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "getRequestsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 1.5
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 2.5
+      }
+    ],
+    "putRequestsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0.25
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0.5
+      }
+    ],
+    "headRequestsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 10.0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 12.5
+      }
+    ],
+    "deleteRequestsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0.125
+      }
+    ],
+    "postRequestsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "objectOperationsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 12.0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 15.5
+      }
+    ],
+    "getBucketOperationsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0.5
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0.25
+      }
+    ],
+    "listMultipartUploadsOperationsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "multipartUploadStartOperationsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "selectObjectContentOperationsPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "inboundBytesPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 40000.5
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 50000.5
+      }
+    ],
+    "outboundBytesPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 70000.25
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 80000.25
+      }
+    ],
+    "getRequestThroughputBytesPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 69000.5
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 79000.5
+      }
+    ],
+    "putRequestThroughputBytesPerSecond": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 40000.5
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 50000.5
+      }
+    ],
+    "getObjectTtfbMsecs": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 4.0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 2.5
+      }
+    ]
+  }
+}

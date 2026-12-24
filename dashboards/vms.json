@@ -2823,6 +2823,177 @@
         "x": 14,
         "y": 86
       }
+    },
+    {
+      "title": "VMs of each VM-VM anti-affinity policy per cluster",
+      "description": "Which clusters hold the VMs of each anti-affinity policy of Prism Central. The existing panel gives the compliant, non compliant and pending counts for the whole policy; this one says where the VMs are.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (policy, cluster) (nutscope_vms_vm_anti_affinity_policy_cluster_vms{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "policy": 0,
+              "cluster": 1,
+              "Value": 2
+            },
+            "renameByName": {
+              "policy": "Policy",
+              "cluster": "Cluster",
+              "Value": "VMs"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 29,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 93
+      }
+    },
+    {
+      "title": "VMs of each VM-host affinity policy per cluster",
+      "description": "Which clusters hold the VMs of each VM-host affinity policy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (policy, cluster) (nutscope_vms_host_affinity_policy_cluster_vms{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "policy": 0,
+              "cluster": 1,
+              "Value": 2
+            },
+            "renameByName": {
+              "policy": "Policy",
+              "cluster": "Cluster",
+              "Value": "VMs"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 30,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 93
+      }
+    },
+    {
+      "title": "VMs of each VM startup policy per cluster",
+      "description": "Which clusters hold the VMs of each VM startup policy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (policy, cluster) (nutscope_vms_startup_policy_cluster_vms{pc=~\"$pc\",cluster=~\"$cluster\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "policy": 0,
+              "cluster": 1,
+              "Value": 2
+            },
+            "renameByName": {
+              "policy": "Policy",
+              "cluster": "Cluster",
+              "Value": "VMs"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 31,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 101
+      }
     }
   ]
 }

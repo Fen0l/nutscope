@@ -1333,6 +1333,79 @@
         },
         "overrides": []
       }
+    },
+    {
+      "title": "Features the licences allow",
+      "description": "Number of features the licences of each cluster allow and do not allow. Scope PC is a feature of Prism Central, PE a feature of the cluster. An empty cell means Prism Central listed no feature of that kind for the cluster.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, scope) (nutscope_licensing_allowance_features{pc=~\"$pc\",cluster=~\"$cluster\",allowed=\"true\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (cluster, scope) (nutscope_licensing_allowance_features{pc=~\"$pc\",cluster=~\"$cluster\",allowed=\"false\"})",
+          "refId": "B",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "cluster": 0,
+              "scope": 1,
+              "Value #A": 2,
+              "Value #B": 3
+            },
+            "renameByName": {
+              "cluster": "Cluster",
+              "scope": "Scope",
+              "Value #A": "Allowed",
+              "Value #B": "Not allowed"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 15,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 34
+      }
     }
   ]
 }

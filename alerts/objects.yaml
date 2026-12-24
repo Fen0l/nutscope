@@ -1,0 +1,17 @@
+groups:
+  - name: nutscope-objects
+    rules:
+      - alert: NutanixObjectStoreFailed
+        expr: nutscope_objects_store_info{state=~"OBJECT_STORE_.*_FAILED"} == 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: >-
+            Object store {{ $labels.object_store }} on {{ $labels.cluster }} is in the
+            state {{ $labels.state }}
+          description: >-
+            Prism Central reports a failed deployment, operation, certificate creation
+            or deletion for this object store. It may not answer S3 requests. Open
+            Objects in Prism Central and retry or correct the operation. The duration
+            is a starting point.

@@ -18,6 +18,8 @@ FAILED = "status eq Prism.Config.TaskStatus'FAILED'"
 OPEN_STATUSES = ("RUNNING", "QUEUED")
 FAILED_WINDOW = timedelta(hours=24)
 
+ENABLEMENT = {"ENABLED": 1, "DISABLED": 0}
+
 NOT_SEEN = "Built from the specification, not yet seen in an answer."
 
 Now = Callable[[], datetime]
@@ -29,6 +31,14 @@ def utc_now() -> datetime:
 
 def backup_targets_path(domain_manager_ext_id: str) -> str:
     return f"/api/prism/v4.2/management/domain-managers/{domain_manager_ext_id}/backup-targets"
+
+
+def products_path(domain_manager_ext_id: str) -> str:
+    return f"/api/prism/v4.2/management/domain-managers/{domain_manager_ext_id}/products"
+
+
+def registrations_path(domain_manager_ext_id: str) -> str:
+    return f"/api/prism/v4.2/management/domain-managers/{domain_manager_ext_id}/registrations"
 
 
 def name_of(manager: dict) -> str:
@@ -164,6 +174,112 @@ def target_labels(target: dict, names: Names) -> list[str]:
     cluster = location.get("config") or {}
     ext_id = str(cluster.get("extId") or "")
     return [str(cluster.get("name") or names.get(ext_id, ext_id)), "cluster"]
+
+
+# The list of domain managers, shared within one refresh, then one request per domain manager.
+def collect_products(client: Client, names: Names) -> list[Metric]:
+    products_of = {
+        name_of(manager): client.read_list(products_path(manager["extId"]))
+        for manager in client.read_list(DOMAIN_MANAGERS)
+        if "extId" in manager
+    }
+    return product_metrics(products_of)
+
+
+def product_metrics(products_of: dict[str, list[dict]]) -> list[Metric]:
+    source = "Source: prism domain-managers products"
+    labels = ["prism_central", "product"]
+    same_name = "A product without a name is not shown. Items that share a name are one product."
+    enabled = GaugeMetricFamily(
+        "nutscope_prismcentral_product_enabled",
+        "1 when this product of Prism Central is enabled, 0 when it is disabled. No "
+        "series for another state. product is the name as Prism Central writes it, such "
+        f"as FLOW_NETWORK_SECURITY. {same_name} It is enabled when one of them is. "
+        f"{source}, name and enablementState.",
+        labels=labels,
+    )
+    vcpus = GaugeMetricFamily(
+        "nutscope_prismcentral_product_vcpus",
+        "Number of additional virtual CPUs that Prism Central is given for this product. "
+        f"{same_name} No series when they give different values. "
+        f"{source}, resourceSpec.cpuCount.",
+        labels=labels,
+    )
+    memory = GaugeMetricFamily(
+        "nutscope_prismcentral_product_memory_bytes",
+        "Additional memory that Prism Central is given for this product, in bytes. "
+        f"{same_name} No series when they give different values. "
+        f"{source}, resourceSpec.memorySizeBytes.",
+        labels=labels,
+    )
+    for prism_central in sorted(products_of):
+        named: dict[str, list[dict]] = {}
+        for product in products_of[prism_central]:
+            if product.get("name"):
+                named.setdefault(str(product["name"]), []).append(product)
+        for name in sorted(named):
+            key = [prism_central, name]
+            states = {p.get("enablementState") for p in named[name]} & set(ENABLEMENT)
+            if states:
+                enabled.add_metric(key, max(ENABLEMENT[state] for state in states))
+            cpu_counts = values_of(named[name], "cpuCount")
+            if len(cpu_counts) == 1:
+                vcpus.add_metric(key, cpu_counts.pop())
+            sizes = values_of(named[name], "memorySizeBytes")
+            if len(sizes) == 1:
+                memory.add_metric(key, sizes.pop())
+    return [enabled, vcpus, memory]
+
+
+def values_of(products: list[dict], field: str) -> set:
+    specs = [product.get("resourceSpec") or {} for product in products]
+    return {spec[field] for spec in specs if field in spec}
+
+
+# The list of domain managers, shared within one refresh, then one request per domain manager.
+def collect_registrations(client: Client, names: Names) -> list[Metric]:
+    registrations_of = {
+        name_of(manager): client.read_list(registrations_path(manager["extId"]))
+        for manager in client.read_list(DOMAIN_MANAGERS)
+        if "extId" in manager
+    }
+    return registration_metrics(registrations_of, names)
+
+
+def registration_metrics(registrations_of: dict[str, list[dict]], names: Names) -> list[Metric]:
+    count = GaugeMetricFamily(
+        "nutscope_prismcentral_registrations",
+        "Number of clusters registered with Prism Central that have this name, type, "
+        "version and connectivity status. 1 unless two registrations share all four. remote is "
+        "the name "
+        "of the registered cluster, remote_type is AOS for a cluster and DOMAIN_MANAGER "
+        "for another Prism Central. connectivity_status is written as Prism Central "
+        "gives it: the specification lists CONNECTED, DISCONNECTED and PENDING, and Prism "
+        "Central also answers a value outside that list. "
+        "Source: prism domain-managers registrations, remoteClusterDetails.name, "
+        "remoteClusterDetails.clusterType, remoteClusterDetails.clusterVersion and "
+        "connectivityStatus.",
+        labels=["prism_central", "remote", "remote_type", "version", "connectivity_status"],
+    )
+    for prism_central in sorted(registrations_of):
+        counts = Counter(
+            registration_labels(registration, names)
+            for registration in registrations_of[prism_central]
+        )
+        for labels in sorted(counts):
+            count.add_metric([prism_central, *labels], counts[labels])
+    return [count]
+
+
+def registration_labels(registration: dict, names: Names) -> tuple[str, str, str, str]:
+    remote = registration.get("remoteClusterDetails") or {}
+    ext_id = str(registration.get("remoteClusterExtId") or "")
+    return (
+        str(remote.get("name") or names.get(ext_id, "")),
+        str(remote.get("clusterType") or ""),
+        str(remote.get("clusterVersion") or ""),
+        str(registration.get("connectivityStatus") or ""),
+    )
 
 
 def with_status(status: str) -> str:

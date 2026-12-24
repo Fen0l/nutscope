@@ -1,0 +1,145 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000c14",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b02",
+      "vpcReference": "00000000-0000-4000-8000-000000000802",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.32"
+          },
+          "prefixLength": 28
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "vpc-test-app"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "vpc-test-app"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c15",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b02",
+      "vpcReference": "00000000-0000-4000-8000-000000000802",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.96"
+          },
+          "prefixLength": 28
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "vpc-test-data"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "vpc-test-data"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c16",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b02",
+      "vpcReference": "00000000-0000-4000-8000-000000000802",
+      "routeType": "STATIC",
+      "priority": 32768,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.224"
+          },
+          "prefixLength": 27
+        }
+      },
+      "nexthop": {
+        "nexthopType": "EXTERNAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+        "nexthopName": "external-01",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.254",
+            "prefixLength": 32
+          }
+        }
+      },
+      "nexthops": [
+        {
+          "nexthopType": "EXTERNAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+          "nexthopName": "external-01",
+          "nexthopIpAddress": {
+            "ipv4": {
+              "value": "192.0.2.254",
+              "prefixLength": 32
+            }
+          }
+        }
+      ],
+      "isActive": true,
+      "name": "route-outside"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c17",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b02",
+      "vpcReference": "00000000-0000-4000-8000-000000000802",
+      "routeType": "STATIC",
+      "priority": 32768,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.192"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "EXTERNAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+        "nexthopName": "external-01",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.253",
+            "prefixLength": 32
+          }
+        }
+      },
+      "nexthops": [
+        {
+          "nexthopType": "EXTERNAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+          "nexthopName": "external-01",
+          "nexthopIpAddress": {
+            "ipv4": {
+              "value": "192.0.2.253",
+              "prefixLength": 32
+            }
+          }
+        }
+      ],
+      "isActive": false,
+      "name": "route-partners"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

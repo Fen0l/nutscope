@@ -1,0 +1,99 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000d01",
+      "name": "addresses-web",
+      "description": "Example address group",
+      "ipv4Addresses": [
+        {
+          "value": "192.0.2.0",
+          "prefixLength": 28
+        }
+      ],
+      "createdBy": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z",
+      "policyReferences": [
+        "00000000-0000-4000-8000-000000000701"
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000d02",
+      "name": "addresses-backup",
+      "description": "Example address group",
+      "ipv4Addresses": [
+        {
+          "value": "192.0.2.16",
+          "prefixLength": 28
+        },
+        {
+          "value": "192.0.2.40",
+          "prefixLength": 32
+        }
+      ],
+      "createdBy": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z",
+      "policyReferences": [
+        "00000000-0000-4000-8000-000000000701",
+        "00000000-0000-4000-8000-000000000702"
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000d03",
+      "name": "addresses-old",
+      "description": "Example address group",
+      "ipv4Addresses": [
+        {
+          "value": "192.0.2.64",
+          "prefixLength": 26
+        }
+      ],
+      "createdBy": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000d04",
+      "name": "addresses-partners",
+      "description": "Example address group",
+      "ipv4Addresses": [
+        {
+          "value": "192.0.2.128",
+          "prefixLength": 25
+        }
+      ],
+      "createdBy": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z",
+      "policyReferences": [
+        "00000000-0000-4000-8000-000000000703"
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000d05",
+      "name": "addresses-branch",
+      "description": "Example address group",
+      "ipv4Addresses": [
+        {
+          "value": "192.0.2.96",
+          "prefixLength": 27
+        }
+      ],
+      "createdBy": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z",
+      "policyReferences": [
+        "00000000-0000-4000-8000-000000000704"
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

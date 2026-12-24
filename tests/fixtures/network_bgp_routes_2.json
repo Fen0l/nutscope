@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-0000000005d4",
+      "bgpSessionReference": "00000000-0000-4000-8000-0000000005a2",
+      "bgpRouteType": "ADVERTISED",
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.0"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "IP_ADDRESS",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.252",
+            "prefixLength": 32
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

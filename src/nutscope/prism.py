@@ -1,5 +1,6 @@
 import base64
 import json
+import re
 import ssl
 import time
 import urllib.error
@@ -12,6 +13,7 @@ PAUSE_SECONDS = 1.0
 TIMEOUT_SECONDS = 30
 PAGE_SIZE = 100
 MAX_PAGES = 200
+SESSION_COOKIE = re.compile(r"NTNX_SESSION_ID=[^;,\s]+")
 
 
 class CredentialRejected(Exception):
@@ -66,6 +68,7 @@ class Client:
         self._send = send or https_sender()
         self._sleep = sleep
         self._has_sent = False
+        self._session = ""
         self.sent = 0
 
     def get(self, path: str) -> Reply:
@@ -74,12 +77,28 @@ class Client:
         if self._has_sent:
             self._sleep(PAUSE_SECONDS)
         self._has_sent = True
-        self.sent += 1
 
-        reply = self._send(self.request(path))
+        with_session = bool(self._session)
+        reply = self.send(path)
+        if reply.status == 401 and with_session:
+            # The session ended, the credential was not refused: present it once.
+            self._session = ""
+            self._sleep(PAUSE_SECONDS)
+            reply = self.send(path)
         if reply.status == 401:
             self.rejected = True
             raise CredentialRejected("Prism Central answered 401")
+        return reply
+
+    # Prism Central writes an audit entry each time a credential signs in. The session it
+    # hands out is sent in place of the credential, so one entry is written, not one per
+    # request.
+    def send(self, path: str) -> Reply:
+        self.sent += 1
+        reply = self._send(self.request(path))
+        session = SESSION_COOKIE.search(reply.headers.get("set-cookie", ""))
+        if session and reply.status == 200:
+            self._session = session.group()
         return reply
 
     def read_one(self, path: str) -> dict:
@@ -121,7 +140,8 @@ class Client:
         raise RequestFailed(f"{path} has more than {MAX_PAGES} pages")
 
     def request(self, path: str) -> urllib.request.Request:
-        headers = {"Accept": "application/json"} | self._credential
+        signed = {"Cookie": self._session} if self._session else self._credential
+        headers = {"Accept": "application/json"} | signed
         return urllib.request.Request(self.base_url + path, headers=headers, method="GET")
 
 
@@ -154,6 +174,9 @@ def https_sender(ca_file: str | None = None, insecure: bool = False) -> Send:
         except urllib.error.HTTPError as error:
             status, headers, body = error.code, error.headers, error.read()
         lower_case = {name.lower(): value for name, value in headers.items()}
+        cookies = headers.get_all("Set-Cookie")
+        if cookies:
+            lower_case["set-cookie"] = ", ".join(cookies)
         return Reply(status, lower_case, body, time.monotonic() - started)
 
     return send

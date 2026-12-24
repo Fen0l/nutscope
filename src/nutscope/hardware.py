@@ -1,9 +1,11 @@
+import urllib.parse
 from collections import Counter
+from datetime import datetime, timedelta
 
 from prometheus_client import Metric
 from prometheus_client.core import GaugeMetricFamily
 
-from nutscope.capacity import host_labels
+from nutscope.capacity import Now, host_labels, newest_value, utc_now
 from nutscope.clusters import Names, cluster_labels
 from nutscope.prism import Client
 
@@ -15,6 +17,51 @@ LABELS = ["cluster", "cluster_ext_id"]
 DISK_LABELS = [*LABELS, "host", "disk", "serial_number"]
 NIC_LABELS = [*LABELS, "host", "nic"]
 HOST_LABELS = [*LABELS, "host"]
+DISK_STAT_LABELS = [*LABELS, "host", "disk"]
+
+DISK_STATS_WINDOW = timedelta(minutes=30)
+DISK_STATS_SAMPLING_SECONDS = 300
+MAX_DISKS_WITH_STATISTICS = 50
+
+DISK_STATISTICS = {
+    "capacity_bytes": ("diskCapacityBytes", 1, 1, "Storage capacity of the disk", "in bytes", ""),
+    "usage_bytes": ("diskUsageBytes", 1, 1, "Storage in use on the disk", "in bytes", ""),
+    "free_bytes": ("diskFreeBytes", 1, 1, "Free storage of the disk", "in bytes", ""),
+    "usage_ratio": (
+        "diskUsagePpm",
+        1,
+        1000000,
+        "Disk space used, as a share between 0 and 1",
+        "in parts per million, divided by 1000000",
+        "The specification does not say of which total.",
+    ),
+    "iops": ("diskNumIops", 1, 1, "I/O operations of the disk per second", "per second", ""),
+    "read_iops": ("diskReadIops", 1, 1, "Read operations of the disk per second", "per second", ""),
+    "write_iops": (
+        "diskWriteIops",
+        1,
+        1,
+        "Write operations of the disk per second",
+        "per second",
+        "",
+    ),
+    "io_latency_seconds": (
+        "diskAvgIoLatencyMicrosec",
+        1,
+        1000000,
+        "Average I/O latency of the disk, in seconds",
+        "in microseconds, divided by 1000000",
+        "The unit comes from the name of the field, the specification states none.",
+    ),
+    "io_throughput_bytes_per_second": (
+        "diskIoBandwidthkbps",
+        1000,
+        1,
+        "I/O throughput of the disk, in bytes per second",
+        "in kB per second, multiplied by 1000",
+        "kB is taken as 1000 bytes.",
+    ),
+}
 
 LINK_UP = {"1": 1, "0": 0}
 
@@ -82,6 +129,57 @@ def disk_labels(disk: dict, names: Names) -> list[str]:
     name = serial_number if slot is None else str(slot)
     cluster_ext_id = str(disk.get("clusterExtId", ""))
     return [*cluster_labels(names, cluster_ext_id), host, name, serial_number]
+
+
+def disk_stats_path(ext_id: str) -> str:
+    return f"/api/clustermgmt/v4.2/stats/disks/{ext_id}"
+
+
+def disk_stats_query(now: datetime) -> str:
+    start = urllib.parse.quote((now - DISK_STATS_WINDOW).isoformat(timespec="seconds"))
+    end = urllib.parse.quote(now.isoformat(timespec="seconds"))
+    interval = DISK_STATS_SAMPLING_SECONDS
+    return f"?$startTime={start}&$endTime={end}&$samplingInterval={interval}&$statType=AVG"
+
+
+def has_a_name(disk: dict) -> bool:
+    return "extId" in disk and bool(disk.get("hostName")) and disk.get("location") is not None
+
+
+def collect_disk_stats(client: Client, names: Names, now: Now = utc_now) -> list[Metric]:
+    disks = [disk for disk in client.read_list(DISKS) if has_a_name(disk)]
+    if len(disks) > MAX_DISKS_WITH_STATISTICS:
+        return disk_stat_metrics([])
+    query = disk_stats_query(now())
+    answers = []
+    for disk in disks:
+        labels = disk_labels(disk, names)[:-1]
+        answers.append((labels, client.read_one(disk_stats_path(disk["extId"]) + query)))
+    return disk_stat_metrics(answers)
+
+
+def disk_stat_metrics(answers: list[tuple[list[str], dict]]) -> list[Metric]:
+    metrics: list[Metric] = []
+    minutes = DISK_STATS_WINDOW.seconds // 60
+    sample = DISK_STATS_SAMPLING_SECONDS // 60
+    for end, (field, multiply, divide, what, unit, remark) in DISK_STATISTICS.items():
+        metric = GaugeMetricFamily(
+            f"nutscope_hardware_disk_{end}",
+            f"{what}, average of the newest {sample} minute sample of the last {minutes} "
+            "minutes. disk is the slot of the disk in its host. A disk without a slot or "
+            "without a host name gives no series. One request per disk, bounded by the "
+            "disks list: with more than "
+            f"{MAX_DISKS_WITH_STATISTICS} such disks no statistics are asked and there is "
+            f"no series. Source: clustermgmt disk statistics, {field}, {unit}."
+            + (f" {remark}" if remark else ""),
+            labels=DISK_STAT_LABELS,
+        )
+        for label_values, answer in answers:
+            value = newest_value(answer.get(field))
+            if value is not None:
+                metric.add_metric(label_values, value * multiply / divide)
+        metrics.append(metric)
+    return metrics
 
 
 def yes_or_no(value: bool | None) -> str:

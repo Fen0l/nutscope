@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000f401",
+      "hostAddress": {
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "ptrRecord": {
+        "ipv4": {
+          "value": "192.0.2.51",
+          "prefixLength": 32
+        },
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "isVerified": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f402",
+      "hostAddress": {
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "ptrRecord": {
+        "ipv4": {
+          "value": "192.0.2.52",
+          "prefixLength": 32
+        },
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "isVerified": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f403",
+      "hostAddress": {
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "ptrRecord": {
+        "ipv4": {
+          "value": "192.0.2.53",
+          "prefixLength": 32
+        },
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "isVerified": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f404",
+      "hostAddress": {
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "ptrRecord": {
+        "ipv4": {
+          "value": "192.0.2.54",
+          "prefixLength": 32
+        },
+        "fqdn": {
+          "value": "files-01.example.com"
+        }
+      },
+      "isVerified": false
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

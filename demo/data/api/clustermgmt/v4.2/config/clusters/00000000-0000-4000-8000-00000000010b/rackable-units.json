@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000005d04",
+      "id": 31,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-3000",
+      "serial": "EXBB05104",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 4,
+          "uuid": "00000000-0000-4000-8000-0000000000c4"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005d05",
+      "id": 32,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-3000",
+      "serial": "EXBB05105",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 5,
+          "uuid": "00000000-0000-4000-8000-0000000000c5"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005d06",
+      "id": 33,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-3000",
+      "serial": "EXBB05106",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 6,
+          "uuid": "00000000-0000-4000-8000-0000000000c6"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005d07",
+      "id": 34,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-3000",
+      "serial": "EXBB05107",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 7,
+          "uuid": "00000000-0000-4000-8000-0000000000c7"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

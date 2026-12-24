@@ -419,11 +419,9 @@ def collect_vm_host_affinity_policies(client: Client, names: Names) -> list[Metr
         "Source: vmm ahv/policies/vm-host-affinity-policies, numHosts, with name.",
         labels=["policy"],
     )
-    for policy in policies:
+    for policy_name, policy in zip(policy_names(policies), policies, strict=True):
         if policy.get("numHosts") is not None:
-            hosts.add_metric(
-                [str(policy.get("name") or policy.get("extId", ""))], policy["numHosts"]
-            )
+            hosts.add_metric([policy_name], policy["numHosts"])
     return [
         affinity_policy_vms(
             "nutscope_vms_host_affinity_policy_vms",
@@ -453,11 +451,10 @@ def collect_vm_startup_policies(client: Client, names: Names) -> list[Metric]:
         "numDependencyConflicts and numStartConditionConflicts, with name.",
         labels=["policy", "type"],
     )
-    for policy in policies:
+    for policy_name, policy in zip(policy_names(policies), policies, strict=True):
         for kind, field in STARTUP_CONFLICTS.items():
             if policy.get(field) is not None:
-                name = str(policy.get("name") or policy.get("extId", ""))
-                conflicts.add_metric([name, kind], policy[field])
+                conflicts.add_metric([policy_name, kind], policy[field])
     return [
         affinity_policy_vms(
             "nutscope_vms_startup_policy_vms",
@@ -494,11 +491,80 @@ AFFINITY_STATES = {
 }
 
 
+def policy_names(policies: list[dict]) -> list[str]:
+    names = [str(policy.get("name") or policy.get("extId", "")) for policy in policies]
+    used = Counter(names)
+    return [
+        f"{name} {policy.get('extId', '')}" if used[name] > 1 else name
+        for name, policy in zip(names, policies, strict=True)
+    ]
+
+
 def affinity_policy_vms(name: str, documentation: str, policies: list[dict]) -> Metric:
     metric = GaugeMetricFamily(name, documentation, labels=["policy", "state"])
-    for policy in policies:
-        policy_name = str(policy.get("name") or policy.get("extId", ""))
+    for policy_name, policy in zip(policy_names(policies), policies, strict=True):
         for state, field in AFFINITY_STATES.items():
             if policy.get(field) is not None:
                 metric.add_metric([policy_name, state], policy[field])
     return metric
+
+
+# One request for the list of policies, then one per policy and one more per further 100 VMs
+# of the policy. The endpoint has no filter, so every VM of the policy is read.
+def collect_vm_anti_affinity_policy_clusters(client: Client, names: Names) -> list[Metric]:
+    return [
+        policy_cluster_vms(
+            "nutscope_vms_vm_anti_affinity_policy_cluster_vms",
+            "VM-VM anti-affinity policy",
+            VM_ANTI_AFFINITY_POLICIES,
+            client,
+            names,
+        )
+    ]
+
+
+def collect_vm_host_affinity_policy_clusters(client: Client, names: Names) -> list[Metric]:
+    return [
+        policy_cluster_vms(
+            "nutscope_vms_host_affinity_policy_cluster_vms",
+            "VM-host affinity policy",
+            VM_HOST_AFFINITY_POLICIES,
+            client,
+            names,
+        )
+    ]
+
+
+def collect_vm_startup_policy_clusters(client: Client, names: Names) -> list[Metric]:
+    return [
+        policy_cluster_vms(
+            "nutscope_vms_startup_policy_cluster_vms",
+            "VM startup policy",
+            VM_STARTUP_POLICIES,
+            client,
+            names,
+        )
+    ]
+
+
+def policy_cluster_vms(
+    name: str, kind: str, policies_path: str, client: Client, names: Names
+) -> Metric:
+    documentation = (
+        f"Number of VMs of this {kind} of Prism Central that are on this cluster. "
+        "A policy without VMs gives no series. A VM whose answer lacks cluster is counted "
+        "with empty cluster labels. A name used by several policies is followed by the "
+        "identifier of the policy. "
+        f"Source: vmm {policies_path.removeprefix('/api/vmm/v4.2/')}/{{extId}}/"
+        "vm-compliance-states, number of items per cluster.extId."
+    )
+    policies = client.read_list(policies_path)
+    counts: Counter = Counter()
+    for policy_name, policy in zip(policy_names(policies), policies, strict=True):
+        if not policy.get("extId"):
+            continue
+        states = client.read_list(f"{policies_path}/{policy['extId']}/vm-compliance-states")
+        for state in states:
+            cluster_ext_id = str((state.get("cluster") or {}).get("extId", ""))
+            counts[(*cluster_labels(names, cluster_ext_id), policy_name)] += 1
+    return counted(name, documentation, [*CLUSTER, "policy"], counts)

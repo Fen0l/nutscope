@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000c18",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b03",
+      "vpcReference": "00000000-0000-4000-8000-000000000803",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.48"
+          },
+          "prefixLength": 28
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "vpc-lab-app"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "vpc-lab-app"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c19",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b03",
+      "vpcReference": "00000000-0000-4000-8000-000000000803",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.112"
+          },
+          "prefixLength": 28
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "vpc-lab-data"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "vpc-lab-data"
+        }
+      ],
+      "isActive": true
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

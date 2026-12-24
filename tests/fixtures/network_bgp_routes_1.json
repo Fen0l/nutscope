@@ -1,0 +1,73 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-0000000005d1",
+      "bgpSessionReference": "00000000-0000-4000-8000-0000000005a1",
+      "bgpRouteType": "ADVERTISED",
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.0"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "IP_ADDRESS",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.250",
+            "prefixLength": 32
+          }
+        }
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-0000000005d2",
+      "bgpSessionReference": "00000000-0000-4000-8000-0000000005a1",
+      "bgpRouteType": "ADVERTISED",
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.64"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "IP_ADDRESS",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.250",
+            "prefixLength": 32
+          }
+        }
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-0000000005d3",
+      "bgpSessionReference": "00000000-0000-4000-8000-0000000005a1",
+      "bgpRouteType": "RECEIVED",
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.128"
+          },
+          "prefixLength": 25
+        }
+      },
+      "nexthop": {
+        "nexthopType": "IP_ADDRESS",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.251",
+            "prefixLength": 32
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

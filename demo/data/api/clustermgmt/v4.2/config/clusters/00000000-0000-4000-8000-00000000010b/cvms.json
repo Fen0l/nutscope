@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000005e04",
+      "name": "cvm-04",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c4",
+      "hypervisorType": "AHV",
+      "ipAddress": {
+        "ipv4": {
+          "value": "192.0.2.24"
+        }
+      },
+      "memorySizeBytes": 68719476736,
+      "numVcpus": 16
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005e05",
+      "name": "cvm-05",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c5",
+      "hypervisorType": "AHV",
+      "ipAddress": {
+        "ipv4": {
+          "value": "192.0.2.25"
+        }
+      },
+      "memorySizeBytes": 68719476736,
+      "numVcpus": 16
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005e06",
+      "name": "cvm-06",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c6",
+      "hypervisorType": "AHV",
+      "ipAddress": {
+        "ipv4": {
+          "value": "192.0.2.26"
+        }
+      },
+      "memorySizeBytes": 68719476736,
+      "numVcpus": 16
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005e07",
+      "name": "cvm-07",
+      "clusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "nodeExtId": "00000000-0000-4000-8000-0000000000c7",
+      "hypervisorType": "AHV",
+      "ipAddress": {
+        "ipv4": {
+          "value": "192.0.2.27"
+        }
+      },
+      "memorySizeBytes": 68719476736,
+      "numVcpus": 16
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

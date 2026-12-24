@@ -23,6 +23,8 @@ EMAIL_CONFIG = "/api/monitoring/v4.2/serviceability/alerts/email-config"
 EMAIL_SOURCE = "Source: monitoring alerts email-config"
 STATUSES = "status is SUCCESS, FAILED, RETRYING or DISABLED"
 
+USER_POLICIES = "/api/monitoring/v4.2/serviceability/alerts/user-defined-policies"
+
 
 def collect_alerts(client: Client, names: Names) -> list[Metric]:
     return alert_metrics(client.read_list(ALERTS, filter=UNRESOLVED), names)
@@ -202,3 +204,29 @@ def email_config_metrics(config: dict) -> list[Metric]:
     if connection_status.get("status") is not None:
         tunnel.add_metric([str(connection_status["status"])], 1)
     return [enabled, digest, transport, tunnel, transmitted]
+
+
+def collect_user_defined_policies(client: Client, names: Names) -> list[Metric]:
+    return user_defined_policy_metrics(client.read_list(USER_POLICIES))
+
+
+def user_defined_policy_metrics(policies: list[dict]) -> list[Metric]:
+    counts: Counter = Counter()
+    for policy in policies:
+        if policy.get("entityType") is None or policy.get("isEnabled") is None:
+            continue
+        enabled = "true" if policy["isEnabled"] else "false"
+        counts[(str(policy["entityType"]), enabled)] += 1
+
+    metric = GaugeMetricFamily(
+        "nutscope_monitoring_user_defined_alert_policies",
+        "Number of alert policies that a user created in Prism Central for this kind of "
+        "entity. entity_type is written as Prism Central returns it. The specification "
+        "names VM, node and cluster. enabled is true when the policy is enabled. A policy "
+        "whose answer lacks one of the two fields is not counted. Source: monitoring "
+        "alerts user-defined-policies, entityType and isEnabled.",
+        labels=["entity_type", "enabled"],
+    )
+    for key in sorted(counts):
+        metric.add_metric(key, counts[key])
+    return [metric]

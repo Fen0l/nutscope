@@ -43,6 +43,11 @@ Coverage: [docs/coverage.md](docs/coverage.md).
 You need the address of Prism Central and a read-only account with the Prism Viewer and
 Security Viewer roles. The credential is an API key, or a user name and a password.
 
+The credential is sent once. After that nutscope uses the session that Prism Central
+opens, so Prism Central does not write an audit entry for every request. With these two
+roles the list of object stores comes back empty: the role that shows them is not found
+yet.
+
 ### Kubernetes
 
 ```sh
@@ -173,9 +178,6 @@ Releasing: [docs/releasing.md](docs/releasing.md).
 
 ## TODO
 
-- Objects collector.
-- User name and password login is untested against a real Prism Central. Only the API
-  key is.
 - Register port 10065 on the Prometheus default port list.
 
 ## Licence

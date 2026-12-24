@@ -1481,6 +1481,115 @@
         },
         "overrides": []
       }
+    },
+    {
+      "title": "User-defined alert policies",
+      "description": "Alert policies that someone created in Prism Central, per kind of entity, enabled or not. Empty when no such policy exists.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "table",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (entity_type, enabled) (nutscope_monitoring_user_defined_alert_policies{pc=~\"$pc\"})",
+          "refId": "A",
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "entity_type": 0,
+              "enabled": 1,
+              "Value": 2
+            },
+            "renameByName": {
+              "entity_type": "Entity type",
+              "enabled": "Enabled",
+              "Value": "Policies"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 19,
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 37
+      }
+    },
+    {
+      "title": "User-defined alert policies not enabled",
+      "description": "Alert policies created by a user that Prism Central reports as not enabled. Empty when there is none.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_monitoring_user_defined_alert_policies{pc=~\"$pc\",enabled=\"false\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"monitoring_user_defined_policies\"}) == 1)",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "id": 20,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 37
+      }
     }
   ]
 }

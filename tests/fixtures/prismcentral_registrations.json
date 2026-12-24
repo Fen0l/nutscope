@@ -1,0 +1,122 @@
+{
+  "data": [
+    {
+      "remoteClusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "remoteClusterDetails": {
+        "name": "cluster-a",
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.20"
+          },
+          "fqdn": {
+            "value": "cluster-a.example.com"
+          }
+        },
+        "nodeIpAddresses": [
+          {
+            "ipv4": {
+              "value": "192.0.2.21"
+            }
+          },
+          {
+            "ipv4": {
+              "value": "192.0.2.22"
+            }
+          },
+          {
+            "ipv4": {
+              "value": "192.0.2.23"
+            }
+          }
+        ],
+        "clusterType": "AOS",
+        "clusterVersion": "7.5"
+      },
+      "connectivityStatus": "CONNECTED"
+    },
+    {
+      "remoteClusterExtId": "00000000-0000-4000-8000-00000000010b",
+      "remoteClusterDetails": {
+        "name": "cluster-b",
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.30"
+          }
+        },
+        "nodeIpAddresses": [
+          {
+            "ipv4": {
+              "value": "192.0.2.31"
+            }
+          }
+        ],
+        "clusterType": "AOS",
+        "clusterVersion": "7.3.1"
+      },
+      "connectivityStatus": "DISCONNECTED"
+    },
+    {
+      "remoteClusterExtId": "00000000-0000-4000-8000-0000000000b9",
+      "remoteClusterDetails": {
+        "name": "prism-central-2",
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.40"
+          }
+        },
+        "nodeIpAddresses": [
+          {
+            "ipv4": {
+              "value": "192.0.2.41"
+            }
+          }
+        ],
+        "clusterType": "DOMAIN_MANAGER",
+        "clusterVersion": "pc.7.5"
+      },
+      "connectivityStatus": "PENDING"
+    },
+    {
+      "remoteClusterExtId": "00000000-0000-4000-8000-00000000000a",
+      "remoteClusterDetails": {
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.50"
+          }
+        },
+        "nodeIpAddresses": [
+          {
+            "ipv4": {
+              "value": "192.0.2.51"
+            }
+          }
+        ],
+        "clusterType": "AOS",
+        "clusterVersion": "7.5"
+      },
+      "connectivityStatus": "CONNECTED"
+    },
+    {
+      "remoteClusterExtId": "00000000-0000-4000-8000-0000000000fa",
+      "remoteClusterDetails": {
+        "externalAddress": {
+          "ipv4": {
+            "value": "192.0.2.60"
+          }
+        },
+        "nodeIpAddresses": [
+          {
+            "ipv4": {
+              "value": "192.0.2.61"
+            }
+          }
+        ],
+        "clusterType": "AOS",
+        "clusterVersion": "7.5"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

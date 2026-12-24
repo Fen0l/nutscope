@@ -1,0 +1,43 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000f301",
+      "name": "audit-01",
+      "description": "Example partner server",
+      "partnerType": "NOTIFICATION",
+      "vendorName": "example-audit",
+      "vendorProperties": {
+        "address": {
+          "ipv4": {
+            "value": "192.0.2.41",
+            "prefixLength": 32
+          }
+        },
+        "port": 9092,
+        "serverType": "PRIMARY",
+        "connectionStatus": "OK"
+      }
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f302",
+      "name": "backup-01",
+      "description": "Example partner server",
+      "partnerType": "BACKUP",
+      "vendorName": "example-backup",
+      "vendorProperties": {
+        "address": {
+          "ipv4": {
+            "value": "192.0.2.42",
+            "prefixLength": 32
+          }
+        },
+        "port": 9440,
+        "serverType": "PRIMARY",
+        "connectionStatus": "NOT_TESTED"
+      }
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 2
+  }
+}

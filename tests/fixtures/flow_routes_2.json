@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000c06",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b02",
+      "vpcReference": "00000000-0000-4000-8000-000000000804",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.0"
+          },
+          "prefixLength": 28
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "subnet-example-transit"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "subnet-example-transit"
+        }
+      ],
+      "isActive": true
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

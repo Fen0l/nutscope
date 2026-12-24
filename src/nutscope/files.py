@@ -20,6 +20,18 @@ def mount_targets_path(ext_id: str) -> str:
     return f"{FILE_SERVERS}/{ext_id}/mount-targets"
 
 
+def snapshot_schedules_path(ext_id: str) -> str:
+    return f"{FILE_SERVERS}/{ext_id}/snapshot-schedules"
+
+
+def partner_servers_path(ext_id: str) -> str:
+    return f"{FILE_SERVERS}/{ext_id}/partner-servers"
+
+
+def dns_records_path(ext_id: str) -> str:
+    return f"{FILE_SERVERS}/{ext_id}/dns-records"
+
+
 def stats_path(ext_id: str) -> str:
     return f"/api/files/v4.0/stats/file-servers/{ext_id}"
 
@@ -117,3 +129,87 @@ def file_server_metrics(
             if value is not None:
                 statistics[metric_name].add_metric([name], value * factor)
     return [info, count, size, *statistics.values()]
+
+
+# The list of file servers, shared with collect_file_servers within one refresh, then three
+# requests per file server: its snapshot schedules, its partner servers and its DNS records.
+# File servers are deployed one by one by an administrator, which keeps their list short.
+# Each of the three is a list read by pages of 100: one request unless it holds more.
+def collect_file_server_settings(client: Client, names: Names) -> list[Metric]:
+    try:
+        servers = client.read_list(FILE_SERVERS)
+    except RequestFailed as error:
+        if error.status != NOT_AVAILABLE:
+            raise
+        return []
+    schedules = {s["extId"]: client.read_list(snapshot_schedules_path(s["extId"])) for s in servers}
+    partners = {s["extId"]: client.read_list(partner_servers_path(s["extId"])) for s in servers}
+    records = {s["extId"]: client.read_list(dns_records_path(s["extId"])) for s in servers}
+    return file_server_settings_metrics(servers, schedules, partners, records)
+
+
+def file_server_settings_metrics(
+    servers: list[dict],
+    schedules: dict[str, list[dict]],
+    partners: dict[str, list[dict]],
+    records: dict[str, list[dict]],
+) -> list[Metric]:
+    schedule_count = GaugeMetricFamily(
+        "nutscope_files_snapshot_schedules",
+        "Number of snapshot schedules of this file server, per type. Source: files "
+        "config/file-servers snapshot-schedules, type.",
+        labels=["file_server", "type"],
+    )
+    retention = GaugeMetricFamily(
+        "nutscope_files_snapshot_schedules_max_retention",
+        "Sum of the maximum numbers of snapshots kept locally by the snapshot schedules of "
+        "this file server, per type. Source: files config/file-servers snapshot-schedules, "
+        "maxRetentionCount.",
+        labels=["file_server", "type"],
+    )
+    partner_count = GaugeMetricFamily(
+        "nutscope_files_partner_servers",
+        "Number of partner servers of this file server with this name, type and connection "
+        "status. 1 unless two share a name. Source: files config/file-servers "
+        "partner-servers, name, partnerType and vendorProperties.connectionStatus.",
+        labels=["file_server", "partner_server", "partner_type", "connection_status"],
+    )
+    record_count = GaugeMetricFamily(
+        "nutscope_files_dns_records",
+        "Number of DNS records of this file server, verified on the DNS server or not. "
+        "Source: files config/file-servers dns-records, isVerified.",
+        labels=["file_server", "verified"],
+    )
+    for server in servers:
+        ext_id = server["extId"]
+        name = str(server.get("name") or ext_id)
+        mine = schedules.get(ext_id, [])
+        for kind, number in sorted(Counter(str(s.get("type") or "") for s in mine).items()):
+            schedule_count.add_metric([name, kind], number)
+        kept: Counter[str] = Counter()
+        for schedule in mine:
+            if schedule.get("maxRetentionCount") is not None:
+                kept[str(schedule.get("type") or "")] += schedule["maxRetentionCount"]
+        for kind, number in sorted(kept.items()):
+            retention.add_metric([name, kind], number)
+        for labels, number in sorted(
+            Counter(map(partner_labels, partners.get(ext_id, []))).items()
+        ):
+            partner_count.add_metric([name, *labels], number)
+        verified = Counter(
+            "true" if record["isVerified"] else "false"
+            for record in records.get(ext_id, [])
+            if record.get("isVerified") is not None
+        )
+        for state, number in sorted(verified.items()):
+            record_count.add_metric([name, state], number)
+    return [schedule_count, retention, partner_count, record_count]
+
+
+def partner_labels(partner: dict) -> tuple[str, str, str]:
+    properties = partner.get("vendorProperties") or {}
+    return (
+        str(partner.get("name") or ""),
+        str(partner.get("partnerType") or ""),
+        str(properties.get("connectionStatus") or ""),
+    )

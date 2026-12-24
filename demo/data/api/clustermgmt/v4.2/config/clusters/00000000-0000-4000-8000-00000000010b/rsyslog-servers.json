@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000005c03",
+      "serverName": "syslog-01",
+      "ipAddress": {
+        "ipv4": {
+          "value": "192.0.2.61",
+          "prefixLength": 32
+        }
+      },
+      "port": 514,
+      "networkProtocol": "UDP",
+      "modules": [
+        {
+          "name": "AUDIT",
+          "logSeverityLevel": "INFO",
+          "shouldLogMonitorFiles": false
+        },
+        {
+          "name": "PRISM",
+          "logSeverityLevel": "WARNING",
+          "shouldLogMonitorFiles": false
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 1
+  }
+}

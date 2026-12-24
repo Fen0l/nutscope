@@ -1,0 +1,14 @@
+groups:
+  - name: nutscope-clustersettings
+    rules:
+      - alert: NutanixSnmpV2TrapReceiver
+        expr: nutscope_clustersettings_snmp_traps{version="V2"} > 0
+        for: 1h
+        labels:
+          severity: info
+        annotations:
+          summary: >-
+            {{ $labels.cluster }} sends SNMP traps with version 2
+          description: >-
+            SNMP version 2 sends its community string unencrypted. Move the trap
+            receiver to version 3.

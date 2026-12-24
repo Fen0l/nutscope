@@ -1,3 +1,4 @@
+import http.client
 import logging
 import threading
 import time
@@ -12,6 +13,7 @@ from nutscope import (
     __version__,
     capacity,
     clusters,
+    clustersettings,
     dataprotection,
     files,
     flow,
@@ -21,6 +23,7 @@ from nutscope import (
     lifecycle,
     monitoring,
     network,
+    objects,
     pcie,
     prismcentral,
     resilience,
@@ -115,6 +118,25 @@ COLLECTORS: dict[str, Collector] = {
     "prismcentral_tasks": prismcentral.collect_tasks,
     "prismcentral_categories": prismcentral.collect_categories,
     "prismcentral_report_configs": prismcentral.collect_report_configs,
+    "objects_object_stores": objects.collect_object_stores,
+    "objects_store_statistics": objects.collect_store_statistics,
+    "files_file_server_settings": files.collect_file_server_settings,
+    "clustersettings_snmp": clustersettings.collect_snmp,
+    "clustersettings_rsyslog_servers": clustersettings.collect_rsyslog_servers,
+    "clustersettings_rackable_units": clustersettings.collect_rackable_units,
+    "clustersettings_cvms": clustersettings.collect_cvms,
+    "prismcentral_products": prismcentral.collect_products,
+    "prismcentral_registrations": prismcentral.collect_registrations,
+    "hardware_disk_stats": hardware.collect_disk_stats,
+    "vms_vm_anti_affinity_policy_clusters": vms.collect_vm_anti_affinity_policy_clusters,
+    "vms_vm_host_affinity_policy_clusters": vms.collect_vm_host_affinity_policy_clusters,
+    "vms_vm_startup_policy_clusters": vms.collect_vm_startup_policy_clusters,
+    "licensing_allowances": licensing.collect_allowances,
+    "flow_routes": flow.collect_routes,
+    "flow_address_groups": flow.collect_address_groups,
+    "flow_entity_groups": flow.collect_entity_groups,
+    "network_bgp_routes": network.collect_bgp_routes,
+    "monitoring_user_defined_policies": monitoring.collect_user_defined_policies,
 }
 
 
@@ -148,6 +170,12 @@ SLOW_PREFIXES = (
     "network_ipfix_exporters",
     "storage_container_settings",
     "hardware_pcie_devices",
+    "clustersettings_",
+    "prismcentral_products",
+    "flow_routes",
+    "flow_address_groups",
+    "flow_entity_groups",
+    "monitoring_user_defined_policies",
 )
 SLOW = frozenset(name for name in COLLECTORS if name.startswith(SLOW_PREFIXES))
 
@@ -281,9 +309,9 @@ def attempt(
     except RequestFailed as error:
         reason = str(error.status) if error.status else "too_many_pages"
         log.warning("%s failed: %s", name, error)
-    except OSError as error:
+    except (OSError, http.client.HTTPException) as error:
         reason = "network"
-        log.warning("%s failed: %s", name, error)
+        log.warning("%s failed: %s", name, error or type(error).__name__)
     except Exception:
         reason = "unexpected"
         log.exception("%s failed in an unexpected way", name)

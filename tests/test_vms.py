@@ -3,8 +3,11 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-from helpers import EVERYTHING, NAMES, FakePrismCentral, exposition
+import pytest
+
+from helpers import EVERYTHING, NAMES, FakePrismCentral, exposition, page
 from nutscope import vms
+from nutscope.prism import Client, RequestFailed, api_key
 from nutscope.vms import (
     anti_affinity_policy_metrics,
     collect_anti_affinity_policies,
@@ -256,6 +259,7 @@ def test_the_dashboard_uses_only_metrics_that_are_exposed():
         + scrape(vms.collect_vm_host_affinity_policies)
         + scrape(vms.collect_vm_startup_policies)
         + scrape(vms.collect_image_rate_limit_policies)
+        + scrape_policy_clusters()
     )
     exposed = set(re.findall(r"^(nutscope_vms_\w+)", everything, re.M))
     used = set(re.findall(r"nutscope_vms_\w+", (REPO / "dashboards/vms.json").read_text()))
@@ -561,3 +565,234 @@ def test_an_image_rate_limit_policy_gives_its_limit():
     output = scrape(vms.collect_image_rate_limit_policies)
 
     assert 'nutscope_vms_image_rate_limit_kbps{policy="slow-site"} 60000.0' in output
+
+
+STATES = "vm-compliance-states"
+POLICY_STATES = {
+    f"{vms.VM_ANTI_AFFINITY_POLICIES}/00000000-0000-4000-8000-000000000c01/{STATES}": (
+        "vms_vm_anti_affinity_states_c01.json"
+    ),
+    f"{vms.VM_ANTI_AFFINITY_POLICIES}/00000000-0000-4000-8000-000000000c02/{STATES}": (
+        "vms_vm_anti_affinity_states_c02.json"
+    ),
+    f"{vms.VM_HOST_AFFINITY_POLICIES}/00000000-0000-4000-8000-000000000d01/{STATES}": (
+        "vms_vm_host_affinity_states_d01.json"
+    ),
+    f"{vms.VM_STARTUP_POLICIES}/00000000-0000-4000-8000-000000000e01/{STATES}": (
+        "vms_vm_startup_states_e01.json"
+    ),
+}
+ANTI_CLUSTER = "nutscope_vms_vm_anti_affinity_policy_cluster_vms"
+HOST_CLUSTER = "nutscope_vms_host_affinity_policy_cluster_vms"
+STARTUP_CLUSTER = "nutscope_vms_startup_policy_cluster_vms"
+ELSEWHERE = f'{{cluster="{UNKNOWN_CLUSTER}",cluster_ext_id="{UNKNOWN_CLUSTER}",policy="%s"}}'
+POLICY_CLUSTERS = (
+    vms.collect_vm_anti_affinity_policy_clusters,
+    vms.collect_vm_host_affinity_policy_clusters,
+    vms.collect_vm_startup_policy_clusters,
+)
+
+
+def scrape_policy_clusters(answers: dict[str, str | int] = POLICY_STATES) -> str:
+    client = FakePrismCentral(EVERYTHING | answers).client()
+    return "".join(exposition(collect(client, NAMES)) for collect in POLICY_CLUSTERS)
+
+
+def test_the_vms_of_a_policy_are_counted_per_cluster():
+    output = scrape_policy_clusters()
+
+    assert f"{ANTI_CLUSTER}{POLICY % 'db-nodes-apart'} 2.0" in output
+    assert f"{ANTI_CLUSTER}{POLICY % 'web-apart'} 4.0" in output
+    assert f"{HOST_CLUSTER}{POLICY % 'licensed-hosts'} 3.0" in output
+    assert f"{STARTUP_CLUSTER}{POLICY % 'app-after-db'} 4.0" in output
+
+
+def test_a_cluster_without_a_known_name_is_shown_by_its_identifier():
+    output = scrape_policy_clusters()
+
+    assert f"{ANTI_CLUSTER}{ELSEWHERE % 'db-nodes-apart'} 1.0" in output
+    assert f"{HOST_CLUSTER}{ELSEWHERE % 'licensed-hosts'} 1.0" in output
+    assert f"{STARTUP_CLUSTER}{ELSEWHERE % 'app-after-db'} 1.0" in output
+
+
+def test_no_vm_host_or_category_of_a_compliance_state_becomes_a_label():
+    output = scrape_policy_clusters()
+
+    assert "00000000-0000-4000-8000-000000001a0" not in output
+    assert "00000000-0000-4000-8000-0000000000c1" not in output
+    assert "00000000-0000-4000-8000-000000000c11" not in output
+    assert "host=" not in output
+
+
+def test_a_policy_without_vms_gives_no_series():
+    empty = dict.fromkeys(POLICY_STATES, "vms_vm_compliance_states_none.json")
+
+    output = scrape_policy_clusters(empty)
+
+    assert "_cluster_vms{" not in output
+
+
+def test_no_policy_asks_for_no_compliance_state():
+    lists = (vms.VM_ANTI_AFFINITY_POLICIES, vms.VM_HOST_AFFINITY_POLICIES, vms.VM_STARTUP_POLICIES)
+    server = FakePrismCentral(dict.fromkeys(lists, "vms_vm_compliance_states_none.json"))
+    client = server.client()
+
+    output = "".join(exposition(collect(client, NAMES)) for collect in POLICY_CLUSTERS)
+
+    assert "_cluster_vms{" not in output
+    assert server.asked == [f"{path}{PAGE}" for path in lists]
+
+
+def test_a_policy_without_identifier_is_not_asked_for():
+    server = FakePrismCentral({})
+    client = server.client()
+    client.lists[(vms.VM_STARTUP_POLICIES, "", "", "")] = [{"name": "bare"}]
+
+    metrics = vms.collect_vm_startup_policy_clusters(client, NAMES)
+
+    assert metrics[0].samples == []
+    assert server.asked == []
+
+
+def test_the_compliance_states_cost_one_request_per_policy():
+    server = FakePrismCentral(EVERYTHING | POLICY_STATES)
+    client = server.client()
+
+    for collect in POLICY_CLUSTERS:
+        collect(client, NAMES)
+
+    assert server.asked == [
+        f"{vms.VM_ANTI_AFFINITY_POLICIES}{PAGE}",
+        *[f"{path}{PAGE}" for path in list(POLICY_STATES)[:2]],
+        f"{vms.VM_HOST_AFFINITY_POLICIES}{PAGE}",
+        f"{list(POLICY_STATES)[2]}{PAGE}",
+        f"{vms.VM_STARTUP_POLICIES}{PAGE}",
+        f"{list(POLICY_STATES)[3]}{PAGE}",
+    ]
+
+
+def test_a_policy_with_more_vms_than_one_page_costs_one_more_request():
+    state = {"extId": VM_1, "cluster": {"extId": A}}
+    pages = iter([page([state, state], total=3), page([state], total=3)])
+    asked = []
+
+    def send(request):
+        asked.append(request.selector)
+        return next(pages)
+
+    client = Client("pc.example.com", api_key("k3y"), send=send, sleep=lambda seconds: None)
+    client.lists[(vms.VM_STARTUP_POLICIES, "", "", "")] = [{"extId": "p1", "name": "big"}]
+
+    output = exposition(vms.collect_vm_startup_policy_clusters(client, NAMES))
+
+    assert f"{STARTUP_CLUSTER}{POLICY % 'big'} 3.0" in output
+    states = f"{vms.VM_STARTUP_POLICIES}/p1/{STATES}"
+    assert asked == [f"{states}{PAGE}", f"{states}?$page=1&$limit=100"]
+
+
+def test_a_vm_without_cluster_is_counted_with_empty_cluster_labels():
+    server = FakePrismCentral(EVERYTHING | POLICY_STATES)
+    client = server.client()
+    states = f"{vms.VM_STARTUP_POLICIES}/00000000-0000-4000-8000-000000000e01/{STATES}"
+    client.lists[(states, "", "", "")] = [
+        {"extId": VM_1},
+        {"extId": VM_2, "cluster": None},
+        {"extId": UNKNOWN_VM, "cluster": {"extId": A}},
+    ]
+
+    output = exposition(vms.collect_vm_startup_policy_clusters(client, NAMES))
+
+    nowhere = '{cluster="",cluster_ext_id="",policy="app-after-db"}'
+    assert f"{STARTUP_CLUSTER}{nowhere} 2.0" in output
+    assert f"{STARTUP_CLUSTER}{POLICY % 'app-after-db'} 1.0" in output
+    assert "lacks cluster is counted with empty cluster labels" in output
+
+
+def test_two_policies_with_the_same_name_stay_two_series_in_every_policy_metric():
+    server = FakePrismCentral({})
+    client = server.client()
+    twins = [
+        {"extId": "p1", "name": "same", "numCompliantVms": 1, "numHosts": 2},
+        {"extId": "p2", "name": "same", "numCompliantVms": 3, "numHosts": 4},
+        {"extId": "p3", "name": "alone", "numCompliantVms": 5, "numHosts": 6},
+    ]
+    client.lists[(vms.VM_HOST_AFFINITY_POLICIES, "", "", "")] = twins
+    for policy, cluster in (("p1", A), ("p2", B), ("p3", A)):
+        states = f"{vms.VM_HOST_AFFINITY_POLICIES}/{policy}/{STATES}"
+        client.lists[(states, "", "", "")] = [{"extId": VM_1, "cluster": {"extId": cluster}}]
+
+    output = exposition(
+        vms.collect_vm_host_affinity_policies(client, NAMES)
+        + vms.collect_vm_host_affinity_policy_clusters(client, NAMES)
+    )
+
+    counts = "nutscope_vms_host_affinity_policy_vms"
+    assert f'{counts}{{policy="same p1",state="compliant"}} 1.0' in output
+    assert f'{counts}{{policy="same p2",state="compliant"}} 3.0' in output
+    assert f'{counts}{{policy="alone",state="compliant"}} 5.0' in output
+    assert 'nutscope_vms_host_affinity_policy_hosts{policy="same p2"} 4.0' in output
+    assert f"{HOST_CLUSTER}{POLICY % 'same p1'} 1.0" in output
+    other = f'{{cluster="prism-central",cluster_ext_id="{B}",policy="same p2"}}'
+    assert f"{HOST_CLUSTER}{other} 1.0" in output
+    assert f"{HOST_CLUSTER}{POLICY % 'alone'} 1.0" in output
+    assert 'policy="same"' not in output
+    assert server.asked == []
+
+
+def test_two_startup_policies_with_the_same_name_keep_their_own_conflicts():
+    client = FakePrismCentral({}).client()
+    client.lists[(vms.VM_STARTUP_POLICIES, "", "", "")] = [
+        {"extId": "p1", "name": "same", "numDependencyConflicts": 1},
+        {"extId": "p2", "name": "same", "numDependencyConflicts": 2},
+    ]
+
+    output = exposition(vms.collect_vm_startup_policies(client, NAMES))
+
+    conflicts = "nutscope_vms_startup_policy_conflicts"
+    assert f'{conflicts}{{policy="same p1",type="dependency"}} 1.0' in output
+    assert f'{conflicts}{{policy="same p2",type="dependency"}} 2.0' in output
+
+
+def test_the_policy_list_is_not_read_again_after_the_collector_of_its_counts():
+    server = FakePrismCentral(EVERYTHING | POLICY_STATES)
+    client = server.client()
+
+    vms.collect_vm_startup_policies(client, NAMES)
+    vms.collect_vm_startup_policy_clusters(client, NAMES)
+
+    assert [asked.split("?")[0] for asked in server.asked] == [
+        vms.VM_STARTUP_POLICIES,
+        list(POLICY_STATES)[3],
+    ]
+
+
+def test_a_refused_compliance_state_fails_its_collector_and_not_the_counts_of_the_policy():
+    refused = dict.fromkeys(POLICY_STATES, 403)
+    client = FakePrismCentral(EVERYTHING | refused).client()
+
+    with pytest.raises(RequestFailed) as failure:
+        vms.collect_vm_anti_affinity_policy_clusters(client, NAMES)
+
+    assert failure.value.status == 403
+    assert 'policy="web-apart"' in exposition(vms.collect_vm_anti_affinity_policies(client, NAMES))
+
+
+def test_the_help_of_the_cluster_counts_names_the_endpoint_and_the_field():
+    output = scrape_policy_clusters()
+
+    for kind in ("vm-anti-affinity", "vm-host-affinity", "vm-startup"):
+        assert f"ahv/policies/{kind}-policies/{{extId}}/{STATES}, number" in output
+    assert output.count("of items per cluster.extId.") == 3
+
+
+def test_the_demonstration_has_the_compliance_states_of_each_of_its_policies():
+    api = REPO / "demo/data/api"
+    for path in (
+        vms.VM_ANTI_AFFINITY_POLICIES,
+        vms.VM_HOST_AFFINITY_POLICIES,
+        vms.VM_STARTUP_POLICIES,
+    ):
+        folder = api / path.removeprefix("/api/")
+        for policy in json.loads(folder.with_suffix(".json").read_text())["data"]:
+            states = json.loads((folder / policy["extId"] / f"{STATES}.json").read_text())
+            assert len(states["data"]) == states["metadata"]["totalAvailableResults"] > 0

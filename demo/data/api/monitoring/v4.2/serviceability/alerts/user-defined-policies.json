@@ -1,0 +1,115 @@
+{
+  "data": [
+    {
+      "$objectType": "monitoring.v4.serviceability.UserDefinedPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000b1",
+      "policyId": "00000000-0000-4000-8000-0000000000b1",
+      "title": "Example VM CPU usage",
+      "description": "Example description of policy 1",
+      "entityType": "vm",
+      "isEnabled": true,
+      "isAutoResolved": true,
+      "createdBy": "example-user",
+      "lastUpdatedTime": "2026-01-20T09:00:00Z",
+      "triggerWaitPeriod": 600,
+      "triggerConditions": [
+        {
+          "conditionType": "STATIC_THRESHOLD",
+          "severityLevel": "WARNING",
+          "condition": {
+            "metricName": "hypervisor_cpu_usage_ppm",
+            "operator": "GREATER_THAN",
+            "thresholdValue": {
+              "$objectType": "monitoring.v4.common.IntValue",
+              "intValue": 900000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.UserDefinedPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000b2",
+      "policyId": "00000000-0000-4000-8000-0000000000b2",
+      "title": "Example VM CPU usage, second",
+      "description": "Example description of policy 2",
+      "entityType": "vm",
+      "isEnabled": true,
+      "isAutoResolved": true,
+      "createdBy": "example-user",
+      "lastUpdatedTime": "2026-01-20T09:00:00Z",
+      "triggerWaitPeriod": 600,
+      "triggerConditions": [
+        {
+          "conditionType": "STATIC_THRESHOLD",
+          "severityLevel": "WARNING",
+          "condition": {
+            "metricName": "hypervisor_cpu_usage_ppm",
+            "operator": "GREATER_THAN",
+            "thresholdValue": {
+              "$objectType": "monitoring.v4.common.IntValue",
+              "intValue": 900000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.UserDefinedPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000b3",
+      "policyId": "00000000-0000-4000-8000-0000000000b3",
+      "title": "Example VM CPU usage, old",
+      "description": "Example description of policy 3",
+      "entityType": "vm",
+      "isEnabled": false,
+      "isAutoResolved": true,
+      "createdBy": "example-user",
+      "lastUpdatedTime": "2026-01-20T09:00:00Z",
+      "triggerWaitPeriod": 300,
+      "triggerConditions": [
+        {
+          "conditionType": "STATIC_THRESHOLD",
+          "severityLevel": "WARNING",
+          "condition": {
+            "metricName": "hypervisor_cpu_usage_ppm",
+            "operator": "GREATER_THAN",
+            "thresholdValue": {
+              "$objectType": "monitoring.v4.common.IntValue",
+              "intValue": 800000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$objectType": "monitoring.v4.serviceability.UserDefinedPolicy",
+      "extId": "00000000-0000-4000-8000-0000000000b4",
+      "policyId": "00000000-0000-4000-8000-0000000000b4",
+      "title": "Example host CPU usage",
+      "description": "Example description of policy 4",
+      "entityType": "node",
+      "isEnabled": true,
+      "isAutoResolved": true,
+      "createdBy": "example-user",
+      "lastUpdatedTime": "2026-01-20T09:00:00Z",
+      "triggerWaitPeriod": 600,
+      "triggerConditions": [
+        {
+          "conditionType": "STATIC_THRESHOLD",
+          "severityLevel": "WARNING",
+          "condition": {
+            "metricName": "hypervisor_cpu_usage_ppm",
+            "operator": "GREATER_THAN",
+            "thresholdValue": {
+              "$objectType": "monitoring.v4.common.IntValue",
+              "intValue": 850000
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

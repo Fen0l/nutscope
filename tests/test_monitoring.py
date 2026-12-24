@@ -3,15 +3,20 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-from helpers import NAMES, FakePrismCentral, exposition
+import pytest
+
+from helpers import EVERYTHING, NAMES, FakePrismCentral, exposition
 from nutscope.monitoring import (
     alert_metrics,
     collect_alerts,
     collect_email_config,
     collect_events,
+    collect_user_defined_policies,
     email_config_metrics,
     event_metrics,
+    user_defined_policy_metrics,
 )
+from nutscope.prism import RequestFailed
 
 REPO = Path(__file__).resolve().parent.parent
 ALERTS = "/api/monitoring/v4.2/serviceability/alerts"
@@ -176,7 +181,7 @@ def scrape_email_config() -> str:
 
 
 def scrape_all() -> str:
-    return scrape() + scrape_events() + scrape_email_config()
+    return scrape() + scrape_events() + scrape_email_config() + scrape_policies()
 
 
 def test_events_are_counted_per_cluster_and_event_type():
@@ -300,3 +305,80 @@ def test_the_help_texts_of_the_new_metrics_name_the_fields():
     assert "counted in both" in output
     assert "tunnelDetails.transportStatus.lastSuccessfulTransmissionTime." in output
     assert "tunnelDetails.connectionStatus.status." in output
+
+
+USER_POLICIES = "/api/monitoring/v4.2/serviceability/alerts/user-defined-policies"
+POLICY_PATHS = {USER_POLICIES: "monitoring_user_defined_policies.json"}
+POLICY_COUNT = "nutscope_monitoring_user_defined_alert_policies"
+
+
+def scrape_policies(answer: str | int = "monitoring_user_defined_policies.json") -> str:
+    server = FakePrismCentral(EVERYTHING | POLICY_PATHS | {USER_POLICIES: answer})
+    return exposition(collect_user_defined_policies(server.client(), NAMES))
+
+
+def test_user_defined_alert_policies_are_counted_per_entity_type_and_enabled_or_not():
+    output = scrape_policies()
+
+    assert f'{POLICY_COUNT}{{enabled="true",entity_type="vm"}} 2.0' in output
+    assert f'{POLICY_COUNT}{{enabled="false",entity_type="vm"}} 1.0' in output
+    assert f'{POLICY_COUNT}{{enabled="true",entity_type="node"}} 1.0' in output
+
+
+def test_the_user_defined_alert_policies_are_read_in_one_request():
+    server = FakePrismCentral(EVERYTHING | POLICY_PATHS)
+
+    collect_user_defined_policies(server.client(), NAMES)
+
+    assert server.asked == [f"{USER_POLICIES}?$page=0&$limit=100"]
+
+
+def test_an_answer_without_user_defined_alert_policies_gives_no_series():
+    output = scrape_policies("monitoring_user_defined_policies_empty.json")
+
+    assert f"{POLICY_COUNT}{{" not in output
+    assert all(metric.samples == [] for metric in user_defined_policy_metrics([]))
+
+
+def test_a_refused_list_of_user_defined_alert_policies_fails_with_its_status():
+    with pytest.raises(RequestFailed) as refused:
+        scrape_policies(403)
+
+    assert refused.value.status == 403
+
+
+def test_a_policy_that_does_not_say_whether_it_is_enabled_is_not_counted():
+    output = exposition(user_defined_policy_metrics([{"entityType": "vm"}]))
+
+    assert f"{POLICY_COUNT}{{" not in output
+
+
+def test_a_policy_that_says_it_is_not_enabled_is_counted_as_not_enabled():
+    policies = [{"entityType": "vm", "isEnabled": False}]
+
+    output = exposition(user_defined_policy_metrics(policies))
+
+    assert f'{POLICY_COUNT}{{enabled="false",entity_type="vm"}} 1.0' in output
+
+
+def test_a_policy_without_an_entity_type_is_not_counted():
+    output = exposition(user_defined_policy_metrics([{"isEnabled": True}]))
+
+    assert f"{POLICY_COUNT}{{" not in output
+
+
+def test_no_title_user_name_or_identifier_of_a_policy_is_published():
+    output = scrape_policies()
+
+    assert "Example" not in output
+    assert "example-user" not in output
+    assert "00000000-0000-4000-8000" not in output
+    assert "hypervisor_cpu_usage_ppm" not in output
+    assert "cluster" not in output.replace("node and cluster", "")
+
+
+def test_the_help_text_of_the_policy_count_names_the_fields():
+    assert (
+        "Source: monitoring alerts user-defined-policies, entityType and isEnabled."
+        in scrape_policies()
+    )

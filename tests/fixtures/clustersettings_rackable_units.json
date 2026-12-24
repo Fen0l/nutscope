@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000005d01",
+      "id": 21,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-1000",
+      "serial": "EXBA05100",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 4,
+          "uuid": "00000000-0000-4000-8000-0000000000c1"
+        },
+        {
+          "position": 2,
+          "svmId": 5,
+          "uuid": "00000000-0000-4000-8000-0000000000c2"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005d02",
+      "id": 22,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-1000",
+      "serial": "EXBA05101",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 6,
+          "uuid": "00000000-0000-4000-8000-0000000000c3"
+        }
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000005d03",
+      "id": 23,
+      "model": "USELAYOUT",
+      "modelName": "EXAMPLE-3000",
+      "serial": "EXBA05102",
+      "nodes": [
+        {
+          "position": 1,
+          "svmId": 7,
+          "uuid": "00000000-0000-4000-8000-0000000000c4"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

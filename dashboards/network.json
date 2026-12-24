@@ -1707,6 +1707,82 @@
       "options": {
         "showHeader": true
       }
+    },
+    {
+      "title": "BGP routes",
+      "description": "Routes of all BGP sessions together, per type. Empty when there is no BGP session or no route.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_network_bgp_routes{pc=~\"$pc\",type=\"ADVERTISED\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"network_bgp_routes\"}) == 1)",
+          "refId": "A",
+          "instant": true,
+          "format": "time_series",
+          "legendFormat": "Advertised"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_network_bgp_routes{pc=~\"$pc\",type=\"RECEIVED\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"network_bgp_routes\"}) == 1)",
+          "refId": "B",
+          "instant": true,
+          "format": "time_series",
+          "legendFormat": "Received"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "(sum(nutscope_network_bgp_routes{pc=~\"$pc\",type=\"RECEIVED_AND_IGNORED\"}) or vector(0)) and on() (min(nutscope_collector_success{pc=~\"$pc\",collector=\"network_bgp_routes\"}) == 1)",
+          "refId": "C",
+          "instant": true,
+          "format": "time_series",
+          "legendFormat": "Received and ignored"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "textMode": "value_and_name"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "Not read"
+        },
+        "overrides": []
+      },
+      "id": 20,
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 0,
+        "y": 32
+      }
     }
   ]
 }

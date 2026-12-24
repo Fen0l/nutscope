@@ -140,6 +140,125 @@ FILES = {
     f"/api/files/v4.0/config/file-servers/{FILE_SERVER}/mount-targets": "files_mount_targets.json",
     f"/api/files/v4.0/stats/file-servers/{FILE_SERVER}": "files_server_stats.json",
 }
+
+
+def under(folder: str, answers: dict[str, str]) -> dict[str, str]:
+    return {f"{folder}/{name}": answer for name, answer in answers.items()}
+
+
+REST: dict[str, str] = {}
+REST |= under(
+    "/api/objects/v4.0/config",
+    {
+        "object-stores": "objects_object_stores.json",
+    },
+)
+REST |= under(
+    "/api/objects/v4.0/stats/object-stores",
+    {
+        "00000000-0000-4000-8000-0000000b5001": "objects_store_stats_1.json",
+        "00000000-0000-4000-8000-0000000b5002": "objects_store_stats_2.json",
+    },
+)
+REST |= under(
+    "/api/files/v4.0/config/file-servers/00000000-0000-4000-8000-00000000f001",
+    {
+        "snapshot-schedules": "files_snapshot_schedules.json",
+        "partner-servers": "files_partner_servers.json",
+        "dns-records": "files_dns_records.json",
+    },
+)
+REST |= under(
+    "/api/clustermgmt/v4.2/config/clusters/00000000-0000-4000-8000-00000000000a",
+    {
+        "snmp": "clustersettings_snmp.json",
+        "rsyslog-servers": "clustersettings_rsyslog_servers.json",
+        "rackable-units": "clustersettings_rackable_units.json",
+        "cvms": "clustersettings_cvms.json",
+    },
+)
+REST |= under(
+    "/api/prism/v4.2/management/domain-managers/00000000-0000-4000-8000-00000000000b",
+    {
+        "products": "prismcentral_products.json",
+        "registrations": "prismcentral_registrations.json",
+    },
+)
+REST |= under(
+    "/api/clustermgmt/v4.2/stats/disks",
+    {
+        "00000000-0000-4000-8000-0000000000d1": "hardware_disk_stats_1.json",
+        "00000000-0000-4000-8000-0000000000d2": "hardware_disk_stats_2.json",
+        "00000000-0000-4000-8000-0000000000d3": "hardware_disk_stats_3.json",
+    },
+)
+REST |= under(
+    "/api/vmm/v4.2/ahv/policies/vm-anti-affinity-policies/00000000-0000-4000-8000-000000000c01",
+    {
+        "vm-compliance-states": "vms_vm_anti_affinity_states_c01.json",
+    },
+)
+REST |= under(
+    "/api/vmm/v4.2/ahv/policies/vm-anti-affinity-policies/00000000-0000-4000-8000-000000000c02",
+    {
+        "vm-compliance-states": "vms_vm_anti_affinity_states_c02.json",
+    },
+)
+REST |= under(
+    "/api/vmm/v4.2/ahv/policies/vm-host-affinity-policies/00000000-0000-4000-8000-000000000d01",
+    {
+        "vm-compliance-states": "vms_vm_host_affinity_states_d01.json",
+    },
+)
+REST |= under(
+    "/api/vmm/v4.2/ahv/policies/vm-startup-policies/00000000-0000-4000-8000-000000000e01",
+    {
+        "vm-compliance-states": "vms_vm_startup_states_e01.json",
+    },
+)
+REST |= under(
+    "/api/licensing/v4.3/config",
+    {
+        "allowances": "licensing_allowances.json",
+    },
+)
+REST |= under(
+    "/api/networking/v4.2/config",
+    {
+        "route-tables": "flow_route_tables.json",
+    },
+)
+REST |= under(
+    "/api/networking/v4.2/config/route-tables/00000000-0000-4000-8000-000000000b01",
+    {
+        "routes": "flow_routes_1.json",
+    },
+)
+REST |= under(
+    "/api/networking/v4.2/config/route-tables/00000000-0000-4000-8000-000000000b02",
+    {
+        "routes": "flow_routes_2.json",
+    },
+)
+REST |= under(
+    "/api/networking/v4.2/config/route-tables/00000000-0000-4000-8000-000000000b03",
+    {
+        "routes": "flow_routes_3.json",
+    },
+)
+REST |= under(
+    "/api/microseg/v4.2/config",
+    {
+        "address-groups": "flow_address_groups.json",
+        "entity-groups": "flow_entity_groups.json",
+    },
+)
+REST |= under(
+    "/api/monitoring/v4.2/serviceability/alerts",
+    {
+        "user-defined-policies": "monitoring_user_defined_policies.json",
+    },
+)
 EVERYTHING = (
     LIFECYCLE
     | SECURITY
@@ -155,6 +274,7 @@ EVERYTHING = (
     | PRISMCENTRAL
     | FLOW
     | FILES
+    | REST
 )
 NAMES = {
     "00000000-0000-4000-8000-00000000000a": "cluster-a",

@@ -13,12 +13,14 @@ COMPLIANCES = "/api/licensing/v4.3/config/compliances"
 VIOLATIONS = "/api/licensing/v4.3/config/violations"
 SETTINGS = "/api/licensing/v4.3/config/settings"
 EULA = "/api/licensing/v4.3/agreements/eula"
+ALLOWANCES = "/api/licensing/v4.3/config/allowances"
 
 CONSUMPTION = "$expand=consumptionDetails"
 
 LABELS = ["cluster", "cluster_ext_id"]
 LICENSE_FIELDS = ("name", "type", "category", "meter", "scope")
 ENTITLEMENT_FIELDS = ("name", "type", "category", "meter")
+YES_OR_NO = ("true", "false")
 DELETED = "is left out when its isDeleted is true. Not in the published specification."
 
 VIOLATION_LISTS = {
@@ -268,3 +270,32 @@ def eula_metrics(eula: dict) -> list[Metric]:
     if isinstance(acceptances, list):
         accepted.add_metric([], int(len(acceptances) > 0))
     return [accepted]
+
+
+# One request per 100 clusters.
+def collect_allowances(client: Client, names: Names) -> list[Metric]:
+    return allowance_metrics(client.read_list(ALLOWANCES), names)
+
+
+def allowance_metrics(allowances: list[dict], names: Names) -> list[Metric]:
+    features: Counter = Counter()
+    for allowance in allowances:
+        if allowance.get("isDeleted"):
+            continue
+        cluster = cluster_labels(names, str(allowance.get("extId", "")))
+        for detail in allowance.get("details") or []:
+            value = str(detail.get("value", "")).strip().lower()
+            if detail.get("valueType") == "BOOLEAN" and value in YES_OR_NO:
+                features[(*cluster, str(detail.get("scope", "")), value)] += 1
+
+    metric = GaugeMetricFamily(
+        "nutscope_licensing_allowance_features",
+        "Number of features the licences of the cluster allow, allowed true, or do not "
+        "allow, allowed false. scope is PC for a feature of Prism Central and PE for a "
+        "feature of the cluster. Source: licensing allowances, details with valueType "
+        f"BOOLEAN, their value and scope. A cluster {DELETED}",
+        labels=[*LABELS, "scope", "allowed"],
+    )
+    for key in sorted(features):
+        metric.add_metric(key, features[key])
+    return [metric]

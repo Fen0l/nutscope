@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-00000000f201",
+      "type": "DAILY",
+      "maxRetentionCount": 7,
+      "schedule": {
+        "frequency": 1
+      },
+      "$scheduleItemDiscriminator": "files.v4.config.DailySchedule"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f202",
+      "type": "DAILY",
+      "maxRetentionCount": 14,
+      "schedule": {
+        "frequency": 2
+      },
+      "$scheduleItemDiscriminator": "files.v4.config.DailySchedule"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f203",
+      "type": "WEEKLY",
+      "maxRetentionCount": 4,
+      "schedule": {
+        "daysOfWeek": [
+          1
+        ]
+      },
+      "$scheduleItemDiscriminator": "files.v4.config.WeeklySchedule"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-00000000f204",
+      "type": "MONTHLY",
+      "maxRetentionCount": 3,
+      "schedule": {
+        "daysOfMonth": [
+          1
+        ]
+      },
+      "$scheduleItemDiscriminator": "files.v4.config.MonthlySchedule"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 4
+  }
+}

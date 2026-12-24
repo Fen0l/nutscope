@@ -1,0 +1,68 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000e01",
+      "name": "entities-web",
+      "description": "Example entity group",
+      "allowedConfig": {
+        "entities": [
+          {
+            "type": "ADDRESS_GROUP",
+            "selectBy": "EXT_ID"
+          }
+        ]
+      },
+      "isSystemDefined": false,
+      "ownerExtId": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z",
+      "policyExtIds": [
+        "00000000-0000-4000-8000-000000000701"
+      ]
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000e02",
+      "name": "entities-unused",
+      "description": "Example entity group",
+      "allowedConfig": {
+        "entities": [
+          {
+            "type": "ADDRESS_GROUP",
+            "selectBy": "EXT_ID"
+          }
+        ]
+      },
+      "isSystemDefined": false,
+      "ownerExtId": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000e03",
+      "name": "entities-shipped",
+      "description": "Example entity group",
+      "allowedConfig": {
+        "entities": [
+          {
+            "type": "ADDRESS_GROUP",
+            "selectBy": "EXT_ID"
+          }
+        ]
+      },
+      "isSystemDefined": true,
+      "ownerExtId": "00000000-0000-4000-8000-000000009101",
+      "projectExtId": "00000000-0000-4000-8000-000000009001",
+      "creationTime": "2026-11-02T09:00:00Z",
+      "lastUpdateTime": "2026-11-20T09:00:00Z",
+      "policyExtIds": [
+        "00000000-0000-4000-8000-000000000702",
+        "00000000-0000-4000-8000-000000000703"
+      ]
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 3
+  }
+}

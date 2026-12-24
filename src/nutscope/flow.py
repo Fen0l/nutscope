@@ -11,6 +11,9 @@ VPCS = "/api/networking/v4.2/config/vpcs"
 FLOATING_IPS = "/api/networking/v4.2/config/floating-ips"
 ROUTING_POLICIES = "/api/networking/v4.2/config/routing-policies"
 LAYER2_STRETCHES = "/api/networking/v4.2/config/layer2-stretches"
+ROUTE_TABLES = "/api/networking/v4.2/config/route-tables"
+ADDRESS_GROUPS = "/api/microseg/v4.2/config/address-groups"
+ENTITY_GROUPS = "/api/microseg/v4.2/config/entity-groups"
 NOT_ENABLED = (403, "MIC-10014")
 
 
@@ -163,3 +166,104 @@ def layer2_stretch_metrics(stretches: list[dict]) -> list[Metric]:
         for state, count in sorted(states.items()):
             metric.add_metric([name, str(stretch.get("connectionType", "")), state], count)
     return [metric]
+
+
+def collect_routes(client: Client, names: Names) -> list[Metric]:
+    tables = client.read_list(ROUTE_TABLES)
+    routes = [
+        route
+        for table in tables
+        if "extId" in table
+        for route in client.read_list(f"{ROUTE_TABLES}/{table['extId']}/routes")
+    ]
+    return route_metrics(tables, routes, client.read_list(VPCS))
+
+
+def route_metrics(tables: list[dict], routes: list[dict], vpcs: list[dict]) -> list[Metric]:
+    table_count = GaugeMetricFamily(
+        "nutscope_flow_route_tables",
+        "Number of route tables. Source: networking route-tables, one per entry.",
+        value=len(tables),
+    )
+    metric = GaugeMetricFamily(
+        "nutscope_flow_vpc_routes",
+        "Number of routes in the route tables of the VPC. type is LOCAL or STATIC as "
+        "seen, the specification also lists DYNAMIC. active is true when the route is "
+        "active in the forwarding plane. A route that does not say whether it is active "
+        "is not counted. A VPC that is not in the list of VPCs is shown by its "
+        "identifier. A route that names no VPC has an empty vpc. Source: networking "
+        "route-tables/{extId}/routes, vpcReference, "
+        "routeType and isActive, with the name from networking vpcs. One request per "
+        "route table and per 100 routes, bounded by the list of route tables.",
+        labels=["vpc", "type", "active"],
+    )
+    known = vpc_names(vpcs)
+    counts = Counter(
+        (
+            known.get(str(route.get("vpcReference", "")), str(route.get("vpcReference", ""))),
+            str(route.get("routeType", "")),
+            str(route["isActive"]).lower(),
+        )
+        for route in routes
+        if isinstance(route.get("isActive"), bool)
+    )
+    for labels, count in sorted(counts.items()):
+        metric.add_metric(list(labels), count)
+    return [table_count, metric]
+
+
+def read_when_enabled(client: Client, path: str) -> list[dict] | None:
+    try:
+        return client.read_list(path)
+    except RequestFailed as error:
+        if (error.status, error.code) != NOT_ENABLED:
+            raise
+        return None
+
+
+def collect_address_groups(client: Client, names: Names) -> list[Metric]:
+    groups = read_when_enabled(client, ADDRESS_GROUPS)
+    return [] if groups is None else address_group_metrics(groups)
+
+
+def address_group_metrics(groups: list[dict]) -> list[Metric]:
+    return [
+        GaugeMetricFamily(
+            "nutscope_flow_address_groups",
+            "Number of address groups of Flow Network Security. No series when Flow "
+            "Network Security is not enabled. Source: microseg address-groups, one per "
+            "entry.",
+            value=len(groups),
+        ),
+        GaugeMetricFamily(
+            "nutscope_flow_address_groups_in_policies",
+            "Number of address groups that at least one network security policy refers "
+            "to. A group that carries no such list counts as in no policy. Source: microseg "
+            "address-groups, policyReferences.",
+            value=sum(1 for group in groups if group.get("policyReferences")),
+        ),
+    ]
+
+
+def collect_entity_groups(client: Client, names: Names) -> list[Metric]:
+    groups = read_when_enabled(client, ENTITY_GROUPS)
+    return [] if groups is None else entity_group_metrics(groups)
+
+
+def entity_group_metrics(groups: list[dict]) -> list[Metric]:
+    return [
+        GaugeMetricFamily(
+            "nutscope_flow_entity_groups",
+            "Number of entity groups of Flow Network Security. No series when Flow "
+            "Network Security is not enabled. Source: microseg entity-groups, one per "
+            "entry.",
+            value=len(groups),
+        ),
+        GaugeMetricFamily(
+            "nutscope_flow_entity_groups_in_policies",
+            "Number of entity groups that at least one network security policy refers "
+            "to. A group that carries no such list counts as in no policy. Source: "
+            "microseg entity-groups, policyExtIds.",
+            value=sum(1 for group in groups if group.get("policyExtIds")),
+        ),
+    ]

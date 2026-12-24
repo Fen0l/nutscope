@@ -1,0 +1,34 @@
+{
+  "data": {
+    "objectCount": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "bucketCount": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ],
+    "storageUsageBytes": [
+      {
+        "timestamp": "2026-01-01T10:00:00Z",
+        "value": 0
+      },
+      {
+        "timestamp": "2026-01-01T10:05:00Z",
+        "value": 0
+      }
+    ]
+  }
+}

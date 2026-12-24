@@ -1,0 +1,185 @@
+{
+  "data": [
+    {
+      "extId": "00000000-0000-4000-8000-000000000c01",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b01",
+      "vpcReference": "00000000-0000-4000-8000-000000000801",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.0"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "subnet-example-overlay"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "subnet-example-overlay"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c02",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b01",
+      "vpcReference": "00000000-0000-4000-8000-000000000801",
+      "routeType": "LOCAL",
+      "priority": 65535,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.64"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "LOCAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+        "nexthopName": "subnet-example-overlay-2"
+      },
+      "nexthops": [
+        {
+          "nexthopType": "LOCAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a5",
+          "nexthopName": "subnet-example-overlay-2"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c03",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b01",
+      "vpcReference": "00000000-0000-4000-8000-000000000801",
+      "routeType": "STATIC",
+      "priority": 32768,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.224"
+          },
+          "prefixLength": 27
+        }
+      },
+      "nexthop": {
+        "nexthopType": "EXTERNAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+        "nexthopName": "subnet-example-external",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.254",
+            "prefixLength": 32
+          }
+        }
+      },
+      "nexthops": [
+        {
+          "nexthopType": "EXTERNAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+          "nexthopName": "subnet-example-external",
+          "nexthopIpAddress": {
+            "ipv4": {
+              "value": "192.0.2.254",
+              "prefixLength": 32
+            }
+          }
+        }
+      ],
+      "isActive": true,
+      "name": "route-outside"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c04",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b01",
+      "vpcReference": "00000000-0000-4000-8000-000000000801",
+      "routeType": "STATIC",
+      "priority": 32768,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.128"
+          },
+          "prefixLength": 25
+        }
+      },
+      "nexthop": {
+        "nexthopType": "EXTERNAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+        "nexthopName": "subnet-example-external",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.253",
+            "prefixLength": 32
+          }
+        }
+      },
+      "nexthops": [
+        {
+          "nexthopType": "EXTERNAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+          "nexthopName": "subnet-example-external",
+          "nexthopIpAddress": {
+            "ipv4": {
+              "value": "192.0.2.253",
+              "prefixLength": 32
+            }
+          }
+        }
+      ],
+      "isActive": false,
+      "name": "route-backup"
+    },
+    {
+      "extId": "00000000-0000-4000-8000-000000000c05",
+      "routeTableReference": "00000000-0000-4000-8000-000000000b01",
+      "vpcReference": "00000000-0000-4000-8000-000000000801",
+      "routeType": "STATIC",
+      "priority": 32768,
+      "destination": {
+        "ipv4": {
+          "ip": {
+            "value": "192.0.2.192"
+          },
+          "prefixLength": 26
+        }
+      },
+      "nexthop": {
+        "nexthopType": "EXTERNAL_SUBNET",
+        "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+        "nexthopName": "subnet-example-external",
+        "nexthopIpAddress": {
+          "ipv4": {
+            "value": "192.0.2.253",
+            "prefixLength": 32
+          }
+        }
+      },
+      "nexthops": [
+        {
+          "nexthopType": "EXTERNAL_SUBNET",
+          "nexthopReference": "00000000-0000-4000-8000-0000000008a0",
+          "nexthopName": "subnet-example-external",
+          "nexthopIpAddress": {
+            "ipv4": {
+              "value": "192.0.2.253",
+              "prefixLength": 32
+            }
+          }
+        }
+      ],
+      "name": "route-unsaid"
+    }
+  ],
+  "metadata": {
+    "totalAvailableResults": 5
+  }
+}

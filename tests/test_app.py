@@ -111,6 +111,16 @@ def test_a_collector_that_breaks_in_any_way_does_not_stop_the_others():
     assert any(m.name == "nutscope_example" for m in metrics)
 
 
+def test_an_answer_that_is_cut_short_is_a_network_failure():
+    def cut_short(client, names):
+        raise http.client.IncompleteRead(b"")
+
+    metrics = refresh(FakePrismCentral({CLUSTERS: "clusters.json"}).client(), {"cut": cut_short})
+
+    failure = next(m for m in metrics if m.name == "nutscope_collector_failure")
+    assert [sample.labels["reason"] for sample in failure.samples] == ["network"]
+
+
 def test_every_metric_named_in_dashboards_and_alerts_is_exposed():
     output = scrape(FakePrismCentral(EVERYTHING))
     exposed = set(re.findall(r"^(?:# TYPE )?(nutscope_\w+)", output, re.M))
